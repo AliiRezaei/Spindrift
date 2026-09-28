@@ -1,0 +1,725 @@
+\newcommand{\ckey}[1]{\textcolor{codekeyword}{\texttt{#1}}}
+\newcommand{\cfunc}[1]{\textcolor{codefunction}{\texttt{#1}}}
+\newcommand{\ccomment}[1]{\textcolor{codecomment}{\texttt{// #1}}}
+\newcommand{\csym}[1]{\textcolor{codesymbol}{\texttt{#1}}}
+\newcommand{\ctype}[1]{\textcolor{codetype}{\texttt{#1}}}
+
+\begin{figure}[!t]
+	\centering
+	\resizebox{1\columnwidth}{!}{
+		\begin{tikzpicture}[
+			x=1cm,
+			y=1cm,
+			>={Latex[length=2.2mm,width=1.5mm]}
+			]
+			
+			% ============================================================
+			% Colors
+			% ============================================================
+			\definecolor{mcublue}{RGB}{28,76,130}
+			\definecolor{rosblue}{RGB}{45,115,175}
+			\definecolor{focred}{RGB}{170,62,62}
+			\definecolor{linegray}{RGB}{95,105,120}
+			\definecolor{pinorange}{RGB}{218,142,42}
+			\definecolor{pinblack}{RGB}{10,10,10}
+			\definecolor{pinfill}{RGB}{255,239,207}
+			\definecolor{periphteal}{RGB}{0,118,120}
+			\definecolor{codekeyword}{RGB}{92,45,145}
+			\definecolor{codefunction}{RGB}{28,90,145}
+			\definecolor{codecomment}{RGB}{90,105,95}
+			\definecolor{codesymbol}{RGB}{70,70,70}
+			\definecolor{codetype}{RGB}{35,120,105}
+			
+			% ============================================================
+			% Styles
+			% ============================================================
+			\tikzset{
+				wire/.style={
+					-{Latex[length=2mm]},
+					semithick,
+					linegray
+				},
+				fbwire/.style={
+					-{Latex[length=2mm]},
+					semithick,
+					dashed,
+					linegray
+				},
+				boundary/.style={
+					draw=mcublue,
+					very thick,
+					rounded corners=1.5pt
+				},
+				rosbox/.style={
+					draw=rosblue,
+					fill=white,
+					rounded corners=2pt,
+					very thick,
+					align=center,
+					font=\scriptsize,
+					minimum height=8mm,
+					minimum width=20mm,
+					inner sep=2.2pt
+				},
+				ccode/.style={
+					draw=rosblue,
+					fill=white,
+					rounded corners=2pt,
+					very thick,
+					align=left,
+					font=\scriptsize\ttfamily,
+					minimum height=8mm,
+					minimum width=20mm,
+					inner sep=2.2pt
+				},
+				pubsubbox/.style={
+					draw=rosblue,
+					fill=white,
+					rounded corners=2pt,
+					very thick,
+					align=center,
+					font=\scriptsize,
+					minimum height=8mm,
+					minimum width=12mm,
+					inner sep=2.2pt
+				},
+				focbox/.style={
+					draw=focred,
+					fill=white,
+					rounded corners=2pt,
+					very thick,
+					align=center,
+					font=\scriptsize,
+					minimum height=8mm,
+					minimum width=10mm,
+					inner sep=2.2pt
+				},
+				periphbox/.style={
+					chamfered rectangle,
+					chamfered rectangle xsep=1mm,
+					chamfered rectangle ysep=1mm,
+					draw=periphteal,
+					fill=periphteal!5,
+					very thick,
+					align=center,
+					font=\scriptsize,
+					minimum width=15mm,
+					minimum height=5mm,
+					inner sep=2.2pt
+				},
+				innerbox/.style={
+					draw=linegray,
+					fill=white,
+					rounded corners=2pt,
+					align=center,
+					font=\scriptsize,
+					inner sep=2.2pt
+				},
+				outside/.style={
+					draw=linegray,
+					fill=white,
+					rounded corners=2pt,
+					align=center,
+					font=\scriptsize,
+					inner sep=3pt
+				},
+				pinwire/.style={
+					draw=mcublue,
+					very thick
+				},
+				pinpad/.style={
+					draw=mcublue,
+					fill=pinfill,
+					rounded corners=0.6pt,
+					minimum width=2.6mm,
+					minimum height=1.5mm,
+					inner sep=0pt
+				},
+				inputpin/.style={
+					draw=mcublue,
+					fill=pinfill,
+					regular polygon,
+					regular polygon sides=3,
+					shape border rotate=90,
+					minimum size=2.2mm,
+					inner sep=0pt
+				},
+				outputpin/.style={
+					draw=mcublue,
+					fill=pinfill,
+					regular polygon,
+					regular polygon sides=3,
+					shape border rotate=-90,
+					minimum size=2.2mm,
+					inner sep=0pt
+				},
+				outputpin_bot/.style={
+					draw=mcublue,
+					fill=pinfill,
+					regular polygon,
+					regular polygon sides=3,
+					minimum size=2.2mm,
+					inner sep=0pt
+				},
+				pinlabel/.style={
+					font=\scriptsize,
+					inner sep=1pt,
+					fill=white
+				},
+				sum/.style={
+					circle, draw, fill=white,
+					minimum size=4mm, inner sep=0pt, font=\large
+				},
+				legend/.style={
+					draw=linegray!70,
+					fill=white,
+					rounded corners=2pt,
+					very thick,
+					inner sep=3mm
+				},
+				legendsample/.style={
+					align=center,
+					font=\scriptsize,
+					inner sep=1pt
+				}
+			}
+			
+			% ============================================================
+			% Main MCU block
+			% ============================================================
+			
+			\node[
+			boundary,
+			minimum width=12cm,
+			minimum height=12cm
+			] (mcu) at (0,0) {};
+			
+			% ============================================================
+			% Section backgrounds
+			% ============================================================
+			
+			\path[
+			fill=rosblue!4,
+			draw=none
+			]
+			(-5.65,-5.55) rectangle (-0.10,5.55);
+			
+			\path[
+			fill=focred!3,
+			draw=none
+			]
+			(0.10,-5.55) rectangle (5.65,5.55);
+			
+			\draw[
+			draw=rosblue,
+			very thick,
+			rounded corners=1.5pt
+			]
+			(-5.65,-5.55) rectangle (-0.10,5.55);
+			
+			\draw[
+			draw=focred,
+			very thick,
+			rounded corners=1.5pt
+			]
+			(0.10,-5.55) rectangle (5.65,5.55);
+			
+			\draw[
+			draw=mcublue,
+			very thick
+			]
+			(0,-5.55) -- (0,5.55);
+			
+			% ============================================================
+			% MCU title
+			% ============================================================
+			
+			\node[
+			font=\large\bfseries,
+			text=mcublue,
+			fill=white,
+			inner sep=3pt
+			] at (0,5.88)
+			{\lr{STM32F411 MCU}};
+			
+			
+			% ============================================================
+			% Section titles
+			% ============================================================
+			
+			\node[
+			font=\scriptsize\bfseries,
+			text=rosblue,
+			inner sep=2pt
+			] at (-2.88,5)
+			{\lr{micro-ROS}};
+			
+			\draw[draw=rosblue, semithick]
+			(-4.65,4.75) -- (-1.10,4.75);
+			
+			\node[
+			font=\scriptsize\bfseries,
+			text=focred,
+			inner sep=2pt
+			] at (2.88,5)
+			{\lr{FOC}};
+			
+			\draw[draw=focred, semithick]
+			(1.10,4.75) -- (4.65,4.75);
+			
+			
+			
+			% ============================================================
+			% micro-ROS section
+			% ============================================================
+			
+			\node[rosbox] (rclc) at (-2.88,3.70)
+			{
+				\lr{micro-ROS client}\\
+				\lr{rclc / ROS2 APIs}
+			};
+			
+			\node (pub) [pubsubbox, xshift=-16mm, below=2mm of rclc]
+			{
+				\lr{\texttt{/jnt\_sts}}\\
+				\lr{Publisher}
+			};
+			
+			\node (sub) [pubsubbox, xshift=16mm, below=2mm of rclc]
+			{
+				\lr{\texttt{/jnt\_des}}\\
+				\lr{Subscriber}
+			};
+			
+			\node[
+			ccode,
+			xshift=-16mm,
+			below=2mm of sub
+			] (rtos)
+			{
+				\lr{
+					\ckey{void}\ 
+					\cfunc{Read}
+					(\ctype{void *pv})\csym{\{}
+				}\\
+				\lr{$\quad$\ckey{while}($1$)\csym{\{}}\\
+				\lr{$\quad\quad$\ccomment{Read Sensors Data}}\\
+				\lr{$\quad$\csym{\}}}\\ % end of while
+				\lr{\csym{\}}}\\        %‌ end of func
+				\lr{
+					\ckey{void}\ 
+					\cfunc{Pub}
+					(\ctype{void *pv})\csym{\{}
+				}\\
+				\lr{$\quad$\ckey{while}($1$)\csym{\{}}\\
+				\lr{$\quad\quad$\ccomment{Publish Joint States}}\\
+				\lr{$\quad$\csym{\}}}\\ % end of while
+				\lr{\csym{\}}}\\        %‌ end of func
+				\lr{
+					\ckey{void}\ 
+					\cfunc{Sub}
+					(\ctype{void *pv})\csym{\{}
+				}\\
+				\lr{$\quad$\ckey{while}($1$)\csym{\{}}\\
+				\lr{$\quad\quad$\ccomment{Subscribe Commands}}\\
+				\lr{$\quad$\csym{\}}}\\ % end of while
+				\lr{\csym{\}}}          %‌ end of func
+			};
+			
+			\node (transport) [pubsubbox, below=5mm of rtos]
+			{
+				\lr{micro-XRCE-DDS}\\
+				\lr{transport / serial}
+			};
+			
+			
+			\node (usart) [periphbox, below=5mm of transport]
+			{
+				\lr{USART}
+			};
+			
+			% micro-ROS connections
+			\draw[wire, draw=rosblue]
+			(rclc.west) -| (pub.north);
+			
+			\draw[wire, draw=rosblue]
+			(sub.north) |- (rclc.east);
+			
+			\draw[wire, draw=rosblue]
+			(rclc.south) -- (rtos.north);
+			
+			\draw[wire, draw=rosblue]
+			(rtos.north) -- (rclc.south);
+			
+			\draw[wire, draw=rosblue]
+			(rtos.south) -- (transport.north);
+			
+			\draw[wire, draw=rosblue]
+			(transport.north) -- (rtos.south);
+			
+			\draw[wire, draw=rosblue]
+			(transport.south) -- (usart.north);
+			
+			\draw[wire, draw=rosblue]
+			(usart.north) -- (transport.south);
+			
+			% ============================================================
+			% FOC section
+			% ============================================================
+			\node[focbox] (iref) at (3.40,3.70)
+			{
+				\lr{Current References}\\
+				$i_d^*,\ i_q^*$
+			};
+			
+			\node (pi_sum) [sum, below=4mm of iref] {};
+			
+			\node (pi) [focbox, below=4mm of pi_sum]
+			{
+				\lr{PI Current Control}\\
+				$v_d,\ v_q$
+			};
+			
+			\node (ipark) [focbox, below=4mm of pi]
+			{
+				\lr{Inverse Park}
+			};
+			
+			\node (iclarke) [focbox, below=4mm of ipark]
+			{
+				\lr{Inverse Clarke}
+			};
+			
+			\node (svpwm) [focbox, below=4mm of iclarke]
+			{
+				\lr{SVPWM}
+			};
+			
+			\node (tim) [periphbox, xshift=14mm, below=4mm of svpwm]
+			{
+				\lr{TIMx}
+			};
+			
+			\node (i2c) [periphbox, below=4mm of tim]
+			{
+				\lr{I2C}
+			};
+			
+			\node (adc) [
+			periphbox,
+			below=4mm of i2c
+			]
+			{
+				\lr{ADC}
+			};
+			
+			\node (clarke) [
+			focbox,
+			anchor=center
+			] at ([xshift=-41mm]tim.center)
+			{
+				\lr{Clarke}
+			};
+			
+			\node (park) [
+			focbox,
+			anchor=center
+			] at ([xshift=-27mm]ipark.center)
+			{
+				\lr{Park}
+			};
+			
+			\node (elec_angle) [
+			focbox,
+			anchor=center
+			] at ([xshift=-29mm]i2c.center)
+			{
+				\lr{Elec Angle}\\
+				$\theta_e=p\theta_m$
+			};
+			
+			\node (wrapangle) [
+			focbox,
+			anchor=center
+			] at ([xshift=-15mm]svpwm.center)
+			{
+				\lr{Wrapping}\\
+				$\in[0,2\pi]$
+			};
+			
+			\node[font=\scriptsize,above right=-2.5mm of pi_sum]    {$+$};
+			\node[font=\scriptsize, below left =-2.5mm of pi_sum]    {$-$};
+			
+			
+			% ============================================================
+			% FOC connections
+			% ============================================================
+			
+			\draw[wire, draw=focred]
+			(iref.south) -- (pi_sum.north);
+			
+			\draw[wire, draw=focred]
+			(pi_sum.south) -- (pi.north);
+			
+			\draw[wire, draw=focred]
+			(pi.south) -- (ipark.north);
+			
+			\draw[wire, draw=focred]
+			(ipark.south) -- (iclarke.north);
+			
+			\draw[wire, draw=focred]
+			(iclarke.south) -- (svpwm.north);
+			
+			\draw[wire, draw=focred]
+			(svpwm.south) |- (tim.west);
+			
+			\draw[wire, draw=focred]
+			(adc.west) -| (clarke.south);
+			
+			\draw[wire, draw=focred]
+			(clarke.north) -- (park.south);
+			
+			\draw[wire, draw=focred]
+			(park.north) |- (pi_sum.west);
+			
+			\draw[wire, draw=focred]
+			(i2c.west) -- (elec_angle.east);
+			
+			\draw[wire, draw=focred]
+			(elec_angle.north) -- (wrapangle.south);
+			
+			\draw[wire, draw=focred]
+			(wrapangle.north) |- (ipark.west);
+			
+			\draw[wire, draw=focred]
+			(wrapangle.north) |- (park.east);
+			
+			% ============================================================
+			% Peripheral Connections
+			% ============================================================
+			
+			% Timer
+			\coordinate (TimCrossMCU) at (tim -| mcu.east);
+			\draw[pinwire]
+			(tim.east) -- (TimCrossMCU);
+			\node[
+			outputpin,
+			anchor=west
+			] at (TimCrossMCU) {};
+			\node[
+			pinlabel,
+			anchor=west,
+			xshift=8pt,
+			] at (TimCrossMCU)
+			{\lr{PWM\_x}};
+			
+			% I2C
+			\coordinate (I2CCrossMCU) at (i2c -| mcu.east);
+			\draw[pinwire]
+			(i2c.east) -- (I2CCrossMCU);
+			\node[
+			inputpin,
+			anchor=west
+			] at (I2CCrossMCU) {};
+			\node[
+			pinlabel,
+			anchor=west,
+			xshift=8pt,
+			] at (I2CCrossMCU)
+			{\lr{AS5600}};
+			
+			% ADC
+			\coordinate (ADCCrossMCU) at (adc -| mcu.east);
+			\draw[pinwire]
+			(adc.east) -- (ADCCrossMCU);
+			\node[
+			inputpin,
+			anchor=west
+			] at (ADCCrossMCU) {};
+			\node[
+			pinlabel,
+			anchor=west,
+			xshift=8pt,
+			] at (ADCCrossMCU)
+			{\lr{ACS712}};
+			
+			% USART Tx
+			\coordinate (USARTCrossMCU) at (usart |- mcu.south);
+			
+			\coordinate (USARTCrossMCUTx) at ([xshift=-2mm]USARTCrossMCU);
+			
+			\coordinate (USARTCrossMCURx) at ([xshift=2mm]USARTCrossMCU);
+			
+			\draw[pinwire]
+			([xshift=-2mm]usart.south) -- (USARTCrossMCUTx);
+			\node[
+			outputpin_bot,
+			rotate=180,
+			anchor=south
+			] at (USARTCrossMCUTx) {};
+			\node[
+			pinlabel,
+			anchor=south,
+			yshift=-14pt,
+			] at (USARTCrossMCUTx)
+			{\lr{Tx}};
+			
+			%‌ USART Rx
+			\draw[pinwire]
+			([xshift=2mm]usart.south) -- (USARTCrossMCURx);
+			\node[
+			outputpin_bot,
+			anchor=north
+			] at (USARTCrossMCURx) {};
+			\node[
+			pinlabel,
+			anchor=south,
+			yshift=-14pt,
+			] at (USARTCrossMCURx)
+			{\lr{Rx}};
+			
+			\node[
+			pinlabel,
+			anchor=south west,
+			yshift=-16pt,
+			] at ([xshift=2mm]USARTCrossMCURx)
+			{\lr{(Host ROS2 Node)}};
+			
+			
+			% ============================================================
+			% Bottom annotations
+			% ============================================================
+			
+			\node[
+			font=\scriptsize\itshape,
+			text=linegray,
+			inner sep=2pt
+			] at (-2.85,4.5)
+			{\lr{ROS communication and RTOS services}};
+			
+			\node[
+			font=\scriptsize\itshape,
+			text=linegray,
+			inner sep=2pt
+			] at (2.85,4.5)
+			{\lr{low-level real-time motor control}};
+			
+			% ============================================================
+			% Legend
+			% ============================================================
+			
+			\node[
+			draw=linegray!70,
+			fill=white,
+			very thick,
+			rounded corners=2pt,
+			anchor=north west,
+			minimum width=20mm,
+			minimum height=27mm,
+			inner sep=3mm
+			] (legendinstance)
+			at ([xshift=3mm]mcu.north east)
+			{};
+			
+			% micro-ROS
+			\node[
+			rosbox,
+			minimum width=4mm,
+			minimum height=2mm,
+			inner sep=1pt,
+			font=\tiny,
+			anchor=north west
+			] at ([xshift=1mm,yshift=-6mm]legendinstance.north west)
+			{};
+			\node[
+			font=\scriptsize\itshape,
+			text=linegray,
+			inner sep=2pt
+			] at ([xshift=13mm,yshift=-7mm]legendinstance.north west)
+			{\lr{micro-ROS}};
+			
+			% FOC
+			\node[
+			focbox,
+			minimum width=4mm,
+			minimum height=2mm,
+			inner sep=1pt,
+			font=\tiny,
+			anchor=north west
+			] at ([xshift=1mm,yshift=-10mm]legendinstance.north west)
+			{};
+			\node[
+			font=\scriptsize\itshape,
+			text=linegray,
+			inner sep=2pt
+			] at ([xshift=13mm,yshift=-11mm]legendinstance.north west)
+			{\lr{FOC}};
+			
+			% Peripheral
+			\node[
+			periphbox,
+			minimum width=4mm,
+			minimum height=2mm,
+			inner sep=1pt,
+			font=\tiny,
+			anchor=north west
+			] at ([xshift=1.5mm,yshift=-14mm]legendinstance.north west)
+			{};
+			\node[
+			font=\scriptsize\itshape,
+			text=linegray,
+			inner sep=2pt
+			] at ([xshift=13mm,yshift=-15mm]legendinstance.north west)
+			{\lr{Peripheral}};
+			
+			
+			% Input Pin
+			\draw[pinwire]
+			([xshift=1mm,yshift=-19mm]legendinstance.north west) -- ([xshift=3mm,yshift=-19mm]legendinstance.north west);
+			\node[
+			inputpin,
+			inner sep=1pt,
+			font=\tiny,
+			anchor=west
+			] at ([xshift=2.75mm,yshift=-19mm]legendinstance.north west)
+			{};
+			\node[
+			font=\scriptsize\itshape,
+			text=linegray,
+			inner sep=2pt
+			] at ([xshift=13mm,yshift=-19.25mm]legendinstance.north west)
+			{\lr{Input Pin}};
+			
+			
+			% Output Pin
+			\draw[pinwire]
+			([xshift=1mm,yshift=-23.25mm]legendinstance.north west) -- ([xshift=3mm,yshift=-23.25mm]legendinstance.north west);
+			\node[
+			outputpin,
+			inner sep=1pt,
+			font=\tiny,
+			anchor=west
+			] at ([xshift=2.75mm,yshift=-23.25mm]legendinstance.north west)
+			{};
+			\node[
+			font=\scriptsize\itshape,
+			text=linegray,
+			inner sep=2pt
+			] at ([xshift=13mm,yshift=-23.50mm]legendinstance.north west)
+			{\lr{Output Pin}};
+			
+			
+			\node[
+			font=\large\bfseries,
+			text=mcublue,
+			fill=white,
+			inner sep=3pt
+			] at (7.35,5.88)
+			{\lr{Legend}};
+			
+			
+		\end{tikzpicture}
+	}
+	\caption{میکرو.}
+	\label{Chp6:fig:mcu_microros_foc_architecture}
+\end{figure}

@@ -1,0 +1,298 @@
+\begin{figure}[!t]
+	\centering
+	\resizebox{1\columnwidth}{!}{
+		\begin{tikzpicture}[
+			>=Stealth,
+			thick,
+			node distance=10mm and 14mm,
+			%
+			block1/.style={
+				draw, fill={rgb,255:red,220; green,230; blue,255},
+				minimum width=30mm, minimum height=14mm,
+				align=center, font=\large
+			},
+			block/.style={
+				draw, fill={rgb,255:red,255; green,220; blue,255},
+				minimum width=30mm, minimum height=14mm,
+				align=center, font=\large
+			},
+			smallblock/.style={
+				draw, fill={rgb,255:red,220; green,230; blue,255},
+				minimum size=14mm, inner sep=0pt, font=\large
+			},
+			smallblock2/.style={
+				draw, fill=gray!20,
+				minimum size=14mm, inner sep=0pt, font=\large
+			},
+			plant/.style={
+				draw, fill=orange!20,
+				minimum height=14mm, align=center, font=\large
+			},
+			int/.style={
+				draw, fill=gray!20,
+				minimum width=10mm, minimum height=12mm, align=center, font=\large
+			},
+			sum/.style={
+				circle, draw, fill=white,
+				minimum size=6mm, inner sep=0pt, font=\large
+			},
+			line/.style={-Stealth},
+			dashedred/.style={red, dashed, very thick, -Stealth},
+			%
+			% Reusable "saturation icon" overlay (used for sat and sat_plant)
+			saticon/.style={
+				path picture={
+					\coordinate (C) at (path picture bounding box.center);
+					\draw[thick,-Stealth] ($(C)+(-6mm,0)$) -- ($(C)+(6mm,0)$);
+					\draw[thick,-Stealth] ($(C)+(0,-6mm)$) -- ($(C)+(0,6mm)$);
+					\draw[thick] ($(C)+(-6mm,-3mm)$) -- ($(C)+(-1mm,-3mm)$)
+					-- ($(C)+(1mm,3mm)$) -- ($(C)+(6mm,3mm)$);
+				}
+			}
+			]
+			
+			% Blocks
+			\node (ctrl) [block1] {\lr{NN-Based}\\\lr{Controller}};
+			
+			\node (sat) [smallblock, saticon, right=14mm of ctrl, xshift=0mm, yshift=0mm] {};
+			
+			\node (fault) [smallblock2, right=16mm of sat] {$\gamma u + \delta$};
+			
+			\node (sat_plant) [smallblock2, saticon, right=8mm of fault] {};
+			
+			\node (f)    [plant, right=16mm of sat_plant, minimum width=26mm] {$\dot{\xi}=f\bigl(\xi,\mathrm{sat}(u_f)\bigr)$};
+			\node (intg) [plant, right=8mm  of f] {$1/s$};
+			\node (h)    [plant, right=8mm  of intg, minimum width=12mm] {$h(\xi)$};
+			
+			\node (obs) [block, above=16mm of sat_plant, xshift=-58mm] {\lr{NN-Based}\\\lr{Observer}};
+			
+			\node (s)    [sum, xshift=80mm, above=26mm of obs] {};
+			\node (sum2) [sum, below=8.6cm of s] {};
+			
+			\node (adj) [block1, xshift=-38mm] {\lr{Controller}\\\lr{Adaptation}};
+			
+			\node (filter) [block1, below=0mm of adj, yshift=-18mm] {\lr{Sliding}\\\lr{Surface}};
+			
+			\node (sum3) [sum, xshift=3.25cm, below=2.5cm of adj.south] {};
+			
+			\node (adj_obsv) [block, above=3mm of obs, xshift=80mm] {\lr{Observer}\\\lr{Adaptation}};
+			
+			% place auxiliary system roughly under the plant input vertical bus
+			\coordinate (finU) at (fault.west);
+			\node (aux) [block1, anchor=east] at ($(finU)+(-22mm,-24mm)$) {\lr{Auxiliary}\\\lr{System}};
+			
+			% controller ports (3 inputs on the left)
+			\coordinate (ctrlinTop) at ([yshift= 4mm] ctrl.west);
+			\coordinate (ctrlinMid) at (ctrl.west);
+			\coordinate (ctrlinBot) at ([yshift=-4mm] ctrl.west);
+			
+			% observer: outputs on left, inputs on right
+			\coordinate (yhatOut) at ([yshift= 3mm] obs.west); % \hat{y}
+			\coordinate (xiOut)   at ([yshift=-3mm] obs.west); % \hat{\xi}
+			\coordinate (obsYin)  at ([yshift= 3mm] obs.east); % y in
+			\coordinate (obsUin)  at (obs.east);               % u in
+			\coordinate (obsXifb) at ([yshift=-3mm] obs.east); % \hat\xi feedback input
+			
+			% adaptation block ports (as used later)
+			\coordinate (adjInOne) at ([yshift= 3mm] adj.west);
+			\coordinate (adjInTwo) at (adj.west);
+			\coordinate (adjInThr) at ([yshift=-3mm] adj.west);
+			\coordinate (adjOutTop) at ([yshift= 4mm] adj.east);
+			\coordinate (adjOutBot) at ([yshift= -4mm] adj.east);
+			
+			% auxiliary ports (as used later)
+			\coordinate (auxXiIn)  at ([yshift= 3mm] aux.west);
+			\coordinate (auxOutTop)   at ([yshift= 3mm]aux.west);
+			\coordinate (auxOutBot)   at ([yshift= -3mm]aux.west);
+			\coordinate (auxPreIn) at ([yshift= 3mm] aux.east);
+			\coordinate (auxUIn)   at (aux.east);
+			
+			% Forward path
+			\draw[line]  (ctrl.east) -- (sat.west);
+			\draw[thick] (sat.east) -- ++(8mm,0) coordinate (uBus);
+			\draw[line]  (uBus) -- (fault.west);
+			\draw[line]  (fault.east) -- (sat_plant.west);
+			\draw[line]  (sat_plant.east) -- (f.west);
+			\draw[line]  (f.east) -- (intg.west);
+			\draw[line]  (intg.east) -- (h.west);
+			\draw[line]  (h.east) -- ++(16mm,0) coordinate (yout) node[font=\large, above] {$y$};
+			
+			\coordinate (u_out) at ([xshift=1mm, yshift=0mm]sat.east);
+			\node[font=\large, above right=0mm of u_out] {$u$};
+			
+			% Output y feedback
+			\coordinate (yTapSum) at ([xshift=-5mm]yout |- s.center);
+			\draw[thick] ([xshift=-5mm]yout) -- (yTapSum);
+			\draw[line]  (yTapSum) -- (s.east) node[pos=0.95,above] {};
+			
+			\coordinate (yTapSum2) at ([xshift=-5mm]yout |- sum2.center);
+			\draw[thick] ([xshift=-5mm]yout) -- (yTapSum2);
+			\draw[line]  (yTapSum2) -- (sum2.east) node[pos=0.95,above] {};
+			
+			\coordinate (yTapObs) at ([xshift=-5mm]yout |- obsYin);
+			\draw[line] (yTapObs) -- (obsYin);
+			
+			% Sums
+			\node[font=\large, above right=-1mm of s]    {$+$};
+			\node[font=\large, above left =-1mm of s]    {$-$};
+			\node[font=\large, above right=-1mm of sum2] {$+$};
+			\node[font=\large, above left =-1mm of sum2] {$-$};
+			\node[font=\large, below right=-1mm of sum3] {$+$};
+			\node[font=\large, above left =-1mm of sum3] {$-$};
+			
+			\coordinate (yhatLeft) at ($(yhatOut)+(-3mm,0)$);
+			\draw[line] (yhatOut) -- (yhatLeft) |- (s.west) node[pos=0.85,above] {};
+			
+			\node[font=\large, yshift=-5mm, above left =4mm of s] {$\hat{y}$};
+			\node[font=\large, yshift=-5mm, above right=4mm of s] {$y$};
+			
+			\coordinate (ydLeft) at ($(sum2)+(-3mm,0)$);
+			\draw[line] ([xshift=-10mm]ydLeft) -- (ydLeft) node[pos=0.85,above] {};
+			
+			\node[font=\large, yshift=-5mm, above left =4mm of sum2] {$y_d$};
+			\node[font=\large, yshift=-5mm, above right=4mm of sum2] {$y$};
+			
+			
+			\draw[line] (sum2.south) |- (sum3.east);
+			\draw[dashed, darkgray, thick] (s.south) -- ([yshift=-3.8mm]adj_obsv.north);
+			\draw[dashed, darkgray, line] ([yshift=3mm]adj_obsv.south) -- ([yshift=-5mm]adj_obsv.south);
+			
+			\coordinate (kappaOut) at ([yshift= 3mm] adj_obsv.west);
+			
+			\coordinate (VoOut)   at (adj_obsv.west);
+			\coordinate (WoOut)   at ([yshift=-3mm] adj_obsv.west);
+			
+			\draw[line] (kappaOut) -| ([xshift=-9mm]obs.north);
+			
+			\draw[line] (VoOut) -| ([xshift=0mm]obs.north);
+			\draw[line] (WoOut) -| ([xshift=9mm]obs.north);
+			
+			\coordinate (Vo_name) at ([xshift=-1mm, yshift=8mm]obs.north);
+			\node[font=\large, below left=1mm of Vo_name]   {$\hat{V}_o$};
+			
+			\coordinate (Wo_name) at ([xshift=10mm, yshift=8mm]obs.north);
+			\node[font=\large, below left=1mm of Wo_name]   {$\hat{W}_o$};
+			
+			\coordinate (kappa_name) at ([xshift=16mm, yshift=5.5mm]obs.north);
+			\node[font=\large, below left=1mm of kappa_name]   {$\kappa$};
+			
+			\coordinate (y_tilde_name) at ([xshift=1mm, yshift=1mm]s.south);
+			\node[font=\large, below left=1mm of y_tilde_name]   {$\tilde{y}$};
+			
+			\coordinate (e_name) at ([xshift=1mm, yshift=1mm]sum2.south);
+			\node[font=\large, below left=1mm of e_name]   {$e$};
+			
+			% u vertical bus
+			\coordinate (uUp)   at (uBus |- obsUin);
+			\coordinate (uDown) at (uBus |- auxUIn);
+			
+			\draw[thick] ([xshift=8mm]sat.east) -- (uUp);
+			\draw[line]  (uUp) -- (obsUin);
+			\draw[line]  ([xshift=8mm]sat.east) |- ([yshift=-3mm]auxUIn);
+			
+			% extra routing 
+			\draw[thick] ([xshift=-8mm]sat.west) -- ([xshift=-8mm, yshift=-1.1cm]sat.west);
+			\draw[thick] ([xshift=-8mm, yshift=-1.1cm]sat.west) -- ([xshift=1.6cm, yshift=-1.1cm]sat.west);
+			\draw[line]  ([xshift=1.6cm, yshift=-1.1cm]sat.west) |- ([yshift=2mm]auxUIn);
+			
+			% State feedback
+			\draw[thick] ([xshift=3mm]intg.east) -- ([xshift=3mm, yshift=-10mm]intg.east);
+			\draw[thick] ([xshift=3mm, yshift=-10mm]intg.east) -- ([xshift=-3mm, yshift=-10mm]f.west);
+			\draw[thick] ([xshift=-3mm, yshift=-10mm]f.west) -- ([xshift=-3mm, yshift=-3mm]f.west);
+			\draw[line]  ([xshift=-3mm, yshift=-3mm]f.west) -- ([yshift=-3mm]f.west);
+			
+			% \hat{\xi}
+			\coordinate (Lbus) at ($(ctrl.west)+(-47mm,0)$);
+			\coordinate (auxBus) at (Lbus |- auxOutTop);
+			\coordinate (busTop) at (Lbus |- xiOut);
+			
+			\draw[thick] (busTop) -- (Lbus |- adjInOne);
+			
+			\draw[thick] (xiOut) -- (Lbus |- xiOut);
+			
+			\draw[line] (Lbus |- adjInOne)  -- (adjInOne);
+			
+			\node[font=\large, xshift=-0.5mm, yshift=0mm, above left=0mm of xiOut] {$\hat{x}$};
+			
+			\node[font=\large, above left=0.2mm of auxOutTop] {$\Delta u$};
+			\node[font=\large, above left=0.2mm of auxOutBot]   {$\varsigma$};
+			
+			% local feedback loop under the observer
+			\coordinate (xiLoopBottom) at ($(obs.south)+(0,-4mm)$);
+			\draw[line] ([xshift=-3mm]xiOut) |- ([xshift=3mm]xiLoopBottom) -| ([xshift=3mm]obsXifb) -- (obsXifb);
+			
+			% Sliding Surface
+			\draw[line] (sum3.west) -- ([yshift=-3mm]filter.east);
+			
+			\draw[line] ([xshift=-5mm,yshift=6mm]sum3.west) -- ([yshift=3mm]filter.east);
+			
+			% filter output up to controller 
+			\draw[dashed, darkgray, thick] (filter.north) -- ([yshift=4mm]adj.south);
+			\draw[dashed, darkgray, line] ([yshift=-3mm]adj.north) -- ([yshift=5mm]adj.north);
+			
+			\draw[line] (Lbus |- adjInOne) |- (filter.west);
+			
+			\coordinate (x_hat_to_adj) at ([yshift=8mm]adj.north);
+			\draw[line] (Lbus |- x_hat_to_adj) -- (x_hat_to_adj) -- ([xshift=3.8cm, yshift=8mm]adj.north)  -| (ctrl.north);
+			
+			
+			\coordinate (r_hat) at ([yshift=-6mm]adj.south);
+			\draw[line] (r_hat) -- ([xshift=3.8cm, yshift=-6mm]adj.south)  -| (ctrl.south);
+			
+			\coordinate (r_hat_name) at ([xshift=-3.5mm,yshift=-7mm]adj.south);
+			\node[font=\large, above right=-1mm of r_hat_name] {$\hat{r}$};
+			
+			% Remaining connections
+			\draw[line] (auxOutTop) -| ([xshift=-3mm, yshift=-3mm]adj.west) -- ([yshift=-3mm]adj.west);
+			
+			\draw[line] (auxOutBot) -| (sum3.north);
+			
+			\node[font=\large, above right=-1mm of adjOutTop] {$\hat{V}_c$};
+			\node[font=\large, above right=-1mm of adjOutBot] {$\hat{W}_c$};
+			
+			\coordinate (y_bar) at ([xshift=-12mm,yshift=6mm]sum3.west);
+			\node[font=\large, above right=-1mm of y_bar] {$\bar{y}_d$};
+			
+			\coordinate (e_tilde) at ($(y_bar)+(0,-6mm)$);
+			\node[font=\large, above right=-1mm of e_tilde] {$\tilde{e}$};
+			
+			% Dashed group boxes
+			\node[draw, dotted, inner sep=6mm, fit=(fault)(sat_plant),
+			label={[font=\large, yshift=-6mm]above:\lr{Fault + Saturation}}] (fault_sat_actuator) {};
+			
+			\node[draw, dotted, inner sep=6mm, fit=(f)(intg)(h),
+			label={[font=\large, yshift=-6mm]above:\lr{Plant}}] (overall_plant) {};
+			
+			\node[draw, dotted, inner sep=6mm, fit=(obs)(adj_obsv)(s),
+			label={[font=\large, yshift=-6mm]above:\lr{Observer}}] (overall_observer) {};
+			
+			\node[draw, dotted, inner sep=6mm, fit=(ctrl)(adj)(sat)(aux)(filter),
+			label={[font=\large, yshift=5mm]below:\lr{Controller}}] (overall_controller) {};
+			
+			% Extra routing			
+			\draw[line]  (adjOutTop) -- (ctrlinTop);
+			\draw[line]  (adjOutBot) -- (ctrlinBot);
+			
+			% Junction dots
+			\coordinate (J2) at ([xshift=3mm]intg.east);
+			\coordinate (J3) at ([xshift=-5mm]yout);
+			\coordinate (J4) at (yTapObs);
+			\coordinate (J5) at ([xshift=-3mm]xiOut);
+			\coordinate (J6) at ([xshift=8mm]sat.east);
+			\coordinate (J7) at ([xshift=-8mm]sat.west);
+			\coordinate (J9) at (Lbus |- adjInOne);
+			
+			\fill (J2) circle (2pt);
+			\fill (J3) circle (2pt);
+			\fill (J4) circle (2pt);
+			\fill (J5) circle (2pt);
+			\fill (J6) circle (2pt);
+			\fill (J7) circle (2pt);
+			\fill (J9) circle (2pt);
+			\fill (r_hat) circle (2pt);
+			\fill (Lbus |- x_hat_to_adj) circle (2pt);
+		\end{tikzpicture}
+	}
+	\caption{بلوک دیاگرام.}
+	\label{Chp3:fig:BlockDiagram}
+\end{figure}

@@ -1,0 +1,290 @@
+\begin{figure}[!t]
+	\centering
+	% --- Reduced overall size ---
+	\resizebox{1\columnwidth}{!}{
+		\begin{tikzpicture}[
+			block/.style={
+				draw, rounded corners,
+				minimum width=2.2cm,
+				minimum height=0.7cm,
+				align=center,
+				font=\footnotesize
+			},
+			realRobotBlock/.style={
+				draw, rounded corners,
+				minimum width=2cm,
+				minimum height=2.2cm,
+				align=center,
+				font=\footnotesize
+			},
+			layer/.style={
+				draw, dashed, rounded corners,
+				inner sep=8pt
+			},
+			arrow/.style={
+				-{Stealth[length=2.5mm]}, thick
+			},
+			>=Stealth
+			]
+			
+			% Layer Boxes
+			\node[
+			draw,
+			dashed,
+			fill=black!6,
+			rounded corners,
+			minimum width=3.5cm,
+			minimum height=8cm,
+			anchor=north,
+			yshift=2.5cm,
+			xshift=1.20cm
+			] (physlayer) {};
+			
+			\node[anchor=mid, font=\footnotesize]
+			at ([yshift=3mm]physlayer.south)
+			{\text{\textit{\lr{Physical System Layer}}}};
+			
+			\node[
+			draw,
+			dashed,
+			fill=black!6,
+			rounded corners,
+			minimum width=6.8cm,
+			minimum height=8cm,
+			anchor=north,
+			yshift=2.5cm,
+			xshift=-4cm
+			] (hardlayer) {};
+			
+			\node[anchor=mid, font=\footnotesize]
+			at ([yshift=3mm]hardlayer.south)
+			{\text{\textit{\lr{Hardware Layer}}}};
+			
+			
+			\node[
+			draw,
+			dashed,
+			fill=black!6,
+			rounded corners,
+			minimum width=3.8cm,
+			minimum height=8cm,
+			anchor=north,
+			yshift=2.5cm,
+			xshift=-9.35cm
+			] (softlayer) {};
+			
+			\node[anchor=mid, font=\footnotesize]
+			at ([yshift=3mm]softlayer.south)
+			{\text{\textit{\lr{Software Layer}}}};
+			
+			\node[
+			anchor=west,
+			inner sep=0pt
+			] (manipulator) {
+				\begin{tikzpicture}
+					\clip[rounded corners=4pt] (0,0) rectangle (2.5cm,2.5cm);
+					\node[anchor=south west,inner sep=0] at (0,0)
+					{\includegraphics[
+						width=2.5cm,
+						height=2.5cm
+						]{../Figs/Chp5/ImpDetails/Fig_ImpDetails_Robot.png}};
+					\draw[rounded corners=4pt] (0,0) rectangle (2.5cm,2.5cm);
+				\end{tikzpicture}
+			};
+			\node[
+			font=\footnotesize,
+			align=center,
+			anchor=south
+			] at ([yshift=4pt]manipulator.north)
+			{\lr{WRR Manipulator}};
+			
+			
+			\node[
+			left=1.1cm of manipulator,
+			inner sep=0pt
+			] (bldc) {
+				\begin{tikzpicture}
+					\clip[rounded corners=4pt] (0,0) rectangle (1.5cm,1.5cm);
+					\node[anchor=south west,inner sep=0] at (0,0)
+					{\includegraphics[
+						width=1.5cm,
+						height=1.5cm
+						]{../Figs/Chp5/ImpDetails/Fig_ImpDetails_BLDC.png}};
+					\draw[rounded corners=4pt] (0,0) rectangle (1.5cm,1.5cm);
+				\end{tikzpicture}
+			};
+			\node[
+			font=\footnotesize,
+			align=center,
+			anchor=south
+			] at ([yshift=2pt]bldc.north)
+			{\lr{XM9025GB-SR}\\\lr{BLDC}\\\lr{Actuators}};
+			
+			
+			\node[
+			below=0.5cm of bldc,
+			inner sep=0pt
+			] (current_sensors) {
+				\begin{tikzpicture}
+					\clip[rounded corners=4pt] (0,0) rectangle (1.5cm,1.5cm);
+					\node[anchor=south west,inner sep=0] at (0,0)
+					{\includegraphics[
+						width=1.5cm,
+						height=1.5cm
+						]{../Figs/Chp5/ImpDetails/Fig_ImpDetails_ACS712.png}};
+					\draw[rounded corners=4pt] (0,0) rectangle (1.5cm,1.5cm);
+				\end{tikzpicture}
+			};
+			\node[
+			font=\footnotesize,
+			align=center,
+			anchor=north east
+			] at ([yshift=0pt]current_sensors.west)
+			{\lr{ACS712}\\\lr{Current Sensor Modules}};
+			
+			
+			\node[
+			below=0.5cm of current_sensors,
+			inner sep=0pt
+			] (position_sensors) {
+				\begin{tikzpicture}
+					\clip[rounded corners=4pt] (0,0) rectangle (1.5cm,1.5cm);
+					\node[anchor=south west,inner sep=0] at (0,0)
+					{\includegraphics[
+						width=1.5cm,
+						height=1.5cm
+						]{../Figs/Chp5/ImpDetails/Fig_ImpDetails_AS5600.png}};
+					\draw[rounded corners=4pt] (0,0) rectangle (1.5cm,1.5cm);
+				\end{tikzpicture}
+			};
+			\node[
+			font=\footnotesize,
+			align=center,
+			anchor=south east
+			] at ([yshift=-2pt]position_sensors.west)
+			{\lr{AS5600}\\\lr{Position Sensor Modules}};
+			
+			
+			
+			\node[
+			left=0.6cm of bldc,
+			inner sep=0pt
+			] (drv8313) {
+				\begin{tikzpicture}
+					\clip[rounded corners=4pt] (0,0) rectangle (1.5cm,1.5cm);
+					\node[anchor=south west,inner sep=0] at (0,0)
+					{\includegraphics[
+						width=1.5cm,
+						height=1.5cm
+						]{../Figs/Chp5/ImpDetails/Fig_ImpDetails_DRV8313.png}};
+					\draw[rounded corners=4pt] (0,0) rectangle (1.5cm,1.5cm);
+				\end{tikzpicture}
+			};
+			\node[
+			font=\footnotesize,
+			align=center,
+			anchor=south
+			] at ([yshift=2pt]drv8313.north)
+			{\lr{Driver}\\\lr{drv8313}\\\lr{Modules}};
+			
+			
+			
+			\node[
+			left=0.6cm of drv8313,
+			inner sep=0pt
+			] (mcu) {
+				\begin{tikzpicture}
+					\clip[rounded corners=4pt] (0,0) rectangle (1.5cm,1.5cm);
+					\node[anchor=south west,inner sep=0] at (0,0)
+					{\includegraphics[
+						width=1.5cm,
+						height=1.5cm
+						]{../Figs/Chp5/ImpDetails/Fig_ImpDetails_STM32.png}};
+					\draw[rounded corners=4pt] (0,0) rectangle (1.5cm,1.5cm);
+				\end{tikzpicture}
+			};
+			\node[
+			font=\footnotesize,
+			align=center,
+			anchor=south
+			] at ([yshift=2pt]mcu.north)
+			{\lr{MCU}\\\lr{STM32F411}\\};
+			
+			\node[
+			left=0.6cm of mcu,
+			minimum width=1.5cm,
+			minimum height=1.5cm,
+			inner sep=2pt
+			] (ros2) {
+				\begin{tikzpicture}[scale=0.12]
+					\foreach \x in {-10.4,-9.4,-8.4}
+					\foreach \y in {0.1,1.1,2.1}
+					\fill (0.9*\x,0.8*\y) circle (0.2);
+					\node[font=\normalsize] at (3.8,0.8) {\lr{ROS2}};
+				\end{tikzpicture}
+			};
+			
+			
+			\node[
+			left=0.2cm of ros2,
+			inner sep=0pt
+			] (matlab) {
+				\begin{tikzpicture}
+					\clip[rounded corners=4pt] (0,0) rectangle (1.5cm,1.5cm);
+					\node[anchor=south west,inner sep=0] at (0,0)
+					{\includegraphics[
+						width=1.5cm,
+						height=1.5cm
+						]{../Figs/Chp5/ImpDetails/Fig_ImpDetails_MATLAB.png}};
+					\draw[rounded corners=4pt] (0,0) rectangle (1.5cm,1.5cm);
+				\end{tikzpicture}
+			};
+			
+			\node[
+			below=0.6cm of ros2,
+			xshift=-0.4cm,
+			inner sep=0pt
+			] (joy) {
+				\begin{tikzpicture}
+					\clip[rounded corners=4pt] (0,0) rectangle (1.5cm,1.5cm);
+					\node[anchor=south west,inner sep=0] at (0,0)
+					{\includegraphics[
+						width=1.5cm,
+						height=1.5cm
+						]{../Figs/Chp5/ImpDetails/Fig_ImpDetails_Joystick.png}};
+					\draw[rounded corners=4pt] (0,0) rectangle (1.5cm,1.5cm);
+				\end{tikzpicture}
+			};
+			\node[
+			font=\footnotesize,
+			anchor=north
+			] at ([yshift=-2pt]joy.south)
+			{\lr{MSFF2 Joystick}};
+			
+			
+			
+			% ------------------- Connections -------------------
+			
+			% Hardware–physical links
+			\draw[arrow] (bldc) -- (manipulator);
+			\draw[arrow] (manipulator) |- (position_sensors);
+			
+			\draw[arrow] (current_sensors) -| ([xshift=3mm]mcu.south);
+			\draw[arrow] (position_sensors) -| ([xshift=-3mm]mcu.south);
+			
+			\draw[arrow] (joy) -| (matlab);
+			
+			\draw[arrow] (bldc) -- (current_sensors);
+			\draw[arrow] (mcu) -- (drv8313);
+			\draw[arrow] (drv8313) -- (bldc);
+			
+			% Bidirectional links
+			\draw[arrow] ([yshift=3mm]matlab.east) -- ([yshift=3mm]mcu.west);
+			\draw[arrow] ([yshift=-3mm]mcu.west) -- ([yshift=-3mm]matlab.east);
+			
+			
+		\end{tikzpicture}
+	} % end resizebox
+	\caption{ساختار سخت‌افزار-نرم‌افزار}
+	\label{Chp5:fig:LayeredPHS}
+\end{figure}
