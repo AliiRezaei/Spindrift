@@ -325,13 +325,13 @@ C_i = [1, 0, \ldots, 0]^T
 از آنجا که \(u^\ast\) ناشناخته است، با استفاده از یک شبکه عصبی تقریب زده می‌شود.
 با توجه به قضیه تقریب عمومی\LTRfootnote{\lr{Universal Approxmiation Theorem (UAT)}}، ماتریس‌های وزن ایده‌آل \(W_c\) و \(V_c\) وجود دارند به‌گونه‌ای که \cite{chen2009approximation}،
 \begin{equation}
-	u^\ast(x_{\mathrm{NN}c})
+	u^\ast(x_{c})
 	=
-	- W_c \sigma(V_c x_{\mathrm{NN}c})
-	- \epsilon(x_{\mathrm{NN}c}),
+	- W_c \sigma(V_c x_{c})
+	- \epsilon(x_{c}),
 	\label{NN:eq:UastNN}
 \end{equation}
-که در آن \(x_{\mathrm{NN}c}\) بردار ورودی شبکه عصبی است و به‌صورت \(x_{\mathrm{NN}c}=[\hat{x}^T, \hat{r}^T]^T\) انتخاب می‌شود، به‌گونه‌ای که \(\hat{x}\) حالت‌های تخمین‌زده‌شده را نمایش می‌دهد (به زیربخش \ref{NN:subsection:ObserverDesign} مراجعه کنید)، و \(\hat{r}\) از \eqref{NN:eq:TrackingErrorModFiltered} با جایگزین‌کردن حالت‌های واقعی سیستم با تخمین‌های آن به دست می‌آید. همچنین، \(\epsilon(x_{\mathrm{NN}c})\) یک خطای تقریب کران‌دار است و تابع فعال‌سازی لایه پنهان به فرم
+که در آن \(x_{c}\) بردار ورودی شبکه عصبی است و به‌صورت \(x_{c}=[\hat{x}^T, \hat{r}^T]^T\) انتخاب می‌شود، به‌گونه‌ای که \(\hat{x}\) حالت‌های تخمین‌زده‌شده را نمایش می‌دهد (به زیربخش \ref{NN:subsection:ObserverDesign} مراجعه کنید)، و \(\hat{r}\) از \eqref{NN:eq:TrackingErrorModFiltered} با جایگزین‌کردن حالت‌های واقعی سیستم با تخمین‌های آن به دست می‌آید. همچنین، \(\epsilon(x_{c})\) یک خطای تقریب کران‌دار است و تابع فعال‌سازی لایه پنهان به فرم
 \(\sigma(z) = -1 + \frac{2}{1 + \exp(-2z)}\)
  که از نوع سیگموئیدی است، در نظر گرفته می‌شود \cite{chen2009approximation}. اکیدا صعودی بودن
  \(\sigma(\cdot)\)
@@ -341,29 +341,29 @@ C_i = [1, 0, \ldots, 0]^T
   \(\bar{\sigma}=\sup_{z}\sigma(z)=1\) 
   برقرار است. با این توضیحات، قانون کنترل عصبی-تطبیقی به‌صورت زیر انتخاب می‌شود:
 \begin{equation}
-	u(x_{\mathrm{NN}c})
+	u(x_{c})
 	=
-	- \mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c x_{\mathrm{NN}c})\big),
+	- \mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c x_{c})\big),
 	\label{NN:eq:UNN}
 \end{equation}
  قانون کنترل \eqref{NN:eq:UNN}، از یک شبکه عصبی با \(m_c\) نورون در لایه پنهان استفاده می‌کند. با انتخاب \(q>0\)، \(\Pi_{\Lambda}=\mathrm{diag}\!\big([\Lambda_i^{T}\ \ 1]\big)\) برای \(i=1,\ldots,p\)، و \(\Pi_{c}=\mathrm{diag}(\sigma_j^{2})\) برای \(j=1,\ldots,m_c\)، وزن‌های متناظر طبق رابطه زیر به‌روزرسانی می‌شوند:
 \begin{equation}
 	\begin{split}
-		\Psi_{1c} &\triangleq \mathrm{diag}\left(\Big(1+\left|\ubar{M}^{-1}\big(\hat{W}_c \sigma(\hat{V}_c x_{\mathrm{NN}c})-\bar{m}\big)\right|^q\Big) ^{-\frac{q+1}{q}}\right), \\
+		\Psi_{1c} &\triangleq \mathrm{diag}\left(\Big(1+\left|\ubar{M}^{-1}\big(\hat{W}_c \sigma(\hat{V}_c x_{c})-\bar{m}\big)\right|^q\Big) ^{-\frac{q+1}{q}}\right), \\
 		\Psi_{2c} &\triangleq 
 		\hat{r}^{T} \Pi_{\Lambda}
 		\big(-A_c^{-1}B + K^{-1}\mathcal{L}\tfrac{\partial \Delta u}{\partial u}\big), \\
 		\dot{\hat{W}}_{c}
 		&= \vartheta_{1}
 		\Psi_{1c}^T\Psi_{2c}^T
-		\sigma^{T}\!\big(\hat{V}_{c} x_{\mathrm{NN}c}\big)
+		\sigma^{T}\!\big(\hat{V}_{c} x_{c}\big)
 		- \varrho_{1}\,\|\hat{r}\|\,\hat{W}_{c}, \\
 		\dot{\hat{V}}_{c}
 		&= \vartheta_{2}
 		\Big( \Psi_{2c}\Psi_{1c}
 		\hat{W}_{c}(I_{m_c}-\Pi_{c})
 		\Big)^{T}
-		x_{\mathrm{NN}c}^{T}
+		x_{c}^{T}
 		- \varrho_{2}\,\|\hat{r}\|\,\hat{V}_{c}.
 	\end{split}
 	\label{NN:eq:CtrlWeightsAdapt}
@@ -371,16 +371,16 @@ C_i = [1, 0, \ldots, 0]^T
 ثابت‌های \(\vartheta_1,\vartheta_2>0\) و \(\varrho_1,\varrho_2>0\)، به‌ترتیب نرخ‌های یادگیری و ضرایب میرایی شبکه کنترل کننده را نشان می‌دهند. علاوه بر این، \(\ubar{M}=\mathrm{diag}(\ubar{m}_i)\)، \(\bar{m}=[\bar{m}_i]\in\mathbb{R}^{p}\) و ثابت‌های \(\bar{m}_i\) و \(\ubar{m}_i\) در \eqref{NN:eq:sat_redef} تعریف شده‌اند، و \(\tfrac{\partial \Delta u}{\partial u}\) یک ماتریس قطری است که مؤلفه‌های آن در \eqref{NN:eq:PartialDeltaU_i} داده شده‌اند. با در نظر گرفتن \eqref{NN:eq:r_dot_compact_PI} و جایگذاری قانون کنترل عصبی-تطبیقی
 \eqref{NN:eq:UNN} به همراه قانون کنترل ایده‌آل \eqref{NN:eq:UastNN}، دینامیک سطح لغزش را می‌توان به‌صورت زیر بازنویسی کرد:
 \begin{equation}
-	\dot{r} = -L r + \Xi\big(\gamma\mu\tilde{W}_c \sigma(\hat{V}_c x_{\mathrm{NN}c}) + \nu_c \big),
+	\dot{r} = -L r + \Xi\big(\gamma\mu\tilde{W}_c \sigma(\hat{V}_c x_{c}) + \nu_c \big),
 	\label{NN:eq:r_dot_compact_PI2}
 \end{equation}
 که در آن
 \(
 \nu_c
 =
-W_c \sigma(V_c x_{\mathrm{NN}c}) - \mathrm{sat}_q\big(\gamma \sigma(\hat{V}_c x_{\mathrm{NN}c})\big)
+W_c \sigma(V_c x_{c}) - \mathrm{sat}_q\big(\gamma \sigma(\hat{V}_c x_{c})\big)
 +
-\epsilon(x_{\mathrm{NN}c}) + \delta
+\epsilon(x_{c}) + \delta
 \),
 یک جمله ناشناخته و کران‌دار ناشی از خطای تقریب شبکه عصبی و اثرات عیب عملگر است.
 از آنجا که ماتریس‌های وزن ایده‌آل \( W_c \) و \( V_c \) کران‌دار هستند، یعنی
@@ -391,7 +391,7 @@ W_c \sigma(V_c x_{\mathrm{NN}c}) - \mathrm{sat}_q\big(\gamma \sigma(\hat{V}_c x_
  \(\|\mu\|\leq \bar{\mu}=\sqrt{p}\) 
 به دست می‌آید و رابطه زیر را ارضا می‌کند:
 \[
-\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c x_{\mathrm{NN}c}))-\mathrm{sat}_q(W_c \sigma(\hat{V}_c x_{\mathrm{NN}c})) = \mu \tilde{W}_c \sigma(\hat{V}_c x_{\mathrm{NN}c}).
+\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c x_{c}))-\mathrm{sat}_q(W_c \sigma(\hat{V}_c x_{c})) = \mu \tilde{W}_c \sigma(\hat{V}_c x_{c}).
 \]
 
 \subsection{طراحی رویتگر}
@@ -412,20 +412,20 @@ W_c \sigma(V_c x_{\mathrm{NN}c}) - \mathrm{sat}_q\big(\gamma \sigma(\hat{V}_c x_
 	\label{NN:eq:ObsvGain}
 \end{equation}
 در اینجا، \( \kappa_i>0 \) و \( \alpha_{ij} \) پارامترهای طراحی هستند که به‌گونه‌ای انتخاب می‌شوند که چندجمله‌ای \(s^{\rho_i} + \alpha_{i1}s^{\rho_i-1} + \cdots + \alpha_{i\rho_i}\) برای تمامی زیرسیستم‌ها هرویتز باشد.
-مطابق قضیه تقریب عمومی، یک شبکه عصبی بازگشتی \cite{esfandiari2022neural} می‌تواند \(\psi\) را با یک خطای تقریب به‌دلخواه کوچک \( \epsilon(x_{\mathrm{NN}o}) \) تقریب بزند، یعنی:
+مطابق قضیه تقریب عمومی، یک شبکه عصبی بازگشتی \cite{esfandiari2022neural} می‌تواند \(\psi\) را با یک خطای تقریب به‌دلخواه کوچک \( \epsilon(x_{o}) \) تقریب بزند، یعنی:
 \begin{equation}
 	\psi
 	=
-	W_o \sigma(V_o x_{\mathrm{NN}o})
-	+ \epsilon(x_{\mathrm{NN}o}),
+	W_o \sigma(V_o x_{o})
+	+ \epsilon(x_{o}),
 	\label{NN:eq:PsiIdealNN}
 \end{equation}
-که در آن \(W_o\) و \(V_o\) ماتریس‌های وزن ایده‌آل ناشناخته را نمایش می‌دهند. در معادله فوق، بردار ورودی شبکه عصبی به‌صورت \(x_{\mathrm{NN}o} = [\hat{x}^T, y^T, u^T]^T\) انتخاب می‌شود. بنابراین، \(\psi\) را می‌توان 
+که در آن \(W_o\) و \(V_o\) ماتریس‌های وزن ایده‌آل ناشناخته را نمایش می‌دهند. در معادله فوق، بردار ورودی شبکه عصبی به‌صورت \(x_{o} = [\hat{x}^T, y^T, u^T]^T\) انتخاب می‌شود. بنابراین، \(\psi\) را می‌توان 
 با یک شبکه عصبی با \(m_o\) نورون در لایه پنهان، به فرم زیر تقریب زد:
 \begin{equation}
 	\hat{\psi}
 	=
-	\hat{W}_o \sigma(\hat{V}_o x_{\mathrm{NN}o}),
+	\hat{W}_o \sigma(\hat{V}_o x_{o}),
 	\label{NN:eq:PsihatNN}
 \end{equation}
 که در آن \(\hat{W}_o\) و \(\hat{V}_o\) ماتریس‌های وزن تخمین‌زده‌شده شبکه عصبی را نشان می‌دهند و مطابق رابطه زیر به‌روزرسانی می‌شوند:
@@ -435,14 +435,14 @@ W_c \sigma(V_c x_{\mathrm{NN}c}) - \mathrm{sat}_q\big(\gamma \sigma(\hat{V}_c x_
 		\tilde{y}^{T} C^{T} A_o^{-1} B, \\
 		\dot{\hat{W}}_{o} 
 		&= -\vartheta_{3}
-		\Psi_o^T\sigma^{T}\!\big(\hat{V}_{o} x_{\mathrm{NN}o}\big)
+		\Psi_o^T\sigma^{T}\!\big(\hat{V}_{o} x_{o}\big)
 		- \varrho_{3}\,\|\tilde{y}\|\,\hat{W}_{o}, \\
 		\dot{\hat{V}}_{o} 
 		&= -\vartheta_{4}
 		\Big(
 		\Psi_o \hat{W}_{o}(I_{m_o}-\Pi_{o})
 		\Big)^{T}
-		x_{\mathrm{NN}o}^{T}
+		x_{o}^{T}
 		- \varrho_{4}\,\|\tilde{y}\|\,\hat{V}_{o},
 	\end{split}
 	\label{NN:eq:ObsvWeightsAdapt}
@@ -456,17 +456,17 @@ W_c \sigma(V_c x_{\mathrm{NN}c}) - \mathrm{sat}_q\big(\gamma \sigma(\hat{V}_c x_
 	\end{split}
 	\label{NN:eq:ObsvErrorDyn}
 \end{equation}
-در اینجا، \(\tilde{\psi}=\tilde{W}_o \sigma(\hat{V}_o x_{\mathrm{NN}o}) + \nu_o\)، و \( A_o = \mathrm{diag}(A_i - C_i^T h_i) \) یک ماتریس هرویتز است. علاوه بر این،
+در اینجا، \(\tilde{\psi}=\tilde{W}_o \sigma(\hat{V}_o x_{o}) + \nu_o\)، و \( A_o = \mathrm{diag}(A_i - C_i^T h_i) \) یک ماتریس هرویتز است. علاوه بر این،
 \[
 \nu_o
 =
 W_o \big(
-\sigma(V_o x_{\mathrm{NN}o})
+\sigma(V_o x_{o})
 -
-\sigma(\hat{V}_o x_{\mathrm{NN}o})
+\sigma(\hat{V}_o x_{o})
 \big)
 +
-\epsilon(x_{\mathrm{NN}o}).
+\epsilon(x_{o}).
 \]
 با همان استدلال به‌کاررفته در \eqref{NN:eq:r_dot_compact_PI2}، کران‌داری وزن‌های ایده‌آل و تابع فعال‌سازی، وجود یک ثابت ناشناخته \(\bar{\nu}_o > 0\) را نتیجه می‌دهد به‌گونه‌ای که \(\|\nu_o\| \leq \bar{\nu}_o\). مکانیزم یادگیری بهره تخمین‌گر حالت برای اطمینان از آن به کار گرفته می‌شود که خطای خروجی رویتگر از یک آستانه از پیش تعریف‌شده \( \lambda_{\kappa_i} > 0 \) کوچک‌تر شود. ازاین‌رو،
 \begin{equation}
@@ -529,14 +529,14 @@ W_o \big(
 	برای یک \( Q = Q^T > 0 \) معین. با مشتق‌گیری زمانی از \eqref{NN:eq:Lyap1} و جایگذاری دینامیک خطای رویتگر \eqref{NN:eq:ObsvErrorDyn}، دینامیک سطح لغزش \eqref{NN:eq:r_dot_compact_PI2}، و قوانین تطبیق \eqref{NN:eq:CtrlWeightsAdapt} و \eqref{NN:eq:ObsvWeightsAdapt}، نتیجه زیر حاصل می‌شود:
 	\begin{equation}
 		\begin{split}
-			\dot{V} &= r^T \Big( -L r + \Xi\big(\gamma\mu\tilde{W}_c \sigma(\hat{V}_c x_{\mathrm{NN}c}) + \nu_c \big) \Big) + \tilde{x}^T\big(A_o^T P + PA_o\big)\tilde{x} \\ 
-			&+ \frac{1}{2}\big(\tilde{W}_o \sigma(\hat{V}_o x_{\mathrm{NN}o}) + \nu_o \big)^TB^TP\tilde{x} + \frac{1}{2}\tilde{x}^TPB\big(\tilde{W}_o \sigma(\hat{V}_o x_{\mathrm{NN}o}) + \nu_o \big) \\
+			\dot{V} &= r^T \Big( -L r + \Xi\big(\gamma\mu\tilde{W}_c \sigma(\hat{V}_c x_{c}) + \nu_c \big) \Big) + \tilde{x}^T\big(A_o^T P + PA_o\big)\tilde{x} \\ 
+			&+ \frac{1}{2}\big(\tilde{W}_o \sigma(\hat{V}_o x_{o}) + \nu_o \big)^TB^TP\tilde{x} + \frac{1}{2}\tilde{x}^TPB\big(\tilde{W}_o \sigma(\hat{V}_o x_{o}) + \nu_o \big) \\
 			&+ \mathrm{Tr}\Big(\tilde{W}_c^T \varrho_1^{-1} \big( -\vartheta_{1}
 			\Psi_{1c}^T\Psi_{2c}^T
-			\sigma^{T}\!\big(\hat{V}_{c} x_{\mathrm{NN}c}\big)
+			\sigma^{T}\!\big(\hat{V}_{c} x_{c}\big)
 			+ \varrho_{1}\,\|\hat{r}\|\,\hat{W}_{c} \big) \Big) \\
 			&+ \mathrm{Tr}\Big(\tilde{W}_o^T \varrho_3^{-1} \big( \vartheta_{3}
-			\Psi_o^T\sigma^{T}\!\big(\hat{V}_{o} x_{\mathrm{NN}o}\big)
+			\Psi_o^T\sigma^{T}\!\big(\hat{V}_{o} x_{o}\big)
 			+ \varrho_{3}\,\|\tilde{y}\|\,\hat{W}_{o} \big) \Big).
 		\end{split}
 		\label{NN:eq:Lyap1dot2}
@@ -623,14 +623,14 @@ W_o \big(
 				\Big(\Psi_{2c}\Psi_{1c}
 				\hat{W}_{c}(I_{m_c}-\Pi_{c})
 				\Big)^{T}
-				x_{\mathrm{NN}c}^{T}
+				x_{c}^{T}
 				- \mathcal{A}_{c} V_{c}, \\
 				\mathcal{F}_{o}
 				&= \vartheta_{4}
 				\Big(
 				\Psi_o \hat{W}_{o}(I_{m_o}-\Pi_{o})
 				\Big)^{T}
-				x_{\mathrm{NN}o}^{T}
+				x_{o}^{T}
 				- \mathcal{A}_{o} V_{o},
 			\end{split}
 			\label{NN:eq:FV_co}
@@ -711,7 +711,7 @@ T(\xi) = \begin{bmatrix}
 \]
 که در آن \(\beta_2=0.9\beta_1^2-\beta_1+1\) است. در اینجا، \(\beta_1(\cdot)\) نگاشت وارون متناظر با خروجی را نشان می‌دهد، یعنی \(\xi_1=\beta_1(x_1)\)، با \(\beta_1(0)=0\).
 از آنجا که \(\frac{d y}{d\xi_1}
-=0.9\xi_1^2-\xi_1+1>0\)، نگاشت اکیداً یکنوا است و در نتیجه به‌طور سراسری وارون‌پذیر است. علاوه بر این،
+=0.9\xi_1^2-\xi_1+1>0\) نگاشت اکیداً یکنوا است، در نتیجه به‌طور سراسری وارون‌پذیر است. علاوه بر این،
 \[
 \frac{\partial \psi}{\partial u}
 =
