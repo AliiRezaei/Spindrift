@@ -1,10 +1,14 @@
 \chapter{کنترل رویداد محور}
+\section{کنترل رویداد-محور هم‌مکان با رویتگر}
+\label{NN:section:Co-locatedObsreverWithETC}
+
+توضیح درمورد هم‌مکان\LTRfootnote{\lr{Co-located}} بودن رویتگر با کنترل‌کننده و ارجاع به \cite{narayanan2018event}.
 
 
 فرض کنید 
 \(\{t_k\}\)
 برای 
-\(k=1,2,\ldots\)
+\(k=0,1,\ldots\)
 بیانگر یک دنباله افزایشی یکنوا\LTRfootnote{\lr{Monotonically increasing sequence}} از زمان باشد، به‌نحوی که 
 \(t_{0}=0\)
 و
@@ -26,23 +30,23 @@
 \(\check{x}_c\)
 برای زمان‌های 
 \(t_k<t\leq t_{k+1}\)
-تغییر نمی‌کند و همان مقدار 
-\(\check{x}_c(t_k)\)
-را از طریق یک نگهدارنده مرتبه صفر\LTRfootnote{Zero-Order Holder (ZOH)} حفظ می‌کند. خطای فعال‌سازی رویداد را با 
+که به‌عنوان بازه گذر\LTRfootnote{\lr{Flow interval}} شناخته می‌شود، تغییر نمی‌کند و همان مقدار 
+\(x_c(t_k)\)
+را از طریق یک نگهدارنده مرتبه صفر\LTRfootnote{Zero-Order Holder (ZOH)} حفظ می‌کند. در بازه گذر، خطای فعال‌سازی رویداد با 
 \(e_s\)
-نشان داده و به‌فرم زیر تعریف می‌کنیم:
+نشان داده شده و به‌فرم زیر تعریف می‌شود:
 \begin{equation}
 	e_s = x_c - \check{x}_c, \quad t_k < t \leq t_{k+1}.
 	\label{NN:eq:es_flow}
 \end{equation}
-لحظه تحریک \(t_k\) بر اساس شرط تحریک رویداد تعیین می‌شود که شامل خطای تحریک رویداد \eqref{NN:eq:es_flow} و یک مقدار آستانه است. به محض اینکه \(e_s\) از مقدار آستانه فراتر رود (در لحظه زمانی \(t = t_k\))، مکانیزم تحریک، ارسال بردار حالت فعلی \(x_c\) را آغاز می‌کند. آخرین بردار حالتِ مبتنی بر رویداد که مقدار آن حفظ شده بود، یعنی \(\check{x}_c\)، به مقدار جدید جهش می‌کند (یعنی \(\check{x}_c^+ = x_c\)) و این مقدار برای بازه زمانی \(t_k < t \leq t_{k+1}\) ثابت می‌ماند؛
+لحظه تحریک \(t_k\) بر اساس شرط تحریک رویداد تعیین می‌شود که شامل خطای تحریک رویداد \eqref{NN:eq:es_flow} و یک مقدار آستانه است. به محض اینکه \(e_s\) در لحظه زمانی \(t = t_k\) از مقدار آستانه فراتر رود، مکانیزم تحریک، ارسال اطلاعات فعلی \(x_c\) را آغاز می‌کند. آخرین ورودی ارسال‌شده مبتنی بر رویداد که مقدار آن حفظ شده بود، یعنی \(\check{x}_c\)، به مقدار جدید جهش می‌کند، یعنی \(\check{x}_c^+ = x_c\) و این مقدار برای بازه گذر ثابت می‌ماند؛
 در اینجا \(\check{x}_c^+ =\check{x}_c(t_k^+)\) است و \(t_k^+\) لحظه زمانی بلافاصله پس از \(t_k\) را نشان می‌دهد. سپس خطای تحریک رویداد برای وقوع رویداد بعدی، صفر می‌شود:
 \begin{equation}
 	e_s^+ = 0, \quad  t=t_k. 
 	\label{NN:eq:es_reset}
 \end{equation}
 
-\begin{lemma} []
+\begin{lemma} [\cite{sahoo2015neural}]
 	\label{NN:lemma:EDfuncAppr}
 	فرض کنید \(f(x):\Omega \rightarrow \mathbb{R}^{n}\) تابعی هموار و به‌طور یکنواخت پیوسته در یک مجموعه فشرده برای تمام \(x \in \Omega \subset \mathbb{R}^{n}\) باشد. در این صورت، شبکه عصبی‌ای با تعداد کافی نورون در لایه پنهان وجود دارد که در آن تابع \(f(x)\) با استفاده از وزن‌های ثابت و تابع فعال‌سازی رویداد-محور، به صورت زیر تقریب زده می‌شود:
 	\begin{equation}
@@ -51,45 +55,319 @@
 	که در آن \(W\) و \(V\) ماتریس‌های وزن شبکه عصبی هدف هستند، \(\sigma(\cdot)\) تابع فعال‌سازی رویداد-محورِ کران‌دار است و \(\epsilon(\check{x},e_s)\) خطای بازسازی شبکه عصبی رویداد-محور می‌باشد؛ همچنین \(\check{x}\) نشان‌دهنده آخرین حالت نمونه‌برداری‌شده بر اساس رویداد است که از طریق نگهدارنده مرتبه صفر حفظ شده است.
 \end{lemma}
 
+\subsection{کنترل رویداد-محور با قوانین یادگیری جهشی}
+\label{NN:subsection:ETCControlAndLearningLaws}
+
 درواقع، لم \ref{NN:lemma:EDfuncAppr} به‌عنوان یک نتیجه ارزشمند از \textit{قضیه 1 }در مرجع \cite{sahoo2015neural} استخراج شده است. یادآوری می‌گردد که در قضیه \ref{NN:theorem:existence_u_star} ثابت شد که یک قانون کنترل 
 \(u^\ast\)
 وجود دارد که شرایط مسئله را برآورده می‌سازد. این قانون کنترلی برای پیکربندی از 
 \(x_c\)
-پیوسته به‌عنوان ورودی استفاده می‌کند که در فصل قبلی بررسی شد. ادغام این موضوع با لم اخیر، این اجازه را می‌دهد که بجای بروزرسانی مقادیر سیگنال کنترلی به‌صورت پیوسته زمان، از نسخه رویداد-محور آن استفاده شود. با این استدلال، می‌توان قانون کنترل را به‌فرم زیر انتخاب کرد:
+پیوسته به‌عنوان ورودی استفاده می‌کند که در فصل قبلی بررسی شد. ادغام این موضوع با لم اخیر، این اجازه را می‌دهد که بجای بروزرسانی مقادیر سیگنال کنترلی به‌صورت پیوسته زمان، از نسخه رویداد-محور آن استفاده شود. با این استدلال، می‌توان قانون کنترل را در بازه گذر به‌فرم زیر انتخاب کرد:
 \begin{equation}
 	u(\check{x}_{c})
 	=
-	- \mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c \check{x}_{c})\big),
+	- \mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c \check{x}_{c})\big), \quad t_k<t\leq t_{k+1},
 	\label{NN:eq:UETC}
 \end{equation}
-به‌منظور کاهش بار محاسباتی، برای بروزرسانی ماتریس‌های وزن شبکه عصبی نیز یک ساختار رویداد محور پیشنهاد می‌شود. این ساختار بایستی به‌گونه‌ای باشد که برای زمان‌های 
-\(t_k<t\leq t_{k+1}\)
-ثابت بوده و صرفا برای لحظاتی که رویدادی اتفاق بیفتد، بطور خاص برای
+از آنجایی که آخرین ورودی ارسال‌شده در 
+\(t=t_k\)
+بروزرسانی می‌شود، قانون کنترل رویداد-محور \eqref{NN:eq:UETC} نیز به‌هنگام رویداد بروزرسانی می‌گردد. به‌منظور کاهش بار محاسباتی، برای بروزرسانی ماتریس‌های وزن شبکه عصبی نیز یک ساختار رویداد محور پیشنهاد می‌شود. این ساختار بایستی به‌گونه‌ای باشد که در بازه گذر ثابت بوده و صرفا برای لحظاتی که رویدادی اتفاق بیفتد، بطور خاص برای
 \(t=t_k\)،
 ماتریس‌های وزن شبکه را بروزرسانی کند. بنابراین از قوانین یادگیری زیر بجای \eqref{NN:eq:CtrlWeightsAdapt} استفاده می‌شود:
-\begin{equation}
-	\begin{split}
-		\Psi_{1c} &\triangleq \mathrm{diag}\left(\Big(1+\left|\ubar{M}^{-1}\big(\hat{W}_c \sigma(\hat{V}_c \check{x}_{c})-\bar{m}\big)\right|^q\Big) ^{-\frac{q+1}{q}}\right), \\
-		\Psi_{2c} &\triangleq 
-		\hat{r}^{T} \Pi_{\Lambda}
-		\big(-A_c^{-1}B + K^{-1}\mathcal{L}\tfrac{\partial \Delta u}{\partial u}\big), \\
-		\hat{W}_{c}^+
-		&= \hat{W}_{c} + \vartheta_{1}
-		\Psi_{1c}^T\Psi_{2c}^T
-		\sigma^{T}\!\big(\hat{V}_{c} \check{x}_{c}\big)
-		- \varrho_{1}\,\|\hat{r}\|\,\hat{W}_{c}, \\
-		\hat{V}_{c}^+
-		&= \hat{V}_{c} + \vartheta_{2}
-		\Big( \Psi_{2c}\Psi_{1c}
-		\hat{W}_{c}(I_{m_c}-\Pi_{c})
-		\Big)^{T}
-		\check{x}_{c}^{T}
-		- \varrho_{2}\,\|\hat{r}\|\,\hat{V}_{c}.
-	\end{split}
-	\label{NN:eq:CtrlWeightsAdaptETC}
-\end{equation}
+\begin{subequations}
+	\begin{align}
+		\begin{split}
+			\Psi_{1c} &\triangleq \mathrm{diag}\left(\Big(1+\left|\ubar{M}^{-1}\big(\hat{W}_c \sigma(\hat{V}_c \check{x}_{c})-\bar{m}\big)\right|^q\Big) ^{-\frac{q+1}{q}}\right), \\
+			\Psi_{2c} &\triangleq 
+			\hat{r}^{T} \Pi_{\Lambda}
+			\big(-A_c^{-1}B + K^{-1}\mathcal{L}\tfrac{\partial \Delta u}{\partial u}\big),
+			\label{NN:eq:CtrlWeightsAdaptETC_A}
+		\end{split}
+		&\quad t = t_k,
+		\\[1ex]
+		\begin{split}
+			\hat{W}_{c}^+
+			&= \vartheta_{1}
+			\Psi_{1c}^T\Psi_{2c}^T
+			\sigma^{T}\!\big(\hat{V}_{c} \check{x}_{c}\big) + (1 - \varrho_{1}\,\|\hat{r}\|)\,\hat{W}_{c}, \\
+			\hat{V}_{c}^+
+			&= \vartheta_{2}
+			\Big( \Psi_{2c}\Psi_{1c}
+			\hat{W}_{c}(I_{m_c}-\Pi_{c})
+			\Big)^{T}
+			\check{x}_{c}^{T}
+			+ (1 - \varrho_{2}\,\|\hat{r}\|)\,\hat{V}_{c},
+			\label{NN:eq:CtrlWeightsAdaptETC_B}
+		\end{split}
+		&\quad t = t_k,
+		\\[1ex]
+		\begin{split}
+			\dot{\hat{W}}_{c}
+			&= 0, \\
+			\dot{\hat{V}}_{c}
+			&= 0,
+			\label{NN:eq:CtrlWeightsAdaptETC_C}
+		\end{split}
+		&\quad t_k < t \leq t_{k+1}.
+	\end{align}
+\end{subequations}
+
+\subsection{رویتگر عصبی-تطبیقی با قوانین یادگیری جهشی}
+\label{NN:subsection:ETCObserverLearningLaws}
+
+\begin{subequations}
+	\begin{align}
+		\begin{split}
+			\Psi_o &\triangleq
+			\tilde{y}^{T} C^{T} A_o^{-1} B,
+			\label{NN:eq:ObsvWeightsAdaptETC_A}
+		\end{split}
+		&\quad t = t_k,
+		\\[1ex]
+		\begin{split}
+			\hat{W}_{o}^+ 
+			&= -\vartheta_{3}
+			\Psi_o^T\sigma^{T}\!\big(\hat{V}_{o} \check{x}_{o}\big)
+			+ (1 - \varrho_{3}\,\|\tilde{y}\|)\,\hat{W}_{o}, \\
+			\hat{V}_{o}^+ 
+			&= -\vartheta_{4}
+			\Big(
+			\Psi_o \hat{W}_{o}(I_{m_o}-\Pi_{o})
+			\Big)^{T}
+			\check{x}_{o}^{T}
+			+ (1 - \varrho_{4}\,\|\tilde{y}\|)\,\hat{V}_{o},
+			\label{NN:eq:ObsvWeightsAdaptETC_B}
+		\end{split}
+		&\quad t = t_k,
+		\\[1ex]
+		\begin{split}
+			\dot{\hat{W}}_{o}
+			&= 0, \\
+			\dot{\hat{V}}_{o}
+			&= 0,
+			\label{NN:eq:ObsvWeightsAdaptETC_C}
+		\end{split}
+		&\quad t_k < t \leq t_{k+1}.
+	\end{align}
+\end{subequations}
 
 
+در کنترل رویداد-محور پیشنهادی، 
+
+\lr{Flow dynamics}
+دینامیک گذر
+\lr{Flow interval}
+بازه گذر
+\lr{Reset dynamics}
+لحظه وقوع رویداد
+\lr{Event-trigger instant}
+
+\[
+x_{c}=
+\begin{bmatrix}
+	\hat{x} \\
+	\hat{r}
+\end{bmatrix}
+\]
+
+\[
+\dot{x}_{c}=
+\begin{bmatrix}
+	\dot{\hat{x}} \\
+	\dot{\hat{r}}
+\end{bmatrix}
+\]
+
+\[
+\dot{x}_{c}=
+\begin{bmatrix}
+	A \hat{x} + B\hat{\psi} + H(y - \hat{y}) \\
+	-\Pi_{\Lambda} \dot{\tilde{x}} + \dot{r}
+\end{bmatrix}
+\]
+
+\[
+\dot{x}_{c}=
+\begin{bmatrix}
+	A \hat{x} + B\hat{\psi} + H(y - \hat{y}) \\
+	-\Pi_{\Lambda} \dot{\tilde{x}} + -L r + \Xi\big(\gamma\mu\tilde{W}_c \sigma(\hat{V}_c x_{c}) + \nu_c \big)
+\end{bmatrix}
+\]
+
+\[
+\dot{x}_{c}=
+\begin{bmatrix}
+	A \hat{x} + B\hat{\psi} + H(y - \hat{y}) \\
+	-\Pi_{\Lambda} (A_o \tilde{x} + B\tilde{\psi}) + -L r + \Xi\big(\gamma\mu\tilde{W}_c \sigma(\hat{V}_c x_{c}) + \nu_c \big)
+\end{bmatrix}
+\]
+
+\[
+\dot{x}_{c}=
+\begin{bmatrix}
+	A \hat{x} + B\hat{\psi} + H(y - \hat{y}) \\
+	-\Pi_{\Lambda} (A_o \tilde{x} + B\tilde{\psi}) + -L (\hat{r} + \Pi_{\Lambda} \tilde{x}) + \Xi\big(\gamma\mu\tilde{W}_c \sigma(\hat{V}_c x_{c}) + \nu_c \big)
+\end{bmatrix}
+\]
+
+\section{تحلیل همگرایی و پایداری} \label{NN:section:ETCStabilityAnalysis}
+
+یک سیستم دینامیکی ضربه‌ای\LTRfootnote{\lr{Impulsive dynamical system}} غیرخطی با شرایط اولیه
+\(\chi(0)=\chi_0\)
+را در نظر بگیرید که به‌صورت زیر
+بیان می‌شود:
+\begin{subequations}
+	\begin{alignat}{3}
+		\dot{\chi} &= F_c(\chi), \qquad & \chi\in\mathcal{C}, \qquad & \chi\notin\mathcal{Z},
+		\label{NN:eq:impulsive_system_flow} \\
+		\Delta \chi &= F_d(\chi), \qquad & \chi\in\mathcal{D}, \qquad & \chi\in\mathcal{Z}.
+		\label{NN:eq:impulsive_system_jump}
+	\end{alignat}
+\end{subequations}
+که در آن، \(\chi\in\mathcal{D}\subset\mathbb{R}^{n_\chi}\) بردار حالت افزوده\LTRfootnote{\lr{Augmented states}} 
+است. همچنین، \(\mathcal{C}\subset\mathcal{D}\) و
+\(\mathcal{Z}\subset\mathcal{D}\)
+به‌ترتیب مجموعه‌های گذر و جهش هستند و مطابق 
+\(\mathcal{C}=\{\chi \in \mathcal{D}:\|e_s\| \leq \sigma_{tr}\}\)
+و
+\(\mathcal{Z}=\{\chi \in \mathcal{D}:\|e_s\| > \sigma_{tr}\}\)
+تعریف می‌شوند که در آن 
+\(\mathcal{D}\)
+یک مجموعه باز شامل مبدا است و 
+\(\sigma_{tr}\)
+آستانه فعال‌سازی رویداد را نشان می‌دهد و در ادامه به طراحی آن پرداخته خواهد شد. افزون بر این،
+\(
+\Delta\chi=\chi(t^+)-\chi(t),
+\)
+که در آن،
+\(
+\chi(t^+)=\lim_{\varepsilon\to 0^+}\chi(t+\varepsilon)
+\)
+است. توابع غیرخطی
+\(F_c(\chi)\in\mathbb{R}^{n_\chi}\) و
+\(F_d(\chi)\in\mathbb{R}^{n_\chi}\)، به‌ترتیب، دینامیک گذر و دینامیک بازنشانی سیستم دینامیکی ضربه‌ای را توصیف می‌کنند.
 
 
+\begin{lemma}[\cite{sahoo2015neural}]
+	\label{NN:lemma:impulsive_system_stability}
+	سیستم دینامیکی ضربه‌ای \eqref{NN:eq:impulsive_system_flow} و \eqref{NN:eq:impulsive_system_jump} را در نظر بگیرید. فرض کنید که جهش‌ها در لحظات زمانی متمایز رخ می‌دهند و یک تابعی پیوسته مشتق‌پذیر به‌صورت \(V:\mathcal{D}\to\mathbb{R}\) و توابع کلاس
+	\(\mathcal{K}\)، \(\alpha(\cdot)\) و \(\beta(\cdot)\)
+	وجود دارند، به‌طوری‌که
+	\begin{subequations}
+		\begin{align}
+			\alpha(\|\chi\|) \leq V(\chi) \leq \beta(\|\chi\|),&
+			\qquad \chi \in \mathcal{D}
+			\label{NN:eq:lemma_1_3}
+			\\
+			\frac{\partial V(\chi)}{\partial \chi}F_c(\chi) < 0,&
+			\qquad \chi \in \mathcal{D},\quad
+			\chi \notin \mathcal{Z},\quad \|\chi\|>\Gamma
+			\label{NN:eq:lemma_1_4}
+			\\
+			V\bigl(\chi+F_d(\chi)\bigr)-V(\chi)\leq 0,&
+			\qquad \chi\in\mathcal{D},\quad
+			\chi\in\mathcal{Z},\quad \|\chi\|>\Gamma
+			\label{NN:eq:lemma_1_5}
+		\end{align}
+	\end{subequations}
+	که در آن، \(\Gamma>0\) به‌گونه‌ای است که
+	\(
+	\mathcal{B}_{\alpha^{-1}(\beta(\Gamma))}
+	=
+	\left\{
+	\chi\in\mathbb{R}^{n_\chi}:
+	\|\chi\|<\alpha^{-1}\bigl(\beta(\Gamma)\bigr)
+	\right\}
+	\subset\mathcal{D}
+	\)،
+	و
+	\(
+	\eta>\beta(\Gamma)
+	\).
+	علاوه بر این، فرض کنید که
+	\(
+	\theta\triangleq
+	\sup_{\chi\in\overline{\mathcal{B}}_{\Gamma}\cap\mathcal{Z}}
+	V\bigl(\chi+F_d(\chi)\bigr)
+	\)
+	وجود داشته باشد. در این صورت، سیستم دینامیکی ضربه‌ای غیرخطی وابسته به حالت، مطابق روابط  \eqref{NN:eq:impulsive_system_flow} و \eqref{NN:eq:impulsive_system_jump}، کرانداری نهایی یکنواخت را با کران
+	\(
+	\chi\triangleq\alpha^{-1}(\eta),
+	\eta\triangleq\max\{\beta(\Gamma),\theta\}
+	\)
+	دارا است. همچنین، کران بالای 
+	\(\chi\)
+	از رابطه
+	\(
+	\limsup_{t\to\infty}\|\chi(t)\|
+	\leq \alpha^{-1}\bigl(\beta(\Gamma)\bigr)
+	\)
+	تبعیت می‌کند.
+\end{lemma}
+
+\begin{theorem}
+	صورت قضیه.
+\end{theorem}
+اولش باید بگی که 
+\((\cdot)_e\)
+ینی چی!
+\begin{proof}
+	با تعریف بردار حالت افزوده به‌فرم 
+	\(
+	\chi = [x_c^T, \check{x}_c^T, \mathrm{vec}(\tilde{W}_c)^T, \mathrm{vec}(\tilde{W}_o)^T]^T
+	\)،
+	سیستم دینامیکی ضربه‌ای بیان‌شده در  \eqref{NN:eq:impulsive_system_flow} و \eqref{NN:eq:impulsive_system_jump}، دارای دینامیک گذر و جهش زیر خواهد بود:
+	\begin{subequations}
+		\begin{alignat}{3}
+			F_c(\chi) &= [\dot{x}_c^T, 0^T, 0^T, 0^T]^T, \quad & \chi\in\mathcal{C}, \quad & \chi\notin\mathcal{Z},
+			\label{NN:eq:impulsive_system_flowFc} \\
+			F_d(\chi) &= [0^T, e_s^T, \mathrm{vec}(\tilde{W}^+_c-\tilde{W}_c)^T, \mathrm{vec}(\tilde{W}^+_o-\tilde{W}_o)^T]^T, \quad & \chi\in\mathcal{D}, \quad & \chi\in\mathcal{Z}.
+			\label{NN:eq:impulsive_system_jumpFd}
+		\end{alignat}
+	\end{subequations}
+	برای اثبات پایداری، کافی است به کمک لم \ref{NN:lemma:impulsive_system_stability} نشان‌داده شود که ناتساوی \eqref{NN:eq:lemma_1_4} برای دینامیک گذر \eqref{NN:eq:impulsive_system_flowFc} و ناتساوی \eqref{NN:eq:lemma_1_5} برای دینامیک بازنشانی  \eqref{NN:eq:impulsive_system_jumpFd} برقرار هستند. این دو مورد در قالب دو بند متفاوت در ادامه بررسی می‌شوند. بدین‌ترتیب، ابتدا به بررسی دینامیک گذر پرداخنه می‌شود. برای 
+	\(t_k<t\leq t_{k+1}\)
+	کاندید لیاپانف زیر را درنظر بگیرید:
+	\begin{equation}
+		V(\chi) = \frac{1}{2}\chi^T\bar{P}\chi,
+		\label{NN:eq:LyapETC}
+	\end{equation}
+	که در آن، 
+	\(\bar{P}=\mathrm{diag}(P, I, P, I, \varrho_1^{-1}, \varrho_3^{-1})\)
+	و مجدداً 
+	\(P\)
+	از حل معادله لیاپانف \eqref{NN:eq:LyapEqAc} یافت می‌شود. یادآوری می‌شود که برای یک ماتریس دلخواه  
+	\(A\)
+	تساوی 
+	\(\mathrm{vec}(A)^T\mathrm{vec}(A)=\mathrm{Tr}(A^TA)\)
+	برقرار است. مشتق‌گیری از کاندید لیاپانف \eqref{NN:eq:LyapETC} در راستای مسیرهای سیستم دینامیکی ضربه‌ای، نتیجه می‌دهد:
+	\begin{equation}
+		\begin{split}
+			\dot{V}(\chi) &= \frac{1}{2}\left( \dot{\tilde{x}}^TP\tilde{x} + \tilde{x}^TP\dot{\tilde{x}} + 2\hat{r}^T\dot{\hat{r}}\right) \\
+			&+ \frac{1}{2} \left( \dot{\tilde{x}}_e^TP\tilde{x}_e + \tilde{x}_e^TP\dot{\tilde{x}}_e + 2\hat{r}_e^T\dot{\hat{r}}_e \right)  \\
+			&+ \mathrm{Tr}(\tilde{W}_c^T\dot{\tilde{W}}_c) + \mathrm{Tr}(\tilde{W}_o^T\dot{\tilde{W}}_o).
+		\end{split}
+		\label{NN:eq:dotLyapETC1}
+	\end{equation}
+	از آنجایی که در بازه گذر،
+	\(\dot{\tilde{x}}_e\)،
+	\(\dot{\hat{r}}_e\)،
+	\(\dot{\tilde{W}}_c\)
+	و
+	\(\dot{\tilde{W}}_o\)
+	برابر صفر هستند، رابطه \eqref{NN:eq:dotLyapETC1} را می‌توان ساده‌تر نوشت.
+	\begin{equation}
+		\dot{V}(\chi) = \frac{1}{2}\left( \dot{\tilde{x}}^TP\tilde{x} + \tilde{x}^TP\dot{\tilde{x}} + 2\hat{r}^T\dot{\hat{r}}\right)
+		\label{NN:eq:dotLyapETC2}
+	\end{equation}
+	
+%	در رابطه فوق، زیرنویس 
+%	\((\cdot)_e\)
+%	نشان‌دهنده متغیر نمونه‌برداری‌شده بر اساس رویداد بوده و  روابط  
+%	\(\tilde{x}_e\)
+%	و
+%	\(\hat{r}_e\)
+%	برقرار هستند.
+	
+\end{proof}
 
