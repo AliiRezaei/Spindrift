@@ -3,7 +3,7 @@
 \section{مقدمه}
 \label{NN:section:IntroToETC}
 
-\input{../Src/TikZ/KindsOfETC}
+%\input{../Src/TikZ/KindsOfETC}
 
 
 
@@ -54,9 +54,9 @@
 \(u(\hat{r}(t_k))\)
 به‌ترتیب ورودی شبکه عصبی کنترل‌کننده و ورودی کنترلی را نشان می‌دهند. از این پس، 
 \(\hat{r}(t_k)\)
-را آخرین ورودی ارسال‌شده نامیده و به‌اختصار با 
+آخرین ورودی ارسال‌شده نامیده و به‌اختصار با 
 \(\hat{r}_e\)
-نشان می‌دهیم. در سراسر این فصل، زیرنویس 
+نشان‌داده می‌شود. در سراسر این فصل، زیرنویس 
 \((\cdot)_e\)
 برای یک سیگنال، نشانگر مبتنی بر رویداد بودن آن سیگنال است؛ بدین معنی که در مواقعی که رویدادی رخ دهد، نمونه‌برداری از سیگنال انجام می‌پذیرد. شایان ذکر است، 
 \(\hat{r}_e\)
@@ -68,7 +68,7 @@
 \(\mathcal{E}\)
 نشان داده شده و به‌فرم زیر تعریف می‌شود:
 \begin{equation}
-	\mathcal{E} = \hat{r} - \hat{r}_e, \quad t_k < t \leq t_{k+1}.
+	\mathcal{E} = \hat{r}_e - \hat{r}, \quad t_k < t \leq t_{k+1}.
 	\label{NN:eq:es_flow}
 \end{equation}
 لحظه تحریک \(t_k\) بر اساس شرط تحریک رویداد تعیین می‌شود که شامل خطای تحریک رویداد \eqref{NN:eq:es_flow} و یک مقدار آستانه است. به محض اینکه \(\mathcal{E}\) در لحظه زمانی \(t = t_k\) از مقدار آستانه فراتر رود، مکانیزم تحریک، ارسال اطلاعات فعلی \(\hat{r}\) را آغاز می‌کند. آخرین ورودی ارسال‌شده مبتنی بر رویداد که مقدار آن حفظ شده بود، یعنی \(\hat{r}_e\)، به مقدار جدید جهش می‌کند، یعنی \(\hat{r}^+ = \hat{r}\) و این مقدار برای بازه گذر ثابت می‌ماند؛
@@ -142,6 +142,33 @@
 		&\quad t_k < t \leq t_{k+1}.
 	\end{align}
 \end{subequations}
+باتوجه به تعریف جدید ورودی کنترلی در \eqref{NN:eq:UETC}، دینامیک سطح لغزش نیازمند محاسبه مجدد است. علاوه بر این، نسخه رویداد-محور
+\(\hat{r}\)
+یعنی
+\(\hat{r}_e\)
+نیز بایستی به‌درستی محاسبه گردد. معادله 
+\(\dot{r} = -L r + \Xi \tilde{u}\)
+با 
+\(\tilde{u} = \gamma(u-u^\ast)+(\gamma - I)u^\ast+\delta\)
+در فصل قبلی استخراج شد. از طرفی ارتباط بین 
+\(\hat{r}\)
+و
+\(r\)
+در \eqref{NN:eq:r_hat} بیان شد. با این توضیحات و با استفاده از \eqref{NN:eq:es_flow}، دینامیک سطح لغزش نمونه‌برداری‌شده که از حالت‌های تخمینی استفاده می‌کند، مستقیماً به‌فرم زیر محاسبه می‌شود:
+\[
+\dot{r} = -L r + \Xi \big( \gamma(u-u^\ast)+(\gamma - I)u^\ast+\delta \big)
+\]
+
+\[
+\dot{r} = -L r + \Xi \big( - \gamma(\mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c \hat{r}_e)-u^\ast)+(\gamma - I)u^\ast+\delta \big)
+\]
+
+\lr{dot r --> dot r\_hat, replace r\_e --> e+r, simplify r\_hat, done}
+
+\[
+\dot{\hat{r}}_e = -L r + \Xi \tilde{u}
+\]
+
 
 \subsection{رویتگر عصبی-تطبیقی با قوانین یادگیری جهشی}
 \label{NN:subsection:ETCObserverLearningLaws}
@@ -274,6 +301,20 @@ x_{c}=
 \end{bmatrix}
 \]
 
+\subsection{رویتگر عصبی-تطبیقی هم‌مکان با سنسور}
+\label{NN:subsection:ETCContObserverLearningLaws}
+از همان مدل ارائه‌شده در \eqref{NN:eq:ObsvModel} با قوانین یادگیری \eqref{NN:eq:ObsvWeightsAdapt} و \eqref{NN:eq:ObsvAdaptiveKappa} استفاده می‌شود. لازم به ذکر است که ورودی کنترلی پیوسته، به‌عنوان یکی از ورودی‌های شبکه عصبی رویتگر در فصل قبلی استفاده شد. تنها تفاوت ساختار رویتگر پیشنهادی این فصل در این است که از نسخه رویداد-محور
+\(u\)
+که از یک نگهدارنده مرتبه صفر عبور می‌کند، بجای ورودی پیوسته کنترلی استفاده می‌شود. بنابراین ورودی شبکه همان 
+\(x_o\)
+با تغییرات ذکرشده است و نیازی به بازتعریف نسخه نمونه‌برداری‌شده آن نیست؛ چرا که تمامی سیگنال‌های استفاده‌شده در 
+\(x_o\)
+حداقل به‌صورت تکه‌ای پیوسته هستند. با این سازوکار، حالت‌های تخمینی 
+\(\hat{x}\)
+به‌صورت پیوسته بروزرسانی می‌شوند، منتها کنترل‌کننده از نسخه نمونه‌برداری‌شده آن یعنی
+\(\hat{x}_e\)
+استفاده می‌کند. واضح است که این نمونه‌برداری به‌هنگام رویداد انجام می‌پذیرد.
+
 \section{تحلیل همگرایی و پایداری} \label{NN:section:ETCStabilityAnalysis}
 
 یک سیستم دینامیکی ضربه‌ای\LTRfootnote{\lr{Impulsive dynamical system}} غیرخطی با شرایط اولیه
@@ -323,7 +364,7 @@ x_{c}=
 			\qquad \chi \in \mathcal{D}
 			\label{NN:eq:lemma_1_3}
 			\\
-			\frac{\partial V(\chi)}{\partial \chi}F_c(\chi) < 0,&
+			\big(\frac{\partial V(\chi)}{\partial \chi}\big)^TF_c(\chi) < 0,&
 			\qquad \chi \in \mathcal{D},\quad
 			\chi \notin \mathcal{Z},\quad \|\chi\|>\Gamma
 			\label{NN:eq:lemma_1_4}
@@ -372,9 +413,6 @@ x_{c}=
 \begin{theorem}
 	صورت قضیه.
 \end{theorem}
-اولش باید بگی که 
-\((\cdot)_e\)
-ینی چی!
 \begin{proof}
 	با تعریف بردار حالت افزوده به‌فرم 
 	\(
@@ -383,13 +421,13 @@ x_{c}=
 	سیستم دینامیکی ضربه‌ای بیان‌شده در  \eqref{NN:eq:impulsive_system_flow} و \eqref{NN:eq:impulsive_system_jump}، دارای دینامیک گذر و جهش زیر خواهد بود:
 	\begin{subequations}
 		\begin{alignat}{3}
-			F_c(\chi) &= [\dot{\tilde{x}}^T, \dot{\hat{r}}^T, 0^T, 0^T, 0^T]^T, \quad & \chi\in\mathcal{C}, \quad & \chi\notin\mathcal{Z},
+			F_c(\chi) &= [\dot{\tilde{x}}^T, \dot{\hat{r}}^T, 0^T, 0^T, \mathrm{vec}(\dot{\tilde{W}}_o)^T]^T, \quad & \chi\in\mathcal{C}, \quad & \chi\notin\mathcal{Z},
 			\label{NN:eq:impulsive_system_flowFc} \\
-			F_d(\chi) &= [0^T, 0^T, \mathcal{E}^T, \mathrm{vec}(\tilde{W}^+_c-\tilde{W}_c)^T, \mathrm{vec}(\tilde{W}^+_o-\tilde{W}_o)^T]^T, \quad & \chi\in\mathcal{D}, \quad & \chi\in\mathcal{Z}.
+			F_d(\chi) &= [0^T, 0^T, \mathcal{E}^T, \mathrm{vec}(\tilde{W}^+_c-\tilde{W}_c)^T, 0^T]^T, \quad & \chi\in\mathcal{D}, \quad & \chi\in\mathcal{Z}.
 			\label{NN:eq:impulsive_system_jumpFd}
 		\end{alignat}
 	\end{subequations}
-	برای اثبات پایداری، کافی است به کمک لم \ref{NN:lemma:impulsive_system_stability} نشان‌داده شود که ناتساوی \eqref{NN:eq:lemma_1_4} برای دینامیک گذر \eqref{NN:eq:impulsive_system_flowFc} و ناتساوی \eqref{NN:eq:lemma_1_5} برای دینامیک بازنشانی  \eqref{NN:eq:impulsive_system_jumpFd} برقرار هستند. این دو مورد در قالب دو بند متفاوت در ادامه بررسی می‌شوند. بدین‌ترتیب، ابتدا به بررسی دینامیک گذر پرداخنه می‌شود. برای 
+	برای اثبات پایداری، کافی است به کمک لم \ref{NN:lemma:impulsive_system_stability} نشان‌داده شود که ناتساوی \eqref{NN:eq:lemma_1_4} برای دینامیک گذر \eqref{NN:eq:impulsive_system_flowFc} و ناتساوی \eqref{NN:eq:lemma_1_5} برای دینامیک بازنشانی  \eqref{NN:eq:impulsive_system_jumpFd} برقرار هستند. این دو مورد در قالب دو بند متفاوت در ادامه بررسی می‌شوند. بدین‌ترتیب، ابتدا به بررسی دینامیک گذر پرداخته می‌شود. برای 
 	\(t_k<t\leq t_{k+1}\)
 	کاندید لیاپانف زیر را درنظر بگیرید:
 	\begin{equation}
@@ -404,29 +442,25 @@ x_{c}=
 	\(A\)
 	تساوی 
 	\(\mathrm{vec}(A)^T\mathrm{vec}(A)=\mathrm{Tr}(A^TA)\)
-	برقرار است. مشتق‌گیری از کاندید لیاپانف \eqref{NN:eq:LyapETC} در راستای مسیرهای سیستم دینامیکی ضربه‌ای \eqref{NN:eq:impulsive_system_jump}، نتیجه می‌دهد:
+	برقرار است. درواقع، حاصل ضرب داخلی 
+	\(\frac{\partial V(\chi)}{\partial \chi}\)
+	و
+	\(F_c(\chi)\)
+	در \eqref{NN:eq:lemma_1_4} همان مشتق زمانی 
+	\(V(\chi)\)
+	را نشان می‌دهد که به‌صورت زیر قابل محاسبه است:
 	\begin{equation}
-		\dot{V}(\chi) = \frac{1}{2}\left( \dot{\tilde{x}}^TP\tilde{x} + \tilde{x}^TP\dot{\tilde{x}} + 2\hat{r}^T\dot{\hat{r}} + 2\hat{r}_e^T\dot{\hat{r}}_e\right) + \mathrm{Tr}(\tilde{W}_c^T\dot{\tilde{W}}_c) + \mathrm{Tr}(\tilde{W}_o^T\dot{\tilde{W}}_o).
+		\dot{V}(\chi) = \frac{1}{2}\left( \dot{\tilde{x}}^TP\tilde{x} + \tilde{x}^TP\dot{\tilde{x}} + 2\hat{r}^T\dot{\hat{r}}\right) + \mathrm{Tr}(\tilde{W}_o^T\varrho_3^{-1}\dot{\tilde{W}}_o),
 		\label{NN:eq:dotLyapETC1}
 	\end{equation}
-	از آنجایی که در بازه گذر،
-	\(\dot{\hat{r}}_e\)،
-	\(\dot{\tilde{W}}_c\)
+مطابق \eqref{NN:eq:impulsive_system_flowFc}، در تساوی \eqref{NN:eq:dotLyapETC1} از این واقعیت استفاده شده است که در بازه گذر،
+	\(\dot{\hat{r}}_e\)
 	و
-	\(\dot{\tilde{W}}_o\)
-	برابر صفر هستند، رابطه \eqref{NN:eq:dotLyapETC1} را می‌توان ساده‌تر نوشت.
-	\begin{equation}
-		\dot{V}(\chi) = \frac{1}{2}\left( \dot{\tilde{x}}^TP\tilde{x} + \tilde{x}^TP\dot{\tilde{x}} + 2\hat{r}^T\dot{\hat{r}}\right)
-		\label{NN:eq:dotLyapETC2}
-	\end{equation}
+	\(\dot{\tilde{W}}_c\)
+	برابر صفر هستند.
 	
-%	در رابطه فوق، زیرنویس 
-%	\((\cdot)_e\)
-%	نشان‌دهنده متغیر نمونه‌برداری‌شده بر اساس رویداد بوده و  روابط  
-%	\(\tilde{x}_e\)
-%	و
-%	\(\hat{r}_e\)
-%	برقرار هستند.
+	
+
 	
 \end{proof}
 
