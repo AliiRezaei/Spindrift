@@ -142,33 +142,55 @@
 		&\quad t_k < t \leq t_{k+1}.
 	\end{align}
 \end{subequations}
-باتوجه به تعریف جدید ورودی کنترلی در \eqref{NN:eq:UETC}، دینامیک سطح لغزش نیازمند محاسبه مجدد است. علاوه بر این، نسخه رویداد-محور
-\(\hat{r}\)
-یعنی
-\(\hat{r}_e\)
-نیز بایستی به‌درستی محاسبه گردد. معادله 
+باتوجه به تعریف جدید ورودی کنترلی در \eqref{NN:eq:UETC}، دینامیک سطح لغزش نیازمند محاسبه مجدد است. معادله 
 \(\dot{r} = -L r + \Xi \tilde{u}\)
 با 
 \(\tilde{u} = \gamma(u-u^\ast)+(\gamma - I)u^\ast+\delta\)
-در فصل قبلی استخراج شد. از طرفی ارتباط بین 
-\(\hat{r}\)
+در فصل قبلی استخراج شد. با استفاده از تساوی
+\(\hat{r} = -\Pi_{\Lambda} \tilde{x} + r\)
+و با جایگذاری 
+\(u
+=
+- \mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c \hat{r}_e)\big)\)
+و 
+\(u^\ast
+=
+- W_c \sigma(V_c \hat{r})
+- \epsilon(\hat{r})\)،
+دینامیک سطح لغزش که از حالت‌های تخمینی استفاده می‌کند، مستقیماً به‌فرم زیر محاسبه می‌شود:
+\begin{equation}
+	\dot{\hat{r}} = - L\hat{r} -R \tilde{x} -\Pi_{\Lambda} B \tilde{W}_o \sigma(\hat{V}_o x_{o}) + \Xi\gamma\mu\tilde{W}_c \sigma(\hat{V}_c \hat{r}_e) + \nu.
+	\label{NN:eq:r_hat_dot}
+\end{equation}
+در اینجا،
+\(\nu = -\Pi_{\Lambda} B \nu_o + \Xi \nu_c\) 
+است به‌گونه ای که 
+\(\nu_c = W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q\big(W_c \sigma(\hat{V}_c \hat{r}_e)\big) + \epsilon(\hat{r}) + \delta \)
 و
-\(r\)
-در \eqref{NN:eq:r_hat} بیان شد. با این توضیحات و با استفاده از \eqref{NN:eq:es_flow}، دینامیک سطح لغزش نمونه‌برداری‌شده که از حالت‌های تخمینی استفاده می‌کند، مستقیماً به‌فرم زیر محاسبه می‌شود:
-\[
-\dot{r} = -L r + \Xi \big( \gamma(u-u^\ast)+(\gamma - I)u^\ast+\delta \big)
-\]
-
-\[
-\dot{r} = -L r + \Xi \big( - \gamma(\mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c \hat{r}_e)-u^\ast)+(\gamma - I)u^\ast+\delta \big)
-\]
-
-\lr{dot r --> dot r\_hat, replace r\_e --> e+r, simplify r\_hat, done}
-
-\[
-\dot{\hat{r}}_e = -L r + \Xi \tilde{u}
-\]
-
+\(\nu_o = W_o \big(\sigma(V_o x_{o}) - \sigma(\hat{V}_o x_{o})\big) + \epsilon(x_{o})\)
+بوده و مشابه فصل قبل، ثابت‌های مثبت ناشناخته
+\(\bar{\nu}_o\)
+و
+\(\bar{\nu}_c\)
+وجود دارند به‌نحوی که 
+\(\|\nu_o\| \leq \bar{\nu}_o\)
+و
+\(\|\nu_c\| \leq \bar{\nu}_c\)
+ار طرفی می‌توان نتیجه گرفت که ثابت مثبت
+\(\bar{\nu} = \|\Pi_{\Lambda}\| \|B\| \bar{\nu}_o + \bar{\psi}\bar{\nu}_c\)
+یک کران بالا برای 
+\(\nu\)
+محسوب می‌شود. علاوه بر این، 
+\(R = \Pi_{\Lambda} A_o + L\Pi_{\Lambda}\)
+و با استفاده از گزاره \ref{NN:proposition:Lipsatq}،
+\(\mu\)
+یک ترم محدود با کران بالای 
+\(\bar{\mu}\)
+بوده و از حل تساوی زیر محاسبه می‌گردد:
+\begin{equation}
+	\mathrm{sat}_q(W_c \sigma(\hat{V}_c \hat{r}_e)) -  \mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r}_e)) = \mu \tilde{W}_c \sigma(\hat{V}_c \hat{r}_e).
+	\label{NN:eq:mu_ETC}
+\end{equation}
 
 \subsection{رویتگر عصبی-تطبیقی با قوانین یادگیری جهشی}
 \label{NN:subsection:ETCObserverLearningLaws}
