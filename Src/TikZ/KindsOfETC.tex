@@ -8,6 +8,16 @@
 \definecolor{PanelLine}{RGB}{112,145,184}
 \definecolor{SignalRed}{RGB}{218,0,0}
 \definecolor{SignalGreen}{RGB}{0,118,47}
+\definecolor{ZOHGreen}{RGB}{0,118,95}
+\definecolor{ZOHFill}{RGB}{239,249,246}
+\definecolor{BlockLine}{RGB}{37,63,83}
+\definecolor{BlockFill}{RGB}{246,249,252}
+\definecolor{ETMColor}{RGB}{157,91,14}
+\definecolor{ETMTrace}{RGB}{0,92,205}
+\definecolor{ETMEvent}{RGB}{190,35,45}
+\definecolor{PushRed}{RGB}{190,48,53}
+\definecolor{PushBlue}{RGB}{43,85,128}
+\definecolor{PushMetal}{RGB}{210,218,226}
 
 \tikzset{
 	>=Stealth,
@@ -35,14 +45,91 @@
 	plant block/.style={draw=PlantBlue!90!black, fill=cyan!2, line width=1.1pt,
 		rounded corners=5pt, minimum height=1.35cm, minimum width=1.75cm, text width=1.7cm,
 		align=center, inner sep=4pt},
-	measured/.style={draw=ObserverBlue, line width=1.15pt, -{Stealth[length=2.2mm,width=1.8mm]}},
-	measured event/.style={draw=ObserverBlue, line width=1.1pt, dashed,
+	zoh block/.style={
+		draw=ZOHGreen,
+		fill=ZOHFill,
+		line width=1.15pt,
+		rounded corners=3pt,
+		minimum width=0.80cm,
+		minimum height=0.50cm,
+		inner sep=0pt
+	},
+	zoh waveform/.style={
+		draw=ZOHGreen,
+		line width=1.15pt,
+		line cap=round,
+		line join=round
+	},
+	etm block/.style={
+		draw=ETMColor,
+		fill=ETMColor!5,
+		line width=1.15pt,
+		rounded corners=3pt,
+		minimum width=1.20cm,
+		minimum height=0.50cm,
+		inner sep=0pt
+	},
+	etm signal/.style={
+		draw=ETMTrace,
+		line width=1.1pt,
+		line cap=round,
+		line join=round
+	},
+	etm threshold/.style={
+		draw=ETMColor!85,
+		line width=.8pt,
+		densely dashed
+	},
+	etm event marker/.style={
+		draw=ETMEvent,
+		line width=.9pt,
+		densely dashed
+	},
+	etm connection/.style={
+		draw=ETMColor,
+		line width=1.15pt,
+		-{Stealth[length=2.2mm,width=1.8mm]}
+	},
+	etm signal label/.style={
+		font=\small,
+		text=black,
+		inner sep=1pt,
+		align=center
+	},
+	pushbutton block/.style={
+		draw=white,
+		fill=white,
+		line width=1.15pt,
+		rounded corners=3pt,
+		minimum width=0.60cm,
+		minimum height=0.60cm,
+		inner sep=0pt
+	},
+	pushbutton housing/.style={
+		draw=PushBlue!90!black,
+		fill=PushMetal!60,
+		line width=0.9pt,
+		rounded corners=1.5pt
+	},
+	pushbutton stem/.style={
+		draw=PushBlue!90!black,
+		fill=PushMetal,
+		line width=0.85pt
+	},
+	pushbutton cap/.style={
+		draw=PushRed!85!black,
+		fill=PushRed!88,
+		line width=1.0pt,
+		rounded corners=2pt
+	},
+	pushbutton action/.style={
+		draw=PushBlue,
+		line width=0.9pt,
+		-{Stealth[length=1.8mm,width=1.5mm]}
+	},
+	discrete/.style={draw=black!90, line width=1.1pt, dashed,
 		-{Stealth[length=2.2mm,width=1.8mm]}},
-	estimate/.style={draw=SignalGreen, line width=1.1pt, dashed,
-		-{Stealth[length=2.2mm,width=1.8mm]}},
-	control/.style={draw=SignalRed, line width=1.3pt,
-		-{Stealth[length=2.2mm,width=1.8mm]}},
-	feedback/.style={draw=black!90, line width=1.1pt,
+	continuous/.style={draw=black!90, line width=1.1pt,
 		-{Stealth[length=2.2mm,width=1.8mm]}},
 	region title/.style={font=\rmfamily\bfseries\footnotesize},
 	signal label/.style={font=\rmfamily\scriptsize, align=center, inner sep=1pt},
@@ -61,47 +148,135 @@
 				% ---------------------------------------------------------------------------
 				% (a) Observer co-located with the sensor
 				% ---------------------------------------------------------------------------
-				\draw[panel] (.00,6.28) rectangle (15.90,10.54);
-				\node[anchor=west,font=\rmfamily\normalsize] at (.28,10.25)
+				\draw[panel] (.00,6.28) rectangle (15.90,10.20);
+				\node[anchor=west,font=\rmfamily\normalsize] at (.28,10.20)
 				{};
 				
 				% Network regions
-				\draw[sensor region] (0.75,7.28) rectangle (2.50,9.83);
-				\draw[observer region] (4.00,7.50) rectangle (8.00,9.83);
-				\draw[controller region] (9.00,7.50) rectangle (12.46,9.83);
-				\draw[plant region] (13.15,7.42) rectangle (15.60,9.83);
+				\draw[sensor region] (0.25,7.50) rectangle (2.00,9.83);
+				\draw[observer region] (2.50,7.50) rectangle (6.50,9.83);
+				\draw[controller region] (8.00,7.50) rectangle (11.46,9.83);
+				\draw[plant region] (13.15,7.50) rectangle (15.60,9.83);
 				
 				% Network headings
-				\node[region title,text=SensorGreen] at (1.65,9.64) {\lr{Sensor}};
-				\node[region title,text=ObserverBlue] at (6.00,9.65) {\lr{Observer network}};
-				\node[region title,text=ControllerPurple] at (10.78,9.65) {\lr{Controller network}};
+				\node[region title,text=SensorGreen] at (1.15,9.65) {\lr{Sensor}};
+				\node[region title,text=ObserverBlue] at (4.50,9.65) {\lr{Observer}};
+				\node[region title,text=ControllerPurple] at (9.78,9.65) {\lr{Controller}};
 				
 				% Plant headings
 				\node[region title,text=PlantBlue] at (14.40,9.64) {\lr{Plant}};
 				
 				% Functional blocks
-				\node[sensor block] (sensorA) at (1.65,8.48) {\scriptsize $y = h(\xi)$};
-				\node[observer block] (observerA) at (6.00,8.50) {{\scriptsize \lr{Co-located with sens.}}\\
+				\node[sensor block] (sensorA) at (1.15,8.50) {\scriptsize $y = h(\xi)$};
+				\node[observer block] (observerA) at (4.50,8.50) {{\scriptsize \lr{Co-located with sens.}}\\
 					\mbox{\scriptsize $\dot{\hat{x}} = A \hat{x} + B\hat{\psi} + H(y - \hat{y})$}\\
 					{\scriptsize \lr{(continuous update)}}};
-				\node[controller block] (controllerA) at (10.78,8.50) {\scriptsize $u(\hat{r}_e) = - \mathrm{sat}_q\big(\hat{W}_c\sigma(\hat{V}_c \hat{r}_e)\big)$};
-				\node[plant block] (plantA) at (14.40,8.48) {{\scriptsize $\dot{\xi} = f\bigl(\xi, \mathrm{sat}(u_f)\bigr)$}};
+				\node[controller block] (controllerA) at (9.78,8.50) {\scriptsize $u(\hat{r}_e) = - \mathrm{sat}_q\big(\hat{W}_c\sigma(\hat{V}_c \hat{r}_e)\big)$};
+				\node[plant block] (plantA) at (14.40,8.50) {{\scriptsize $\dot{\xi} = f\bigl(\xi, \mathrm{sat}(u_f)\bigr)$}};
+				
+				% ZOH block
+				\node[zoh block] (zohPlantA) at (12.35,8.5) {};
+				\begin{scope}[scale=0.5, transform shape]
+					
+					% Staircase waveform inside the ZOH block
+					\draw[zoh waveform]
+					($(zohPlantA.center)+(-0.72,-0.03)$)
+					-- ($(zohPlantA.center)+(-0.43,-0.03)$)
+					-- ($(zohPlantA.center)+(-0.43,0.18)$)
+					-- ($(zohPlantA.center)+(-0.12,0.18)$)
+					-- ($(zohPlantA.center)+(-0.12,-0.18)$)
+					-- ($(zohPlantA.center)+(0.20,-0.18)$)
+					-- ($(zohPlantA.center)+(0.20,0.06)$)
+					-- ($(zohPlantA.center)+(0.51,0.06)$)
+					-- ($(zohPlantA.center)+(0.51,-0.08)$)
+					-- ($(zohPlantA.center)+(0.72,-0.08)$);
+					
+				\end{scope}
+				\node[
+				text=ZOHGreen,
+				font=\sffamily\bfseries\scriptsize,
+				fill=ZOHFill,
+				inner sep=1pt
+				] at ($(zohPlantA.center)+(0,-0.25)$) {ZOH};
+				
+				% ETM block
+				\node[etm block] (etmA) at (7.25,7.25) {};
+				\begin{scope}[scale=0.5, transform shape]
+					
+					% Internal icon: threshold and evolving signal
+					\draw[etm threshold]
+					($(etmA.center)+(-1.02,0.105)$) --
+					($(etmA.center)+(1.02,0.105)$);
+					
+					\draw[etm signal]
+					($(etmA.center)+(-1.02,-0.105)$) --
+					($(etmA.center)+(-0.79,-0.035)$) --
+					($(etmA.center)+(-0.57,0.015)$) --
+					($(etmA.center)+(-0.36,-0.025)$) --
+					($(etmA.center)+(-0.17,0.035)$) --
+					($(etmA.center)+(0.035,0.205)$) --
+					($(etmA.center)+(0.25,0.255)$) --
+					($(etmA.center)+(0.47,0.185)$) --
+					($(etmA.center)+(0.69,0.145)$) --
+					($(etmA.center)+(1.02,0.015)$);
+					
+				\end{scope}
+				\node[
+				font=\sffamily\bfseries\scriptsize,
+				text=ETMColor,
+				fill=ETMColor!5,
+				inner sep=1.2pt
+				] at ($(etmA.center)+(0,-0.25)$) {ETM};
+				
+				% Pushbutton block
+				\node[pushbutton block] (pushbuttonA) at (7.25,8.50) {};
+				\begin{scope}[scale=0.5, transform shape, rotate=180]
+					
+					% Metallic mounting bezel / housing
+					\path[pushbutton housing]
+					($(pushbuttonA.center)+(-0.62,-0.19)$)
+					rectangle
+					($(pushbuttonA.center)+(0.62,0.12)$);
+					
+					% Central plunger stem
+					\path[pushbutton stem]
+					($(pushbuttonA.center)+(-0.105,0.10)$)
+					rectangle
+					($(pushbuttonA.center)+(0.105,0.39)$);
+					
+					% Push-button cap
+					\path[pushbutton cap]
+					($(pushbuttonA.center)+(-0.31,0.36)$)
+					rectangle
+					($(pushbuttonA.center)+(0.31,0.57)$);
+					
+					% Subtle highlight on the cap
+					\draw[draw=white!80,line width=0.65pt]
+					($(pushbuttonA.center)+(-0.22,0.525)$) --
+					($(pushbuttonA.center)+(0.22,0.525)$);
+					
+				\end{scope}
 				
 				% Sensor -> observer: continuously available measured signal
-				\draw[measured] (sensorA.east) -- (observerA.west);
-				\node[signal label,text=ObserverBlue] at (3.42,8.83) {$y$};
+				\draw[continuous] (sensorA.east) -- (observerA.west);
 				
 				% Observer -> controller
-				\draw[estimate] (observerA.east) -- (controllerA.west);
-				\node[signal label,text=SignalGreen] at (8.50,8.84) {$\hat{x}_e$};
+				\draw[discrete, thick] (observerA.east) -- (pushbuttonA.west);
+				\draw[discrete] (pushbuttonA.east) -- (controllerA.west);
+
 				
-				% Controller -> plant
-				\draw[control] (controllerA.east) -- (plantA.west);
-				\node[signal label,text=SignalRed] at (13.00,8.84) {$u$};
-				\node[signal label,text=SignalRed] at (13.00,8.20) {\lr{(or} $u_e$\lr{)}};
+				% Controller -> zoh
+				\draw[discrete] (controllerA.east) -- (zohPlantA.west);
+				
+				% zoh -> plant
+				\draw[continuous] (zohPlantA.east) -- (plantA.west);
+
+				% etm -> cross line
+				\draw[discrete] (etmA.north) -- (pushbuttonA.south);
 				
 				% Plant output feedback to sensor
-				\draw[feedback] (plantA.south) -- (14.40,6.58) -- (1.65,6.58) -- (sensorA.south);
+				\draw[continuous] (plantA.south) -- (14.40,6.58) -- (1.15,6.58) -- (sensorA.south);
+
 				
 			\end{tikzpicture}%
 		}
@@ -119,46 +294,192 @@
 				% ---------------------------------------------------------------------------
 				% (b) Observer co-located with the controller
 				% ---------------------------------------------------------------------------
-				\draw[panel] (.00,2.00) rectangle (15.90,6.08);
-				\node[anchor=west,font=\rmfamily\normalsize] at (.28,5.79)
+				\draw[panel] (.00,2.00) rectangle (15.90,5.80);
+				\node[anchor=west,font=\rmfamily\normalsize] at (.28,5.80)
 				{};
 				
 				% Network regions
-				\draw[sensor region] (0.75,3.00) rectangle (2.50,5.40);
-				\draw[controller region] (3.90,3.00) rectangle (12.20,5.40);
+				\draw[sensor region] (0.25,3.00) rectangle (2.00,5.40);
+				\draw[controller region] (3.40,3.00) rectangle (11.80,5.40);
 				\draw[plant region] (13.15,2.93) rectangle (15.60,5.40);
 				
 				% Network headings
-				\node[region title,text=SensorGreen] at (1.65,5.25) {\lr{Sensor}};
-				\node[region title,text=ControllerPurple] at (8.40,5.25) {\lr{Controller network}};
+				\node[region title,text=SensorGreen] at (1.15,5.25) {\lr{Sensor}};
+				\node[region title,text=ControllerPurple] at (7.40,5.25) {\lr{Observer $+‌$ Controller}};
 				
 				% Plant headings
 				\node[region title,text=PlantBlue] at (14.40,5.25) {\lr{Plant}};
 				
 				% Functional blocks
-				\node[sensor block] (sensorB) at (1.65,4.00) {\scriptsize $y = h(\xi)$};
-				\node[observer block] (observerB) at (6.05,4.00)
+				\node[sensor block] (sensorB) at (1.15,4.00) {\scriptsize $y = h(\xi)$};
+				\node[observer block] (observerB) at (5.50,4.00)
 				{{\scriptsize \lr{Co-located with ctrl.}}\\
 					\mbox{\scriptsize $\dot{\hat{x}} = A \hat{x} + B\hat{\psi} + H(y - \hat{y})$}\\
 					{\scriptsize \lr{(event-triggered update)}}};
-				\node[controller block] (controllerB) at (10.50,4.00) {\scriptsize $u(\hat{r}_e) = - \mathrm{sat}_q\big(\hat{W}_c\sigma(\hat{V}_c \hat{r}_e)\big)$};
+				\node[controller block] (controllerB) at (10.25,4.00) {\scriptsize $u(\hat{r}_e) = - \mathrm{sat}_q\big(\hat{W}_c\sigma(\hat{V}_c \hat{r}_e)\big)$};
 				\node[plant block] (plantB) at (14.40,4.00) {{\scriptsize $\dot{\xi} = f\bigl(\xi, \mathrm{sat}(u_f)\bigr)$}};
 				
+				% ZOH block
+				\node[zoh block] (zohPlantB) at (12.55,4.00) {};
+				\begin{scope}[scale=0.5, transform shape]
+					
+					% Staircase waveform inside the ZOH block
+					\draw[zoh waveform]
+					($(zohPlantB.center)+(-0.72,-0.03)$)
+					-- ($(zohPlantB.center)+(-0.43,-0.03)$)
+					-- ($(zohPlantB.center)+(-0.43,0.18)$)
+					-- ($(zohPlantB.center)+(-0.12,0.18)$)
+					-- ($(zohPlantB.center)+(-0.12,-0.18)$)
+					-- ($(zohPlantB.center)+(0.20,-0.18)$)
+					-- ($(zohPlantB.center)+(0.20,0.06)$)
+					-- ($(zohPlantB.center)+(0.51,0.06)$)
+					-- ($(zohPlantB.center)+(0.51,-0.08)$)
+					-- ($(zohPlantB.center)+(0.72,-0.08)$);
+					
+				\end{scope}
+				\node[
+				text=ZOHGreen,
+				font=\sffamily\bfseries\scriptsize,
+				fill=ZOHFill,
+				inner sep=1pt
+				] at ($(zohPlantB.center)+(0,-0.25)$) {ZOH};
+				
+				% Pushbutton block
+				\node[pushbutton block] (pushbuttonBO) at (2.75,4.00) {};
+				\begin{scope}[scale=0.5, transform shape, rotate=180]
+					
+					% Metallic mounting bezel / housing
+					\path[pushbutton housing]
+					($(pushbuttonBO.center)+(-0.62,-0.19)$)
+					rectangle
+					($(pushbuttonBO.center)+(0.62,0.12)$);
+					
+					% Central plunger stem
+					\path[pushbutton stem]
+					($(pushbuttonBO.center)+(-0.105,0.10)$)
+					rectangle
+					($(pushbuttonBO.center)+(0.105,0.39)$);
+					
+					% Push-button cap
+					\path[pushbutton cap]
+					($(pushbuttonBO.center)+(-0.31,0.36)$)
+					rectangle
+					($(pushbuttonBO.center)+(0.31,0.57)$);
+					
+					% Subtle highlight on the cap
+					\draw[draw=white!80,line width=0.65pt]
+					($(pushbuttonBO.center)+(-0.22,0.525)$) --
+					($(pushbuttonBO.center)+(0.22,0.525)$);
+					
+				\end{scope}
+				
+				% ETM block
+				\node[etm block] (etmBO) at (2.75,2.60) {};
+				\begin{scope}[scale=0.5, transform shape]
+					
+					% Internal icon: threshold and evolving signal
+					\draw[etm threshold]
+					($(etmBO.center)+(-1.02,0.105)$) --
+					($(etmBO.center)+(1.02,0.105)$);
+					
+					\draw[etm signal]
+					($(etmBO.center)+(-1.02,-0.105)$) --
+					($(etmBO.center)+(-0.79,-0.035)$) --
+					($(etmBO.center)+(-0.57,0.015)$) --
+					($(etmBO.center)+(-0.36,-0.025)$) --
+					($(etmBO.center)+(-0.17,0.035)$) --
+					($(etmBO.center)+(0.035,0.205)$) --
+					($(etmBO.center)+(0.25,0.255)$) --
+					($(etmBO.center)+(0.47,0.185)$) --
+					($(etmBO.center)+(0.69,0.145)$) --
+					($(etmBO.center)+(1.02,0.015)$);
+					
+				\end{scope}
+				\node[
+				font=\sffamily\bfseries\scriptsize,
+				text=ETMColor,
+				fill=ETMColor!5,
+				inner sep=1.2pt
+				] at ($(etmBO.center)+(0,-0.25)$) {ETM};
+				
+				\node[etm block] (etmBC) at (8.00,2.60) {};
+				\begin{scope}[scale=0.5, transform shape]
+					
+					% Internal icon: threshold and evolving signal
+					\draw[etm threshold]
+					($(etmBC.center)+(-1.02,0.105)$) --
+					($(etmBC.center)+(1.02,0.105)$);
+					
+					\draw[etm signal]
+					($(etmBC.center)+(-1.02,-0.105)$) --
+					($(etmBC.center)+(-0.79,-0.035)$) --
+					($(etmBC.center)+(-0.57,0.015)$) --
+					($(etmBC.center)+(-0.36,-0.025)$) --
+					($(etmBC.center)+(-0.17,0.035)$) --
+					($(etmBC.center)+(0.035,0.205)$) --
+					($(etmBC.center)+(0.25,0.255)$) --
+					($(etmBC.center)+(0.47,0.185)$) --
+					($(etmBC.center)+(0.69,0.145)$) --
+					($(etmBC.center)+(1.02,0.015)$);
+					
+				\end{scope}
+				\node[
+				font=\sffamily\bfseries\scriptsize,
+				text=ETMColor,
+				fill=ETMColor!5,
+				inner sep=1.2pt
+				] at ($(etmBC.center)+(0,-0.25)$) {ETM};
+				
+				% Pushbutton block
+				\node[pushbutton block, fill=ControllerPurple!4, draw=ControllerPurple!4] (pushbuttonBC) at (8.00,4.00) {};
+				\begin{scope}[scale=0.5, transform shape, rotate=180]
+					
+					% Metallic mounting bezel / housing
+					\path[pushbutton housing]
+					($(pushbuttonBC.center)+(-0.62,-0.19)$)
+					rectangle
+					($(pushbuttonBC.center)+(0.62,0.12)$);
+					
+					% Central plunger stem
+					\path[pushbutton stem]
+					($(pushbuttonBC.center)+(-0.105,0.10)$)
+					rectangle
+					($(pushbuttonBC.center)+(0.105,0.39)$);
+					
+					% Push-button cap
+					\path[pushbutton cap]
+					($(pushbuttonBC.center)+(-0.31,0.36)$)
+					rectangle
+					($(pushbuttonBC.center)+(0.31,0.57)$);
+					
+					% Subtle highlight on the cap
+					\draw[draw=white!80,line width=0.65pt]
+					($(pushbuttonBC.center)+(-0.22,0.525)$) --
+					($(pushbuttonBC.center)+(0.22,0.525)$);
+					
+				\end{scope}
+				
+				
 				% Event-triggered measurement transmission to controller-side observer
-				\draw[measured event] (sensorB.east) -- (observerB.west);
-				\node[signal label,text=ObserverBlue] at (3.82,4.43) {$y_e$};
+				\draw[discrete] (sensorB.east) -- (pushbuttonBO.west);
+				\draw[discrete] (pushbuttonBO.east) -- (observerB.west);
 				
 				% Observer -> controller
-				\draw[estimate] (observerB.east) -- (controllerB.west);
-				\node[signal label,text=SignalGreen] at (8.49,4.42) {$\hat{x}_e$};
+				\draw[discrete] (observerB.east) -- (pushbuttonBC.west);
+				\draw[discrete] (pushbuttonBC.east) -- (controllerB.west);
 				
-				% Controller -> plant
-				\draw[control] (controllerB.east) -- (plantB.west);
-				\node[signal label,text=SignalRed] at (13.00,4.43) {$u$};
-				\node[signal label,text=SignalRed] at (13.00,3.69) {\lr{(or} $u_e$\lr{)}};
+				% Controller -> zoh
+				\draw[discrete] (controllerB.east) -- (zohPlantB.west);
+				
+				% zoh -> plant
+				\draw[continuous] (zohPlantB.east) -- (plantB.west);
+				
+				% ETM -> pushbutton
+				\draw[discrete] (etmBO.north) -- (pushbuttonBO.south);
+				\draw[discrete] (etmBC.north) -- (pushbuttonBC.south);
 				
 				% Plant output feedback to sensor
-				\draw[feedback] (plantB.south) -- (14.40,2.38) -- (1.65,2.38) -- (sensorB.south);
+				\draw[continuous] (plantB.south) -- (14.40,2.20) -- (1.15,2.20) -- (sensorB.south);
 				
 			\end{tikzpicture}%
 		}
@@ -166,46 +487,6 @@
 		\label{fig:etc-observer-at-controller}
 	\end{subfigure}
 	
-	\vspace{2mm}
-	
-	% Shared legend for both subfigures
-	\resizebox{\textwidth}{!}{%
-		\begin{tikzpicture}[line cap=round,line join=round]
-			% ---------------------------------------------------------------------------
-			% Legend
-			% ---------------------------------------------------------------------------
-			\draw[draw=PanelLine!90, line width=.8pt, rounded corners=5pt, fill=white]
-			(.18,.14) rectangle (15.82,1.78);
-			
-			% Network swatches
-			\draw[draw=SensorLine,fill=SensorGreen!5,line width=.8pt] (.42,1.43) rectangle (.83,1.64);
-			\node[legend text] at (1.00,1.535) {\lr{Sensor}};
-			\draw[draw=ObserverLine,fill=ObserverBlue!4,line width=.8pt] (.42,1.13) rectangle (.83,1.34);
-			\node[legend text] at (1.00,1.235) {\lr{Observer network}};
-			\draw[draw=ControllerLine,fill=ControllerPurple!4,line width=.8pt] (.42,.83) rectangle (.83,1.04);
-			\node[legend text] at (1.00,.935) {\lr{Controller network}};
-			\draw[draw=PlantBlue!90!black,fill=PlantBlue!5,line width=.8pt] (.42,.53) rectangle (.83,.74);
-			\node[legend text] at (1.00,.635) {\lr{Plant}};
-			
-			% Signal styles
-			\draw[measured] (3.50,1.54) -- (4.48,1.54);
-			\node[legend text] at (4.83,1.54) {\lr{Measured signal (continuous)}};
-			\draw[measured event] (3.50,1.23) -- (4.48,1.23);
-			\node[legend text] at (4.83,1.23) {\lr{Measurement transmission (event-triggered)}};
-			\draw[estimate] (3.50,.93) -- (4.48,.93);
-			\node[legend text] at (4.83,.93) {\lr{Observer estimate link (cont. / event)}};
-			\draw[control] (3.50,.63) -- (4.48,.63);
-			\node[legend text] at (4.83,.63) {\lr{Control input (continuous / event-based)}};
-			\draw[feedback] (3.50,.33) -- (4.48,.33);
-			\node[legend text] at (4.83,.33) {\lr{Plant output (continuous)}};
-			
-			% Continuous / event-based notation
-			\draw[draw=PanelLine!70,line width=.7pt] (10.88,.50) -- (10.88,1.43);
-			\node[anchor=west,font=\rmfamily\footnotesize] at (11.05,1.20) {\lr{(continuous): always available}};
-			\node[anchor=west,font=\rmfamily\footnotesize] at (11.05,.80) {$e$ \lr{subscript: event-triggered}};
-		\end{tikzpicture}%
-	}
-	
-	\caption{دو معماری برای جانمایی مشاهده‌گر در کنترل مبتنی بر مشاهده‌گر و تحریک‌شونده با رویداد. سیگنال‌های پیوسته با $s$ و سیگنال‌های تحریک‌شونده با رویداد (که از یک سیگنال اولیه نمونه‌برداری شده‌اند) با $s_e$ نشان داده می‌شوند.}
+	\caption{دو معماری برای جانمایی رویتگر در کنترل رویداد-محور فیدبک خروجی: (آ) رویتگر هم‌مکان با سنسور، (ب) رویتگر هم‌مکان با کنترل‌کننده.}
 	\label{NN:fig:KindsOfETC}
 \end{figure}
