@@ -508,8 +508,10 @@
 			] at (TimCrossMCU) {};
 			\node[
 			pinlabel,
-			anchor=west,
-			xshift=8pt,
+			anchor=center,
+			xshift=12pt,
+			yshift=5pt,
+			rotate=90
 			] at (TimCrossMCU)
 			{\lr{PWM\_x}};
 			
@@ -523,8 +525,9 @@
 			] at (I2CCrossMCU) {};
 			\node[
 			pinlabel,
-			anchor=west,
-			xshift=8pt,
+			anchor=center,
+			xshift=12pt,
+			rotate=90
 			] at (I2CCrossMCU)
 			{\lr{AS5600}};
 			
@@ -538,8 +541,10 @@
 			] at (ADCCrossMCU) {};
 			\node[
 			pinlabel,
-			anchor=west,
-			xshift=8pt,
+			anchor=center,
+			xshift=12pt,
+			yshift=-5pt,
+			rotate=90
 			] at (ADCCrossMCU)
 			{\lr{ACS712}};
 			
@@ -723,6 +728,6 @@
 			
 		\end{tikzpicture}
 	}
-	\caption{میکرو.}
+	\caption{شماتیک میان‌افزار نهفته در داخل میکروکنترلر شامل ارتباط \lr{micro-ROS} و سرویس‌های \lr{FreeRTOS} بهمراه کنترل سطح پائین میدان-محور.}
 	\label{Chp6:fig:mcu_microros_foc_architecture}
 \end{figure}
