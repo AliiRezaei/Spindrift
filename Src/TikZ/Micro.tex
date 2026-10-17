@@ -582,7 +582,7 @@
 			pinlabel,
 			anchor=south west,
 			yshift=-16pt,
-			] at ([xshift=2mm]USARTCrossMCURx)
+			] at ([xshift=-24mm]USARTCrossMCUTx)
 			{\lr{(Host ROS2 Node)}};
 			
 			
@@ -604,118 +604,121 @@
 			] at (2.85,4.5)
 			{\lr{low-level real-time motor control}};
 			
-			% ============================================================
-			% Legend
-			% ============================================================
-			
-			\node[
-			draw=linegray!70,
-			fill=white,
-			very thick,
-			rounded corners=2pt,
-			anchor=north west,
-			minimum width=20mm,
-			minimum height=27mm,
-			inner sep=3mm
-			] (legendinstance)
-			at ([xshift=3mm]mcu.north east)
-			{};
-			
-			% micro-ROS
-			\node[
-			rosbox,
-			minimum width=4mm,
-			minimum height=2mm,
-			inner sep=1pt,
-			font=\tiny,
-			anchor=north west
-			] at ([xshift=1mm,yshift=-6mm]legendinstance.north west)
-			{};
-			\node[
-			font=\scriptsize\itshape,
-			text=linegray,
-			inner sep=2pt
-			] at ([xshift=13mm,yshift=-7mm]legendinstance.north west)
-			{\lr{micro-ROS}};
-			
-			% FOC
-			\node[
-			focbox,
-			minimum width=4mm,
-			minimum height=2mm,
-			inner sep=1pt,
-			font=\tiny,
-			anchor=north west
-			] at ([xshift=1mm,yshift=-10mm]legendinstance.north west)
-			{};
-			\node[
-			font=\scriptsize\itshape,
-			text=linegray,
-			inner sep=2pt
-			] at ([xshift=13mm,yshift=-11mm]legendinstance.north west)
-			{\lr{FOC}};
-			
-			% Peripheral
-			\node[
-			periphbox,
-			minimum width=4mm,
-			minimum height=2mm,
-			inner sep=1pt,
-			font=\tiny,
-			anchor=north west
-			] at ([xshift=1.5mm,yshift=-14mm]legendinstance.north west)
-			{};
-			\node[
-			font=\scriptsize\itshape,
-			text=linegray,
-			inner sep=2pt
-			] at ([xshift=13mm,yshift=-15mm]legendinstance.north west)
-			{\lr{Peripheral}};
-			
-			
-			% Input Pin
-			\draw[pinwire]
-			([xshift=1mm,yshift=-19mm]legendinstance.north west) -- ([xshift=3mm,yshift=-19mm]legendinstance.north west);
-			\node[
-			inputpin,
-			inner sep=1pt,
-			font=\tiny,
-			anchor=west
-			] at ([xshift=2.75mm,yshift=-19mm]legendinstance.north west)
-			{};
-			\node[
-			font=\scriptsize\itshape,
-			text=linegray,
-			inner sep=2pt
-			] at ([xshift=13mm,yshift=-19.25mm]legendinstance.north west)
-			{\lr{Input Pin}};
-			
-			
-			% Output Pin
-			\draw[pinwire]
-			([xshift=1mm,yshift=-23.25mm]legendinstance.north west) -- ([xshift=3mm,yshift=-23.25mm]legendinstance.north west);
-			\node[
-			outputpin,
-			inner sep=1pt,
-			font=\tiny,
-			anchor=west
-			] at ([xshift=2.75mm,yshift=-23.25mm]legendinstance.north west)
-			{};
-			\node[
-			font=\scriptsize\itshape,
-			text=linegray,
-			inner sep=2pt
-			] at ([xshift=13mm,yshift=-23.50mm]legendinstance.north west)
-			{\lr{Output Pin}};
-			
-			
-			\node[
-			font=\large\bfseries,
-			text=mcublue,
-			fill=white,
-			inner sep=3pt
-			] at (7.35,5.88)
-			{\lr{Legend}};
+			\begin{scope}[scale=0.75, transform shape]
+				
+				% ============================================================
+				% Legend
+				% ============================================================
+				
+				\node[
+				draw=linegray!70,
+				fill=white,
+				very thick,
+				rounded corners=2pt,
+				anchor=north west,
+				minimum width=20mm,
+				minimum height=27mm,
+				inner sep=3mm
+				] (legendinstance)
+				at ([yshift=27.4mm]mcu.south west)
+				{};
+				
+				% micro-ROS
+				\node[
+				rosbox,
+				minimum width=4mm,
+				minimum height=2mm,
+				inner sep=1pt,
+				font=\tiny,
+				anchor=north west
+				] at ([xshift=1mm,yshift=-6mm]legendinstance.north west)
+				{};
+				\node[
+				font=\scriptsize\itshape,
+				text=linegray,
+				inner sep=2pt
+				] at ([xshift=13mm,yshift=-7mm]legendinstance.north west)
+				{\lr{micro-ROS}};
+				
+				% FOC
+				\node[
+				focbox,
+				minimum width=4mm,
+				minimum height=2mm,
+				inner sep=1pt,
+				font=\tiny,
+				anchor=north west
+				] at ([xshift=1mm,yshift=-10mm]legendinstance.north west)
+				{};
+				\node[
+				font=\scriptsize\itshape,
+				text=linegray,
+				inner sep=2pt
+				] at ([xshift=13mm,yshift=-11mm]legendinstance.north west)
+				{\lr{FOC}};
+				
+				% Peripheral
+				\node[
+				periphbox,
+				minimum width=4mm,
+				minimum height=2mm,
+				inner sep=1pt,
+				font=\tiny,
+				anchor=north west
+				] at ([xshift=1.5mm,yshift=-14mm]legendinstance.north west)
+				{};
+				\node[
+				font=\scriptsize\itshape,
+				text=linegray,
+				inner sep=2pt
+				] at ([xshift=13mm,yshift=-15mm]legendinstance.north west)
+				{\lr{Peripheral}};
+				
+				
+				% Input Pin
+				\draw[pinwire]
+				([xshift=1mm,yshift=-19mm]legendinstance.north west) -- ([xshift=3mm,yshift=-19mm]legendinstance.north west);
+				\node[
+				inputpin,
+				inner sep=1pt,
+				font=\tiny,
+				anchor=west
+				] at ([xshift=2.75mm,yshift=-19mm]legendinstance.north west)
+				{};
+				\node[
+				font=\scriptsize\itshape,
+				text=linegray,
+				inner sep=2pt
+				] at ([xshift=13mm,yshift=-19.25mm]legendinstance.north west)
+				{\lr{Input Pin}};
+				
+				
+				% Output Pin
+				\draw[pinwire]
+				([xshift=1mm,yshift=-23.25mm]legendinstance.north west) -- ([xshift=3mm,yshift=-23.25mm]legendinstance.north west);
+				\node[
+				outputpin,
+				inner sep=1pt,
+				font=\tiny,
+				anchor=west
+				] at ([xshift=2.75mm,yshift=-23.25mm]legendinstance.north west)
+				{};
+				\node[
+				font=\scriptsize\itshape,
+				text=linegray,
+				inner sep=2pt
+				] at ([xshift=13mm,yshift=-23.50mm]legendinstance.north west)
+				{\lr{Output Pin}};
+				
+				
+				\node[
+				font=\small\bfseries,
+				text=mcublue,
+				inner sep=3pt
+				] at ([yshift=-2.5mm]legendinstance.north)
+				{\lr{Legend}};
+				
+			\end{scope}
 			
 			
 		\end{tikzpicture}
