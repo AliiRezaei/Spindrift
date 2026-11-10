@@ -1,4 +1,4 @@
-\chapter{کنترل رویداد محور}
+\chapter{کنترل تحمل‌پذیر عیب به‌صورت رویداد محور}
 
 \section{مقدمه}
 \label{NN:section:IntroToETC}
@@ -68,7 +68,7 @@
 \(\mathcal{E}\)
 نشان داده شده و به‌فرم زیر تعریف می‌شود:
 \begin{equation}
-	\mathcal{E} = \hat{r}_e - \hat{r}, \quad t_k < t \leq t_{k+1}.
+	\mathcal{E} = \hat{r} - \hat{r}_e, \quad t_k < t \leq t_{k+1}.
 	\label{NN:eq:es_flow}
 \end{equation}
 لحظه تحریک \(t_k\) بر اساس شرط تحریک رویداد تعیین می‌شود که شامل خطای تحریک رویداد \eqref{NN:eq:es_flow} و یک مقدار آستانه است. به محض اینکه \(\mathcal{E}\) در لحظه زمانی \(t = t_k\) از مقدار آستانه فراتر رود، مکانیزم تحریک، ارسال اطلاعات فعلی \(\hat{r}\) را آغاز می‌کند. آخرین ورودی ارسال‌شده مبتنی بر رویداد که مقدار آن حفظ شده بود، یعنی \(\hat{r}_e\)، به مقدار جدید جهش می‌کند، یعنی \(\hat{r}^+ = \hat{r}\) و این مقدار برای بازه گذر ثابت می‌ماند؛
@@ -110,7 +110,7 @@
 		\begin{split}
 			\Psi_{1c} &\triangleq \mathrm{diag}\left(\Big(1+\left|\ubar{M}^{-1}\big(\hat{W}_c \sigma(\hat{V}_c \hat{r}_e)-\bar{m}\big)\right|^q\Big) ^{-\frac{q+1}{q}}\right), \\
 			\Psi_{2c} &\triangleq 
-			\hat{r}^{T} \Pi_{\Lambda}
+			\hat{r}_e^{T} \Pi_{\Lambda}
 			\big(-A_c^{-1}B + K^{-1}\mathcal{L}\tfrac{\partial \Delta u}{\partial u}\big),
 			\label{NN:eq:CtrlWeightsAdaptETC_A}
 		\end{split}
@@ -146,9 +146,7 @@
 \(\dot{r} = -L r + \Xi \tilde{u}\)
 با 
 \(\tilde{u} = \gamma(u-u^\ast)+(\gamma - I)u^\ast+\delta\)
-در فصل قبلی استخراج شد. با استفاده از تساوی
-\(\hat{r} = -\Pi_{\Lambda} \tilde{x} + r\)
-و با جایگذاری 
+در فصل قبلی استخراج شد. با جایگذاری 
 \(u
 =
 - \mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c \hat{r}_e)\big)\)
@@ -157,40 +155,20 @@
 =
 - W_c \sigma(V_c \hat{r})
 - \epsilon(\hat{r})\)،
-دینامیک سطح لغزش که از حالت‌های تخمینی استفاده می‌کند، مستقیماً به‌فرم زیر محاسبه می‌شود:
+دینامیک سطح لغزش به‌فرم زیر محاسبه می‌شود:
 \begin{equation}
-	\dot{\hat{r}} = - L\hat{r} -R \tilde{x} -\Pi_{\Lambda} B \tilde{W}_o \sigma(\hat{V}_o x_{o}) + \Xi\gamma\mu\tilde{W}_c \sigma(\hat{V}_c \hat{r}_e) + \nu.
+	\dot{r} = - Lr + \Xi\Big(\gamma\mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c \hat{r})\big) - \gamma\mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c \hat{r}_e)\big) + \nu_c\Big).
 	\label{NN:eq:r_hat_dot}
 \end{equation}
-در اینجا،
-\(\nu = -\Pi_{\Lambda} B \nu_o + \Xi \nu_c\) 
-است به‌گونه ای که 
-\(\nu_c = W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q\big(W_c \sigma(\hat{V}_c \hat{r}_e)\big) + \epsilon(\hat{r}) + \delta \)
-و
-\(\nu_o = W_o \big(\sigma(V_o x_{o}) - \sigma(\hat{V}_o x_{o})\big) + \epsilon(x_{o})\)
-بوده و مشابه فصل قبل، ثابت‌های مثبت ناشناخته
-\(\bar{\nu}_o\)
-و
-\(\bar{\nu}_c\)
-وجود دارند به‌نحوی که 
-\(\|\nu_o\| \leq \bar{\nu}_o\)
-و
-\(\|\nu_c\| \leq \bar{\nu}_c\)
-ار طرفی می‌توان نتیجه گرفت که ثابت مثبت
-\(\bar{\nu} = \|\Pi_{\Lambda}\| \|B\| \bar{\nu}_o + \bar{\psi}\bar{\nu}_c\)
-یک کران بالا برای 
-\(\nu\)
-محسوب می‌شود. علاوه بر این، 
-\(R = \Pi_{\Lambda} A_o + L\Pi_{\Lambda}\)
-و با استفاده از گزاره \ref{NN:proposition:Lipsatq}،
-\(\mu\)
-یک ترم محدود با کران بالای 
-\(\bar{\mu}\)
-بوده و از حل تساوی زیر محاسبه می‌گردد:
-\begin{equation}
-	\mathrm{sat}_q(W_c \sigma(\hat{V}_c \hat{r}_e)) -  \mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r}_e)) = \mu \tilde{W}_c \sigma(\hat{V}_c \hat{r}_e).
-	\label{NN:eq:mu_ETC}
-\end{equation}
+که در آن 
+\(
+\nu_c
+=
+W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r}))
++
+\epsilon(\hat{r}) + \delta
+\),
+و مشابه فصل قبل، یک ثابت ناشناخته \( \bar{\nu}_c > 0\) وجود دارد به‌گونه‌ای که \( \|\nu_c\| \leq \bar{\nu}_c \).
 
 \subsection{رویتگر عصبی-تطبیقی با قوانین یادگیری جهشی}
 \label{NN:subsection:ETCObserverLearningLaws}
@@ -206,15 +184,6 @@
 
 2) رویکرد دوم اینه که کنترل‌کننده و رویتگر از دو مکانیزم تحریک جداگانه استفاده کنن. در این حالت، دو تا دنباله زمانی خواهیم داشت. تخطی در خطای تخمین موجب بروز رویداد برای رویتگر و تخطی در خطای ردیابی موجب بروز رویداد برای کنترل‌کننده خواهد شد. حس می‌کنم این شکلی یکم محاسبات پیچیده‌تر بشه ولی ارزش تحلیل داره قطعا. 
 
-نکته‌ای که به ذهنم می‌رسه اینه که: می‌تونیم از رویکرد اول استفاده کنیم بدون اینکه خللی در روند ایجاد بشه. با این استدلال که با توجه به تعریف خطای تحریک
-\(\mathcal{E} = x_c - \hat{r}_e\)،
-داریم از سیگنال 
-\(x_c = [\hat{x}^T, \hat{r}^T]^T\)
-استفاده می‌کنیم که داخلش خطای تخمین حالت و ردیابی رو همزمان داره. پس یه‌جورایی وقتی در شرط تحریک از
-\(\|\mathcal{E}\|\)
-استفاده بشه، انگار تخطی در تخمین یا ردیابی موجب بروز رویداد می‌شه.
-
-
 نکته بعدی که برای مقایسه با کارهای پیشین می‌تونه مفید باشه: مقالاتی که تا حالا دیدم ورودی شبکه عصبی رویتگر رو فقط
 \(\hat{x}\)
 درنظر گرفتن. ازطرفی تابع غیرخطی
@@ -222,11 +191,6 @@
 صراحتاً به 
 \(u\)
 وابسته هستش. این مقالات ساده از کنار این موضوع عبور کردن؛ با اینکه محاسباتشون ساده‌تر شده، احتمالا دقتشون پایین‌تر اومده.
-
-حالا اینارو ولش کن... بالاخره رویتگر رو چیکارش کنم؟ پیوسته باشه یا مبتنی بر رویداد؟ اگه پیوسته باشه که تکلیفش معلومه: می‌شه رویتگر هم‌مکان با سنسور و می‌شه بدون تغییرات از رویتگر فصل قبلی استفاده کرد. اگه مبتنی بر رویداد باشه، "رویکرد اول یا دوم"، کدومشو انتخاب کنم؟
-
-
-
 
 \begin{subequations}
 	\begin{align}
@@ -302,7 +266,7 @@
 تعریف می‌شوند که در آن 
 \(\mathcal{D}\)
 یک مجموعه باز شامل مبدا است و 
-\(\sigma_{tr}\)
+\(\sigma_{tr}\|\hat{r}\|\)
 آستانه فعال‌سازی رویداد را نشان می‌دهد و در ادامه به طراحی آن پرداخته خواهد شد. افزون بر این،
 \(
 \Delta\chi=\chi(t^+)-\chi(t),
@@ -379,14 +343,14 @@
 \begin{proof}
 	با تعریف بردار حالت افزوده به‌فرم 
 	\(
-	\chi = [\hat{r}^T, \hat{r}_e^T, \mathrm{vec}(\tilde{W}_c)^T, \mathrm{vec}(\tilde{W}_o)^T]^T
+	\chi = [r^T, \hat{r}_e^T, \tilde{x}^T,  \mathrm{vec}(\tilde{W}_c)^T, \mathrm{vec}(\tilde{W}_o)^T]^T
 	\)،
 	سیستم دینامیکی ضربه‌ای بیان‌شده در  \eqref{NN:eq:impulsive_system_flow} و \eqref{NN:eq:impulsive_system_jump}، دارای دینامیک گذر و جهش زیر خواهد بود:
 	\begin{subequations}
 		\begin{alignat}{3}
-			F_c(\chi) &= [\dot{\hat{r}}^T, 0^T, 0^T, \mathrm{vec}(\dot{\tilde{W}}_o)^T]^T, \quad & \chi\in\mathcal{C}, \quad & \chi\notin\mathcal{Z},
+			F_c(\chi) &= [\dot{r}^T, 0^T, \dot{\tilde{x}}^T, 0^T, \mathrm{vec}(\dot{\tilde{W}}_o)^T]^T, \quad & \chi\in\mathcal{C}, \quad & \chi\notin\mathcal{Z},
 			\label{NN:eq:impulsive_system_flowFc} \\
-			F_d(\chi) &= [0^T, \mathcal{E}^T, \mathrm{vec}(\tilde{W}^+_c-\tilde{W}_c)^T, 0^T]^T, \quad & \chi\in\mathcal{D}, \quad & \chi\in\mathcal{Z}.
+			F_d(\chi) &= [0^T, \mathcal{E}^T, 0^T, \mathrm{vec}(\tilde{W}^+_c-\tilde{W}_c)^T, 0^T]^T, \quad & \chi\in\mathcal{D}, \quad & \chi\in\mathcal{Z}.
 			\label{NN:eq:impulsive_system_jumpFd}
 		\end{alignat}
 	\end{subequations}
@@ -394,27 +358,29 @@
 	\(t_k<t\leq t_{k+1}\)
 	کاندید لیاپانف زیر را درنظر بگیرید:
 	\begin{equation}
-		V(\chi) = \frac{1}{2}\chi^T\bar{P}\chi,
+		V = \frac{1}{2}\chi^T\bar{P}\chi,
 		\label{NN:eq:LyapETC}
 	\end{equation}
 	که در آن، 
-	\(\bar{P}=\mathrm{diag}(I, I, \varrho_1^{-1}I, \varrho_3^{-1}I)\)
-	یک ماتریس مثبت معین و متقارن است. یادآوری می‌شود که برای یک ماتریس دلخواه  
+	\(\bar{P}=\mathrm{diag}(I, I, P, \varrho_1^{-1}I, \varrho_3^{-1}I)\)
+	یک ماتریس مثبت معین و متقارن است و مجدداً 
+	\(P\)
+	از حل معادله لیاپانف \eqref{NN:eq:LyapEqAc} بدست می‌آید. یادآوری می‌شود که برای یک ماتریس دلخواه  
 	\(A\)
 	تساوی 
 	\(\mathrm{vec}(A)^T\mathrm{vec}(A)=\mathrm{Tr}(A^TA)\)
 	برقرار است. درواقع، حاصل ضرب داخلی 
-	\(\frac{\partial V(\chi)}{\partial \chi}\)
+	\(\frac{\partial V}{\partial \chi}\)
 	و
 	\(F_c(\chi)\)
 	در \eqref{NN:eq:lemma_1_4} همان مشتق زمانی 
-	\(V(\chi)\)
+	\(V\)
 	را نشان می‌دهد که به‌صورت زیر قابل محاسبه است:
 	\begin{equation}
-		\dot{V}(\chi) = \hat{r}^T\dot{\hat{r}} +  \mathrm{Tr}(\tilde{W}_o^T\varrho_3^{-1}\dot{\tilde{W}}_o).
+		\dot{V} = r^T\dot{r} + \frac{1}{2}\tilde{x}^TP\dot{\tilde{x}} + \frac{1}{2}\dot{\tilde{x}}^TP\tilde{x} + \mathrm{Tr}(\tilde{W}_o^T\varrho_3^{-1}\dot{\tilde{W}}_o).
 		\label{NN:eq:dotLyapETC1}
 	\end{equation}
-مطابق \eqref{NN:eq:impulsive_system_flowFc}، در تساوی \eqref{NN:eq:dotLyapETC1} از این واقعیت استفاده شده است که در بازه گذر،
+	مطابق \eqref{NN:eq:impulsive_system_flowFc}، در تساوی \eqref{NN:eq:dotLyapETC1} از این واقعیت استفاده شده است که در بازه گذر،
 	\(\dot{\hat{r}}_e\)
 	و
 	\(\dot{\tilde{W}}_c\)
@@ -425,527 +391,173 @@
 	جایگذاری دینامیک سطح لغزش \eqref{NN:eq:r_hat_dot} و قانون یادگیری \eqref{NN:eq:ObsvWeightsAdapt} در \eqref{NN:eq:dotLyapETC1} نتیجه می‌دهد:
 	\begin{equation}
 		\begin{split}
-			\dot{V}(\chi) &= \hat{r}^T \Big( - L\hat{r} -R \tilde{x} -\Pi_{\Lambda} B \tilde{W}_o \sigma(\hat{V}_o x_{o}) + \Xi\gamma\mu\tilde{W}_c \sigma(\hat{V}_c \hat{r}_e) + \nu \Big) \\
+			\dot{V} &= r^T \Big( - Lr + \Xi\Big(\gamma\mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c \hat{r})\big) - \gamma\mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c \hat{r}_e)\big) + \nu_c\Big) \Big) \\
+			&+ \frac{1}{2}\tilde{x}^T\big(A_o^T P + PA_o\big)\tilde{x} + \tilde{x}^TPB\big(\tilde{W}_o \sigma(\hat{V}_o x_{o}) + \nu_o \big) \\
 			&+ \mathrm{Tr}\Big(\tilde{W}_o^T \varrho_3^{-1} \big( \vartheta_{3}
 			\Psi_o^T\sigma^{T}\!\big(\hat{V}_{o} x_{o}\big)
 			+ \varrho_{3}\,\|\tilde{y}\|\,\hat{W}_{o} \big) \Big).
 		\end{split}
 		\label{NN:eq:dotLyapETC2}
 	\end{equation}
-	با توجه به ناتساوی یانگ\LTRfootnote{\lr{Young's inequality}}، برای هر 
-	\(a, b \in \mathbb{R}\)
+	در ناتساوی اخیر، باتوجه به خاصیت لیپشیتز تابع فعال‌سازی 
+	\(\sigma(\cdot)\)
 	و
-	\(c > 0\)
-	عبارت 
-	\(2ab \leq (1/c)a^2 + cb^2\)
-	برقرار است.
-	با استفاده از این ناتساوی برای ترم‌های متقاطع و پس از انجام محاسبات جبری، کران بالایی برای \eqref{NN:eq:dotLyapETC2} را می‌توان به‌صورت زیر به دست آورد:
+	\(\mathrm{sat}_q(\cdot)\)،
+	با ثوابت 
+	\(\mathcal{L}_{\sigma}\)
+	و
+	\(\mathcal{L}_{q}\)،
+	ناتساوی زیر حاصل می‌گردد.
+	\begin{equation}
+		\|\mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c \hat{r})\big) - \mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c \hat{r}_e)\big)\| \leq \mathcal{L}_{\sigma}\mathcal{L}_{q}\|\hat{W}_c\|\|\hat{V}_c\|\|\mathcal{E}\|.
+		\label{NN:eq:sigma_term}
+	\end{equation}
+	پس از انجام محاسبات جبری و جایگذاری \eqref{NN:eq:sigma_term}، کران بالایی برای \eqref{NN:eq:dotLyapETC2} را می‌توان به‌صورت زیر به دست آورد:
 	\begin{equation}
 		\begin{split}
-			\dot{V}(\chi) \leq 
-			&-\lambda_{\min}(L) \|\hat{r}\|^2 - \|\hat{r}\| \Big( \|R\| \|\tilde{x}\| + \|\Pi_{\Lambda}\| \|B\| \|\tilde{W}_o\| \bar{\sigma} - \bar{\psi} \|\gamma\| \|\tilde{W}_c\| \bar{\mu} \bar{\sigma} - \bar{\nu} \Big) \\
-			&- \frac{1}{2} \lambda_{\min}(Q) \|\tilde{x}\|^2 + \|\tilde{x}\| \|PB\|\bar{\nu}_o + \|\tilde{x}\|\chi_2,
+			\dot{V} \leq &-l_{min} \|r\|^2 + \|r\| \Big( \bar{\gamma}\bar{\psi} \mathcal{L}_{\sigma}\mathcal{L}_{q}\|\hat{W}_c\|\|\hat{V}_c\|\|\mathcal{E}\| + \bar{\psi} \bar{\nu}_c\Big) - \tilde{\omega}\dot{\hat{\omega}} \\
+			&- \frac{1}{2} q_{min} \|\tilde{x}\|^2 + \|\tilde{x}\|\|PB\|\nu_o + \epsilon_1\|\tilde{x}\|\|\tilde{W}_o\| - \|C\|\|\tilde{x}\|\|\tilde{W}_o\|^2,
 		\end{split}
 		\label{NN:eq:dotLyapETC3}
 	\end{equation}
+	که در آن
+	\(l_{min} = \lambda_{\min}(L)>0\) و \(q_{min} = \lambda_{\min}(Q)>0\)
+	به‌ترتیب کوچک‌ترین مقادیر ویژه ماتریس‌های \(L\) و \(Q\) را نشان می‌دهند و همچنین،
+	\(\epsilon_1 = \varrho_3^{-1} \vartheta_{3}\|C\|^2\|A_o^{-1} B\|\bar{\sigma} + \|C\|\bar{W}_o + \|PB\|\bar{\sigma}\)
+	است. شرط تحریک رویداد به‌فرم 
+	\(\|\mathcal{E}\| \leq \sigma_{tr} \) 
+	درنظر گرفته می‌شود. که در آن، 
+	\begin{equation}
+		\sigma_{tr}=\frac{\alpha}{\alpha + \hat{\omega} \Gamma_s}, \qquad \dot{\hat{\omega}} = \Gamma_s\|\hat{r}\|\|\mathcal{E}\|, \qquad \tilde{\omega} = \omega^\ast - \hat{\omega}.
+		\label{NN:eq:TrigCond}
+	\end{equation}
+	در اینجا، 
+	\(\Gamma_s=\|\hat{W}_c\| \|\hat{V}_c\|\)
+	و
+	\(\omega^\ast = \bar{\gamma}\bar{\psi}\mathcal{L}_{\sigma}\mathcal{L}_{q}\)
+	هستند و 
+	\(0<\alpha<1\)
+	یک ثابت طراحی است. از طرفی، ترم‌های شامل 
+	\(\|\tilde{W}_o\|\)
+	می‌توانند به‌فرم مربع کامل بازنویسی شوند. داریم:
 	\begin{equation}
 		\begin{split}
-			\dot{V}(\chi) \leq 
-			&-\lambda_{\min}(L) \|\hat{r}\|^2 + \frac{\epsilon_1}{2}\|\hat{r}\|^{2} + \frac{\|R\|^{2}}{2\epsilon_1}\|\tilde{x}\|^{2} + \|\hat{r}\|\bar{\psi} \|\gamma\| \|\tilde{W}_c\| \bar{\mu} \bar{\sigma} + \|\hat{r}\|\bar{\nu} + \|\tilde{x}\|\chi_2
+			\dot{V} \leq &-l_{min} \|r\|^2 + \|r\| \Big( \omega^\ast \Gamma_s\|\mathcal{E}\| + \bar{\psi} \bar{\nu}_c\Big) - \frac{1}{2} q_{min} \|\tilde{x}\|^2 - \tilde{\omega}\dot{\hat{\omega}}\\
+			&- \|C\|\|\tilde{x}\|\big(\|\tilde{W}_o\| - \frac{\epsilon_1}{2\|C\|}\big)^2 +(\|PB\|\nu_o+\frac{\epsilon_1^2}{4\|C\|}) \|\tilde{x}\|,
 		\end{split}
-		\label{NN:eq:dotLyapETC3Plus}
+		\label{NN:eq:dotLyapETC4}
 	\end{equation}
-	که در آن \(\lambda_{\min}(L)\) و \(\lambda_{\min}(Q)\)
-	به‌ترتیب کوچک‌ترین مقادیر ویژه \(L\) و \(Q\) را نشان می‌دهند. همچنین،
-	\[
+	واضح است که ترم 
+	\(- \|C\|\|\tilde{x}\|\big(\|\tilde{W}_o\| - \frac{\epsilon_1}{2\|C\|}\big)^2\)
+	اکیداً منفی است و در ادامه می‌توان از آن صرف‌نظر نمود. درنظر بگیرید 
+	\(\epsilon_2 = \|PB\|\nu_o+\frac{\epsilon_1^2}{4\|C\|}\)
+	باشد. حال با جایگذاری قانون تطبیق 
+	\(\hat{\omega}\)
+	از رابطه \eqref{NN:eq:TrigCond} در ناتساوی اخیر و ساده‌سازی، داریم:
+	\begin{equation}
+		\dot{V} \leq -l_{min} \|r\|^2 + \bar{\psi} \bar{\nu}_c\|r\| + \tilde{\omega}\Gamma_s\sigma_{tr}(\|r\|-\|\hat{r}\|) + \hat{\omega}\Gamma_s\sigma_{tr}\|r\|
+		- \frac{1}{2} q_{min} \|\tilde{x}\|^2 + \epsilon_2\|\tilde{x}\|,
+		\label{NN:eq:dotLyapETC5}
+	\end{equation}
+	از طرفی، استفاده از ناتساوی مثلثی در \eqref{NN:eq:r_hat}، ناتساوی 
+	\(\|r\|-\|\hat{r}\| \leq \|\Pi_{\Lambda}\|\|\tilde{x}\|\)
+	را نتیجه می‌دهد. با جایگذاری این ناتساوی و شرط تحریک داده‌شده در \eqref{NN:eq:TrigCond} داریم:
+	\begin{equation}
+		\dot{V} \leq -l_{min} \|r\|^2 + \bar{\psi} \bar{\nu}_c\|r\| + \frac{\alpha|\tilde{\omega}|\Gamma_s}{\alpha + \hat{\omega} \Gamma_s}\|\Pi_{\Lambda}\|\|\tilde{x}\| + \frac{\alpha\hat{\omega}\Gamma_s}{\alpha + \hat{\omega} \Gamma_s}\|r\|
+		- \frac{1}{2} q_{min} \|\tilde{x}\|^2 + \epsilon_2\|\tilde{x}\|,
+		\label{NN:eq:dotLyapETC6}
+	\end{equation}
+	از آنجایی که 
+	\(\Gamma_s\geq0\)،
+	\(\alpha>0\)
+	و
+	\(\hat{\omega}>0\)
+	در نتیجه
+	\(0\leq\frac{\alpha\hat{\omega}\Gamma_s}{\alpha + \hat{\omega} \Gamma_s}<\alpha\)
+	برقرار است. همچنین، واضح است که 
+	\(\alpha + \hat{\omega} \Gamma_s > \hat{\omega} \Gamma_s\)
+	بنابراین 
+	\(\frac{|\tilde{\omega}|\Gamma_s}{\alpha + \hat{\omega} \Gamma_s}<\frac{|\tilde{\omega}|\Gamma_s}{\hat{\omega} \Gamma_s}\)
+	و با توجه به اینکه 
+	\(|\tilde{\omega}| = |\omega^\ast-\hat{\omega}|\)
+	و
+	\(\hat{\omega}(t)\geq \omega_0\)
+	برای
+	\(t\geq0\)،
+	درنتیجه
+	\(\frac{|\tilde{\omega}|\Gamma_s}{\alpha + \hat{\omega} \Gamma_s}<1 + \frac{\omega^\ast}{\omega_0}\)
+	است. کران بالای \eqref{NN:eq:dotLyapETC6} به‌صورت زیر ساده می‌شود:
+	\begin{equation}
+		\dot{V} \leq -l_{min} \|r\|^2 + \big(\bar{\psi} \bar{\nu}_c + \alpha\big)\|r\| - \frac{1}{2} q_{min} \|\tilde{x}\|^2 + \big(\epsilon_2+\alpha(1 + \frac{\omega^\ast}{\omega_0})\|\Pi_{\Lambda}\|\big)\|\tilde{x}\|,
+		\label{NN:eq:dotLyapETC7}
+	\end{equation}
+	درنظر بگیرید
+	\(\epsilon_3=\epsilon_2+\alpha(1 + \frac{\omega^\ast}{\omega_0})\|\Pi_{\Lambda}\|\)
+	باشد. ناتساوی \eqref{NN:eq:dotLyapETC7}  می‌تواند به‌صورت زیر به‌فرم مربع کامل بازنویسی شود.
+	\begin{equation}
+		\dot{V} \leq 
+		-l_{min} \big(\|r\| - \frac{\bar{\psi} \bar{\nu}_c + \alpha}{2l_{min}}\big)^2 - \frac{1}{2} q_{min} \big(\|\tilde{x}\| - \frac{\epsilon_3}{q_{min}}\big)^2 + \epsilon_4.
+		\label{NN:eq:dotLyapETC8}
+	\end{equation}
+	که در آن،
+	\(\epsilon_4 = \frac{(\bar{\psi} \bar{\nu}_c + \alpha)^2}{4l_{min}} + \frac{\epsilon_3^2}{2q_{min}}\)
+	است. ناتساوی \eqref{NN:eq:dotLyapETC8} نشان می‌دهد که 
+	\( \dot{V} \)
+	هرگاه حداقل یکی از شرایط زیر برقرار باشد، نامثبت است:
+	\begin{equation}
+		\begin{split}
+			\|r\|
+			&\geq
+			\sqrt{\frac{\epsilon_4}{l_{min}}} + 
+			\frac{\bar{\psi} \bar{\nu}_c + \alpha}{2l_{min}}
+			=: r_{\max}, \\
+			\|\tilde{x}\|
+			&\geq
+			\sqrt{\frac{2\epsilon_4}{q_{min}}}
+			+ \frac{\epsilon_3}{q_{min}}
+			=: \tilde{x}_{\max}.
+		\end{split}
+		\label{NN:eq:r_and_x_tilde_bound_ETC}
+	\end{equation}
+این ناتساوی‌ها نشان می‌دهند که هرگاه \( \|r\| \) یا \( \|\tilde{x}\| \) از مجموعه‌های فشرده تعریف‌شده به‌ترتیب با شعاع‌های \( r_{\max} \) و \( \tilde{x}_{\max} \) فراتر رود، مشتق زمانی \( V \) منفی می‌شود و در نتیجه، کاهش \( V \) را تحمیل می‌کند. این موضوع، پایداری نهایی یکنواخت دینامیک گذر  \eqref{NN:eq:impulsive_system_flowFc} را نتیجه می‌دهد. در ادامه، به بررسی پایداری دینامیک جهش پرداخته می‌شود. باتوجه به قوانین یادگیری شبکه عصبی کنترل‌کننده در \eqref{NN:eq:CtrlWeightsAdaptETC_B}، دینامیک خطای تخمین وزن‌های شبکه در لحظه جهش به‌صورت زیر استخراج می‌گردد.
+\begin{subequations}
+	\begin{align}
+		\begin{split}
+			\tilde{W}_{c}^+
+			&= \tilde{W}_{c} - \vartheta_{1}
+			\Psi_{1c}^T\Psi_{2c}^T
+			\sigma^{T}\!\big(\hat{V}_{c} \hat{r}_e\big) + \varrho_{1}\,\|\hat{r}_e\|\,\hat{W}_{c},
+			\label{NN:eq:CtrlWeightsEstimErrorETC_A}
+		\end{split}
+		&\quad t = t_k,
+		\\[1ex]
+		\begin{split}
+			\tilde{V}_{c}^+
+			&= \tilde{V}_{c} - \vartheta_{2}
+			\Big( \Psi_{2c}\Psi_{1c}
+			\hat{W}_{c}(I_{m_c}-\Pi_{c})
+			\Big)^{T}
+			\hat{r}_e^{T}
+			+ \varrho_{2}\,\|\hat{r}_e\|\,\hat{V}_{c},
+			\label{NN:eq:CtrlWeightsEstimErrorETC_B}
+		\end{split}
+		&\quad t = t_k,
+	\end{align}
+\end{subequations}
+مجدداً کاندید لیاپانف \eqref{NN:eq:LyapETC} را درنظر بگیرید. تفاضل اول 
+\(V\)
+که با
+\(\Delta V = V\bigl(\chi+F_d(\chi)\bigr)-V(\chi)\)
+نشان داده می‌شود، به‌صورت زیر قابل محاسبه است.
+\begin{equation}
 	\begin{split}
-		\chi_2 =& \|\tilde{W}_o\| \Big(\varrho_3^{-1} \vartheta_{3}\|A_o^{-1} B\|\bar{\sigma} + \|C\| \big( \bar{W}_o - \|\tilde{W}_o\| \big)\Big).
+		\Delta V = \frac{1}{2}\mathcal{E}^T\mathcal{E} + \mathrm{Tr}(\tilde{W}_c^{+T}\varrho_1^{-1}\tilde{W}_c^{+}) - \mathrm{Tr}(\tilde{W}_c^{T}\varrho_1^{-1}\tilde{W}_c).
 	\end{split}
-	\]
-	
-	بخش دوم: دینامیک بازنشانی.
-	
-	\[
-	\begin{split}
-		\Delta V &= V\bigl(\chi+F_d(\chi)\bigr)-V(\chi) \\
-		&= (\chi+F_d(\chi))^T\bar{P}(\chi+F_d(\chi)) - \chi^T\bar{P}\chi \\
-		&= \frac{1}{2}\chi^{+T}\bar{P}\chi^+ - \frac{1}{2}\chi^T\bar{P}\chi
-	\end{split}
-	\]
-	
-	
-	\[
-	[\hat{r}^T, \hat{r}_e^T + \mathcal{E}^T, \mathrm{vec}(\tilde{W}^+_c)^T, \mathrm{vec}(\tilde{W}_o)^T]^T
-	\]
-	
-	\[
-	[\hat{r}^T, \hat{r}_e^T + \mathcal{E}^T, \mathrm{vec}(\tilde{W}^+_c)^T, \mathrm{vec}(\tilde{W}_o)^T]^T
-	\]
+	\label{NN:eq:diffLyap1}
+\end{equation}
 
-	
+
+
 \end{proof}
-
-
-
-\begin{latin}
-	\begin{theorem}
-		Consider the event-triggered closed-loop system described by
-		\eqref{NN:eq:r_hat_dot} and the controller and observer adaptation
-		laws. Suppose that the augmented state
-		\[
-		\chi =
-		\left[
-		\hat{r}^{T},
-		\hat{r}_{e}^{T},
-		\mathrm{vec}(\tilde{W}_{c})^{T},
-		\mathrm{vec}(\tilde{W}_{o})^{T}
-		\right]^{T}
-		\]
-		remains in the domain $\mathcal{D}$. Assume that there exist
-		constants $\Gamma>0$ and positive-definite class-$\mathcal{K}$
-		functions $\alpha$ and $\beta$ such that the flow and jump
-		conditions \eqref{NN:eq:lemma_1_4} and
-		\eqref{NN:eq:lemma_1_5} hold for the Lyapunov function
-		\eqref{NN:eq:LyapETC}. Then, under the remaining hypotheses of
-		Lemma~\ref{NN:lemma:impulsive_system_stability}, the augmented
-		state is uniformly ultimately bounded. In particular,
-		\[
-		\limsup_{t\to\infty}\|\chi(t)\|
-		\leq \alpha^{-1}\bigl(\beta(\Gamma)\bigr).
-		\]
-	\end{theorem}
-	
-	\begin{proof}
-		Define the augmented state as
-		\[
-		\chi =
-		\left[
-		\hat{r}^{T},
-		\hat{r}_{e}^{T},
-		\mathrm{vec}(\tilde{W}_{c})^{T},
-		\mathrm{vec}(\tilde{W}_{o})^{T}
-		\right]^{T}.
-		\]
-		The flow and jump maps are given by
-		\begin{subequations}
-			\begin{align}
-				F_c(\chi)
-				&=
-				\left[
-				\dot{\hat{r}}^{T},
-				0^{T},
-				0^{T},
-				\mathrm{vec}(\dot{\tilde{W}}_{o})^{T}
-				\right]^{T},
-				\label{NN:eq:impulsive_system_flowFc_proof}
-				\\
-				F_d(\chi)
-				&=
-				\left[
-				0^{T},
-				\mathcal{E}^{T},
-				\mathrm{vec}(\tilde{W}_{c}^{+}-\tilde{W}_{c})^{T},
-				0^{T}
-				\right]^{T}.
-				\label{NN:eq:impulsive_system_jumpFd_proof}
-			\end{align}
-		\end{subequations}
-		Here, the jump map resets the sampled signal according to
-		\[
-		\hat{r}_{e}^{+}=\hat{r}_{e}+\mathcal{E}=\hat{r},
-		\qquad
-		\mathcal{E}^{+}=0,
-		\]
-		while the controller-weight estimate is updated according to
-		\eqref{NN:eq:CtrlWeightsAdaptETC_B}. The observer-weight estimate
-		is continuous at the event.
-		
-		Consider the quadratic Lyapunov candidate
-		\begin{equation}
-			V(\chi)=\frac{1}{2}\chi^{T}\bar{P}\chi,
-			\qquad
-			\bar{P}
-			=
-			\operatorname{diag}
-			\left(I,I,\varrho_{1}^{-1}I,\varrho_{3}^{-1}I\right),
-			\label{NN:eq:LyapETC_proof}
-		\end{equation}
-		where $\varrho_1,\varrho_3>0$. Hence, $\bar{P}$ is symmetric
-		and positive definite, and
-		\[
-		\frac{1}{2}\lambda_{\min}(\bar{P})\|\chi\|^{2}
-		\leq V(\chi)
-		\leq
-		\frac{1}{2}\lambda_{\max}(\bar{P})\|\chi\|^{2}.
-		\]
-		Consequently, the positive-definiteness condition
-		\eqref{NN:eq:lemma_1_3} holds with
-		\[
-		\alpha(s)=\frac{1}{2}\lambda_{\min}(\bar{P})s^{2},
-		\qquad
-		\beta(s)=\frac{1}{2}\lambda_{\max}(\bar{P})s^{2}.
-		\]
-		
-		\paragraph{1) Flow dynamics.}
-		For $t_k<t<t_{k+1}$, the sampled controller input and the
-		controller-weight estimate remain constant. Thus,
-		$\dot{\hat{r}}_e=0$ and $\dot{\tilde{W}}_c=0$. Differentiating
-		\eqref{NN:eq:LyapETC_proof} along the flow trajectories gives
-		\begin{equation}
-			\dot{V}
-			=
-			\hat{r}^{T}\dot{\hat{r}}
-			+
-			\operatorname{Tr}
-			\left(
-			\tilde{W}_{o}^{T}\varrho_{3}^{-1}
-			\dot{\tilde{W}}_{o}
-			\right).
-			\label{NN:eq:dotLyapETC1_proof}
-		\end{equation}
-		Since $W_o$ is constant and
-		$\tilde{W}_o=W_o-\hat{W}_o$, it follows that
-		\[
-		\dot{\tilde{W}}_o=-\dot{\hat{W}}_o.
-		\]
-		Substituting the estimated sliding-surface dynamics
-		\eqref{NN:eq:r_hat_dot} into
-		\eqref{NN:eq:dotLyapETC1_proof} yields
-		\begin{align}
-			\dot{V}
-			={}&
-			-\hat{r}^{T}L\hat{r}
-			-\hat{r}^{T}R\tilde{x}
-			-\hat{r}^{T}\Pi_{\Lambda}B
-			\tilde{W}_{o}\sigma(\hat{V}_{o}x_o)
-			\nonumber\\
-			&+
-			\hat{r}^{T}\Xi\gamma\mu\tilde{W}_{c}
-			\sigma(\hat{V}_{c}\hat{r}_{e})
-			+\hat{r}^{T}\nu
-			\nonumber\\
-			&-
-			\operatorname{Tr}
-			\left(
-			\tilde{W}_{o}^{T}\varrho_{3}^{-1}
-			\dot{\hat{W}}_{o}
-			\right).
-			\label{NN:eq:dotLyapETC2_corrected}
-		\end{align}
-		Using the observer adaptation law
-		\eqref{NN:eq:ObsvWeightsAdapt}, the last term is evaluated
-		with the actual sign of $-\dot{\hat{W}}_o$. In particular,
-		the cancellation of the observer-weight cross term must be
-		verified using the precise definition of $\Psi_o$ and its
-		relationship to $\hat{r}^{T}\Pi_{\Lambda}B$.
-		
-		To make the required bound explicit, suppose that the
-		observer adaptation law cancels the corresponding
-		$\tilde{W}_o$ cross term, or that the residual cross term
-		can be bounded by Young's inequality. Suppose also that
-		$L$ has a positive-definite symmetric part and define
-		\[
-		\lambda_L
-		=
-		\lambda_{\min}\left(\frac{L+L^{T}}{2}\right)>0.
-		\]
-		Then
-		\[
-		-\hat{r}^{T}L\hat{r}
-		\leq -\lambda_L\|\hat{r}\|^{2}.
-		\]
-		For any $\epsilon_x>0$, Young's inequality gives
-		\[
-		-\hat{r}^{T}R\tilde{x}
-		\leq
-		\frac{\epsilon_x}{2}\|\hat{r}\|^{2}
-		+
-		\frac{\|R\|^{2}}{2\epsilon_x}\|\tilde{x}\|^{2}.
-		\]
-		Similarly, using $\|\nu\|\leq\bar{\nu}$,
-		\[
-		\hat{r}^{T}\nu
-		\leq
-		\frac{\epsilon_\nu}{2}\|\hat{r}\|^{2}
-		+
-		\frac{\bar{\nu}^{2}}{2\epsilon_\nu},
-		\qquad \epsilon_\nu>0.
-		\]
-		Let $\Delta_o$ denote any residual observer-weight cross
-		term remaining after application of the observer adaptation
-		law. Then, whenever the above cancellation and boundedness
-		conditions hold, the derivative admits a bound of the form
-		\begin{equation}
-			\dot{V}
-			\leq
-			-\lambda_r\|\hat{r}\|^{2}
-			+
-			\frac{\|R\|^{2}}{2\epsilon_x}\|\tilde{x}\|^{2}
-			+
-			\frac{\bar{\nu}^{2}}{2\epsilon_\nu}
-			+
-			\Delta_c+\Delta_o,
-			\label{NN:eq:dotLyapETC3_corrected}
-		\end{equation}
-		where
-		\[
-		\lambda_r
-		=
-		\lambda_L-\frac{\epsilon_x+\epsilon_\nu}{2}>0,
-		\]
-		and $\Delta_c$ bounds the controller-weight mismatch term
-		\[
-		\hat{r}^{T}\Xi\gamma\mu\tilde{W}_{c}
-		\sigma(\hat{V}_{c}\hat{r}_{e}).
-		\]
-		For example, if the relevant signals are bounded, one may
-		use
-		\[
-		\Delta_c
-		\leq
-		\|\hat{r}\|\,\|\Xi\|\,\|\gamma\|\,\bar{\mu}
-		\|\tilde{W}_{c}\|\,
-		\|\sigma(\hat{V}_{c}\hat{r}_{e})\|.
-		\]
-		Any remaining terms in \eqref{NN:eq:dotLyapETC3_corrected}
-		must be bounded so that the flow inequality
-		\eqref{NN:eq:lemma_1_4} holds outside the prescribed
-		ultimate-bound set. In particular, this requires appropriate
-		bounds on $\tilde{x}$, the weight errors, and the controller
-		approximation and saturation errors. Therefore, the flow
-		condition follows whenever these bounds imply
-		\[
-		\dot{V}<0
-		\qquad
-		\text{for }\|\chi\|>\Gamma,\quad \chi\notin\mathcal{Z}.
-		\]
-		
-		\paragraph{2) Jump dynamics.}
-		At an event time $t=t_k$, the augmented state immediately
-		after the jump is
-		\[
-		\chi^{+}
-		=
-		\left[
-		\hat{r}^{T},
-		\hat{r}^{T},
-		\mathrm{vec}(\tilde{W}_{c}^{+})^{T},
-		\mathrm{vec}(\tilde{W}_{o})^{T}
-		\right]^{T}.
-		\]
-		Consequently, the Lyapunov increment is
-		\begin{align}
-			\Delta V
-			&=
-			V(\chi^{+})-V(\chi)
-			\nonumber\\
-			&=
-			\frac{1}{2}
-			\left(
-			\|\hat{r}\|^{2}-\|\hat{r}_{e}\|^{2}
-			\right)
-			\nonumber\\
-			&\quad+
-			\frac{1}{2\varrho_{1}}
-			\left(
-			\|\tilde{W}_{c}^{+}\|_{F}^{2}
-			-
-			\|\tilde{W}_{c}\|_{F}^{2}
-			\right).
-			\label{NN:eq:DeltaV_jump_exact}
-		\end{align}
-		Here, $\|\cdot\|_F$ denotes the Frobenius norm, and the
-		observer-weight contribution vanishes because $\tilde{W}_o$
-		does not jump. By the definition
-		$\mathcal{E}=\hat{r}_{e}-\hat{r}$, we have
-		$\hat{r}=\hat{r}_{e}-\mathcal{E}$; hence,
-		\begin{align}
-			\|\hat{r}\|^{2}-\|\hat{r}_{e}\|^{2}
-			&=
-			\|\hat{r}_{e}-\mathcal{E}\|^{2}
-			-\|\hat{r}_{e}\|^{2}
-			\nonumber\\
-			&=
-			-2\hat{r}_{e}^{T}\mathcal{E}
-			+\|\mathcal{E}\|^{2}.
-			\label{NN:eq:sample_error_norm}
-		\end{align}
-		Substituting \eqref{NN:eq:sample_error_norm} into
-		\eqref{NN:eq:DeltaV_jump_exact} yields
-		\begin{align}
-			\Delta V
-			={}&
-			-\hat{r}_{e}^{T}\mathcal{E}
-			+\frac{1}{2}\|\mathcal{E}\|^{2}
-			\nonumber\\
-			&+
-			\frac{1}{2\varrho_{1}}
-			\left(
-			\|\tilde{W}_{c}^{+}\|_{F}^{2}
-			-\|\tilde{W}_{c}\|_{F}^{2}
-			\right).
-			\label{NN:eq:DeltaV_jump_final}
-		\end{align}
-		Thus, the jump condition
-		\eqref{NN:eq:lemma_1_5} is satisfied if the event-triggering
-		rule and the controller-weight update guarantee
-		\begin{equation}
-			\hat{r}_{e}^{T}\mathcal{E}
-			\geq
-			\frac{1}{2}\|\mathcal{E}\|^{2}
-			+
-			\frac{1}{2\varrho_{1}}
-			\left(
-			\|\tilde{W}_{c}^{+}\|_{F}^{2}
-			-\|\tilde{W}_{c}\|_{F}^{2}
-			\right).
-			\label{NN:eq:jump_condition_required}
-		\end{equation}
-		Condition \eqref{NN:eq:jump_condition_required} is an
-		explicit sufficient condition for a nonpositive Lyapunov
-		increment. It does not follow solely from the threshold
-		condition $\|\mathcal{E}\|>\sigma_{tr}$; it must be ensured
-		by the design of the triggering rule and the weight update.
-		If it holds for all jumps outside the ultimate-bound set,
-		then
-		\[
-		V(\chi^{+})-V(\chi)\leq 0,
-		\qquad
-		\chi\in\mathcal{Z},\quad \|\chi\|>\Gamma.
-		\]
-		
-		\paragraph{3) Ultimate boundedness.}
-		Under the stated assumptions, the quadratic Lyapunov
-		function satisfies the positive-definiteness bounds
-		\eqref{NN:eq:lemma_1_3}, decreases along flow trajectories
-		outside the set $\|\chi\|\leq\Gamma$, and does not increase
-		at jumps outside that set. Provided that the remaining
-		technical hypotheses of Lemma~\ref{NN:lemma:impulsive_system_stability}
-		hold, including the existence of the required bound on the
-		Lyapunov function after jumps from the compact set
-		$\overline{\mathcal{B}}_{\Gamma}\cap\mathcal{Z}$, that lemma
-		implies uniform ultimate boundedness of the augmented state.
-		In particular,
-		\[
-		\limsup_{t\to\infty}\|\chi(t)\|
-		\leq
-		\alpha^{-1}\bigl(\beta(\Gamma)\bigr).
-		\]
-		This establishes the claimed result under the stated flow
-		and jump conditions.
-	\end{proof}
-	
-	% Observer-weight dynamics
-	Since $W_o$ is constant and
-	$\tilde{W}_o=W_o-\hat{W}_o$, the observer-weight error
-	satisfies
-	\begin{equation}
-		\dot{\tilde{W}}_o
-		=
-		\vartheta_3\Psi_o^T
-		\sigma^T\!\big(\hat{V}_o x_o\big)
-		+
-		\varrho_3\|\tilde{y}\|\hat{W}_o.
-		\label{NN:eq:ObserverWeightErrorDynamicsETC}
-	\end{equation}
-	Substituting \eqref{NN:eq:r_hat_dot} and
-	\eqref{NN:eq:ObserverWeightErrorDynamicsETC} into
-	\eqref{NN:eq:dotLyapETC1_proof} yields
-	\begin{equation}
-		\begin{split}
-			\dot{V}(\chi)
-			={}&
-			-\hat{r}^T L\hat{r}
-			-\hat{r}^T R\tilde{x}
-			-\hat{r}^T\Pi_\Lambda B
-			\tilde{W}_o\sigma(\hat{V}_o x_o)
-			\\
-			&+
-			\hat{r}^T\Xi\gamma\mu\tilde{W}_c
-			\sigma(\hat{V}_c\hat{r}_e)
-			+\hat{r}^T\nu
-			\\
-			&+
-			\frac{\vartheta_3}{\varrho_3}
-			\operatorname{Tr}\!\left(
-			\tilde{W}_o^T\Psi_o^T
-			\sigma^T(\hat{V}_o x_o)
-			\right)
-			\\
-			&+
-			\|\tilde{y}\|
-			\operatorname{Tr}\!\left(
-			\tilde{W}_o^T\hat{W}_o
-			\right).
-		\end{split}
-		\label{NN:eq:dotLyapETC2_corrected}
-	\end{equation}
-	
-	Using $\hat{W}_o=W_o-\tilde{W}_o$, the last term can
-	be expressed as
-	\begin{equation}
-		\begin{split}
-			\|\tilde{y}\|
-			\operatorname{Tr}\!\left(
-			\tilde{W}_o^T\hat{W}_o
-			\right)
-			={}&
-			\|\tilde{y}\|
-			\operatorname{Tr}\!\left(
-			\tilde{W}_o^T W_o
-			\right)
-			\\
-			&-
-			\|\tilde{y}\|\|\tilde{W}_o\|_F^2.
-		\end{split}
-		\label{NN:eq:ObserverLeakageTermETC}
-	\end{equation}
-	By Young's inequality,
-	\[
-	\operatorname{Tr}\!\left(
-	\tilde{W}_o^T W_o
-	\right)
-	\leq
-	\frac{1}{2}\|\tilde{W}_o\|_F^2
-	+
-	\frac{1}{2}\|W_o\|_F^2.
-	\]
-	Therefore,
-	\begin{equation}
-		\begin{split}
-			\|\tilde{y}\|
-			\operatorname{Tr}\!\left(
-			\tilde{W}_o^T\hat{W}_o
-			\right)
-			\leq{}&
-			-\frac{1}{2}\|\tilde{y}\|
-			\|\tilde{W}_o\|_F^2
-			\\
-			&+
-			\frac{1}{2}\|\tilde{y}\|
-			\|W_o\|_F^2.
-		\end{split}
-		\label{NN:eq:ObserverLeakageBoundETC}
-	\end{equation}
-	Consequently, if $\|W_o\|_F\leq\bar{W}_o$ and
-	$\|\tilde{y}\|\leq\bar{y}$, then
-	\begin{equation}
-		\begin{split}
-			\|\tilde{y}\|
-			\operatorname{Tr}\!\left(
-			\tilde{W}_o^T\hat{W}_o
-			\right)
-			\leq{}&
-			-\frac{1}{2}\|\tilde{y}\|
-			\|\tilde{W}_o\|_F^2
-			\\
-			&+
-			\frac{1}{2}\bar{y}\bar{W}_o^2.
-		\end{split}
-		\label{NN:eq:ObserverLeakageBoundETC2}
-	\end{equation}
-
-\end{latin}
-
 
 
