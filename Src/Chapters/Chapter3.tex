@@ -80,7 +80,7 @@ C_i = [1, 0, \ldots, 0]^T
 	ماتریس \( \tfrac{\partial \psi}{\partial u_f} \) کران‌دار و دارای علامت معین است. بدون از دست دادن کلیت مسئله، فرض می‌شود که این ماتریس مثبت معین باشد. افزون بر این، یک ثابت ناشناخته \( \bar{\psi} > 0 \) وجود دارد به‌گونه‌ای که \(0 < \frac{\partial \psi}{\partial u_f} \leq \bar{\psi} I_p\).
 	\label{NN:assumption:Psi_SignDef}
 \end{asum}
-شرایط \(\frac{\partial \psi}{\partial u_f} \neq 0\) (کنترل‌پذیری) و کران‌داری \(\frac{\partial \psi}{\partial u_f}\) (بهره کنترل متناهی) شرایطی ملایم و متداول در ادبیات کنترل تحمل‌پذیر عیب هستند. این شرایط تضمین می‌کنند که سیستم در حضور عیب کنترل‌پذیر باقی بماند \cite{jin2017adaptive,liu2017data}. در مقابل، بسیاری از روش‌های موجود مفروضات به‌مراتب سختگیرانه‌تری را تحمیل می‌کنند، از جمله دانستن تقریبی اثربخشی کنترل، کران‌های معلوم برای بهره کنترل یا \(\gamma\)، یا حتی دانش دقیق ماتریس بهره \cite{chen2011adaptive,li2020adaptive,shen2012novel}
+شرایط \(\frac{\partial \psi}{\partial u_f} \neq 0\) (کنترل‌پذیری) و کران‌داری \(\frac{\partial \psi}{\partial u_f}\) (بهره کنترل متناهی) شرایطی ملایم و متداول در ادبیات کنترل تحمل‌پذیر عیب هستند. این شرایط تضمین می‌کنند که سیستم در حضور عیب کنترل‌پذیر باقی بماند \cite{jin2017adaptive,liu2017data}. در مقابل، بسیاری از روش‌های موجود مفروضات به‌مراتب سختگیرانه‌تری را تحمیل می‌کنند، از جمله دانستن تقریبی اثربخشی کنترل، کران‌های معلوم برای بهره کنترل یا \(\gamma\)، یا حتی دانش دقیق تابع غیرخطی \(\psi\) \cite{chen2011adaptive,li2020adaptive,shen2012novel}.
 \begin{asum}
 	سیستم \eqref{NN:eq:SysDynGeneral} کمینه‌فاز است؛ بنابراین، دینامیک صفر \eqref{NN:eq:SysDyn} بدون توجه به سیگنال کنترلی که خروجی سیستم را صفر می‌کند، به‌صورت مجانبی پایدار است.
 	\label{NN:assumption:ZeroDynStability}
@@ -124,11 +124,11 @@ C_i = [1, 0, \ldots, 0]^T
 
 \begin{proposition}
 	\label{NN:proposition:dsatq}
-	برای هر \(x\in\mathbb{R}\)، تساوی زیر را قابل استنباط است:
+	برای هر \(x\in\mathbb{R}\)، تساوی زیر قابل استنباط است:
 	\[
 	\frac{d}{dx}\mathrm{sat}_q(x) = \big( 1 + \left|x\right|^q \big)^{-\frac{q+1}{q}}.
 	\]
-	در نتیجه، \(0 < \frac{d}{dx}\mathrm{sat}_q(x) \le 1\) برای تمام \(x\in\mathbb{R}\) برقرار است.
+	در نتیجه، برای هر \(x\in\mathbb{R}\) ناتساوی \(0 < \frac{d}{dx}\mathrm{sat}_q(x) \le 1\) برقرار است.
 \end{proposition}
 \begin{proof}
 	این نتیجه از مشتق‌گیری مستقیم \eqref{NN:eq:sat_q} نسبت به \(x\) حاصل می‌شود.
@@ -352,7 +352,7 @@ C_i = [1, 0, \ldots, 0]^T
 		\Psi_{1c} &\triangleq \mathrm{diag}\left(\Big(1+\left|\ubar{M}^{-1}\big(\hat{W}_c \sigma(\hat{V}_c x_{c})-\bar{m}\big)\right|^q\Big) ^{-\frac{q+1}{q}}\right), \\
 		\Psi_{2c} &\triangleq 
 		\hat{r}^{T} \Pi_{\Lambda}
-		\big(-A_c^{-1}B + K^{-1}\mathcal{L}\tfrac{\partial \Delta u}{\partial u}\big), \\
+		\big(-A_c^{-1}B + K^{-1}\mathcal{L}\,\mathcal{U}\big), \\
 		\dot{\hat{W}}_{c}
 		&= \vartheta_{1}
 		\Psi_{1c}^T\Psi_{2c}^T
@@ -368,7 +368,7 @@ C_i = [1, 0, \ldots, 0]^T
 	\end{split}
 	\label{NN:eq:CtrlWeightsAdapt}
 \end{equation}
-ثابت‌های \(\vartheta_1,\vartheta_2>0\) و \(\varrho_1,\varrho_2>0\)، به‌ترتیب نرخ‌های یادگیری و ضرایب میرایی شبکه کنترل کننده را نشان می‌دهند. علاوه بر این، \(\ubar{M}=\mathrm{diag}(\ubar{m}_i)\)، \(\bar{m}=[\bar{m}_i]\in\mathbb{R}^{p}\) و ثابت‌های \(\bar{m}_i\) و \(\ubar{m}_i\) در \eqref{NN:eq:sat_redef} تعریف شده‌اند، و \(\tfrac{\partial \Delta u}{\partial u}\) یک ماتریس قطری است که مؤلفه‌های آن در \eqref{NN:eq:PartialDeltaU_i} داده شده‌اند. با در نظر گرفتن \eqref{NN:eq:r_dot_compact_PI} و جایگذاری قانون کنترل عصبی-تطبیقی
+ثابت‌های \(\vartheta_1,\vartheta_2>0\) و \(\varrho_1,\varrho_2>0\)، به‌ترتیب نرخ‌های یادگیری و ضرایب میرایی شبکه کنترل کننده را نشان می‌دهند. علاوه بر این، \(\ubar{M}=\mathrm{diag}(\ubar{m}_i)\)، \(\bar{m}=[\bar{m}_i]\in\mathbb{R}^{p}\) و ثابت‌های \(\bar{m}_i\) و \(\ubar{m}_i\) در \eqref{NN:eq:sat_redef} تعریف شده‌اند، و \(\mathcal{U}\) یک ماتریس قطری است که مؤلفه‌های آن در \eqref{NN:eq:PartialDeltaU_i} داده شده‌اند. با در نظر گرفتن \eqref{NN:eq:r_dot_compact_PI} و جایگذاری قانون کنترل عصبی-تطبیقی
 \eqref{NN:eq:UNN} به همراه قانون کنترل ایده‌آل \eqref{NN:eq:UastNN}، دینامیک سطح لغزش را می‌توان به‌صورت زیر بازنویسی کرد:
 \begin{equation}
 	\dot{r} = -L r + \Xi\big(\gamma\mu\tilde{W}_c \sigma(\hat{V}_c x_{c}) + \nu_c \big),
@@ -378,7 +378,7 @@ C_i = [1, 0, \ldots, 0]^T
 \(
 \nu_c
 =
-W_c \sigma(V_c x_{c}) - \mathrm{sat}_q\big(\gamma \sigma(\hat{V}_c x_{c})\big)
+W_c \sigma(V_c x_{c}) - \gamma\mathrm{sat}_q(W_c \sigma(\hat{V}_c x_{c}))
 +
 \epsilon(x_{c}) + \delta
 \),
@@ -391,7 +391,7 @@ W_c \sigma(V_c x_{c}) - \mathrm{sat}_q\big(\gamma \sigma(\hat{V}_c x_{c})\big)
  \(\|\mu\|\leq \bar{\mu}=\sqrt{p}\) 
 به دست می‌آید و رابطه زیر را ارضا می‌کند:
 \begin{equation}
-	\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c x_{c}))-\mathrm{sat}_q(W_c \sigma(\hat{V}_c x_{c})) = \mu \tilde{W}_c \sigma(\hat{V}_c x_{c}).
+	\mathrm{sat}_q(W_c \sigma(\hat{V}_c x_{c}))-\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c x_{c})) = \mu \tilde{W}_c \sigma(\hat{V}_c x_{c}).
 	\label{NN:eq:mu_NN}
 \end{equation}
 
@@ -528,7 +528,7 @@ W_o \big(
 با مشتق‌گیری زمانی از \eqref{NN:eq:Lyap1} و جایگذاری دینامیک خطای رویتگر \eqref{NN:eq:ObsvErrorDyn}، دینامیک سطح لغزش \eqref{NN:eq:r_dot_compact_PI2}، و قوانین تطبیق \eqref{NN:eq:CtrlWeightsAdapt} و \eqref{NN:eq:ObsvWeightsAdapt}، نتیجه زیر حاصل می‌شود:
 	\begin{equation}
 		\begin{split}
-			\dot{V} &= r^T \Big( -L r + \Xi\big(\gamma\mu\tilde{W}_c \sigma(\hat{V}_c x_{c}) + \nu_c \big) \Big) + \tilde{x}^T\big(A_o^T P + PA_o\big)\tilde{x} \\ 
+			\dot{V} &= r^T \Big( -L r + \Xi\big(\gamma\mu\tilde{W}_c \sigma(\hat{V}_c x_{c}) + \nu_c \big) \Big) + \frac{1}{2}\tilde{x}^T\big(A_o^T P + PA_o\big)\tilde{x} \\ 
 			&+ \frac{1}{2}\big(\tilde{W}_o \sigma(\hat{V}_o x_{o}) + \nu_o \big)^TB^TP\tilde{x} + \frac{1}{2}\tilde{x}^TPB\big(\tilde{W}_o \sigma(\hat{V}_o x_{o}) + \nu_o \big) \\
 			&+ \mathrm{Tr}\Big(\tilde{W}_c^T \varrho_1^{-1} \big( -\vartheta_{1}
 			\Psi_{1c}^T\Psi_{2c}^T
@@ -563,8 +563,8 @@ W_o \big(
 	\begin{split}
 		\chi_1 =& \varrho_1^{-1}\vartheta_{1}\|\tilde{W}_c\|
 		\|\Psi_{1c}\|\|\Pi_{\Lambda}\| 
-		\|-A_c^{-1}B + K^{-1}\mathcal{L}\tfrac{\partial \Delta u}{\partial u}\| \bar{\sigma} + \|\tilde{W}_c\| \bar{W}_c - \|\tilde{W}_c\|^2, \\
-		\chi_2 =& \|\tilde{W}_o\| \Big(\varrho_3^{-1} \vartheta_{3}\|A_o^{-1} B\|\bar{\sigma} + \|C\| \big( \bar{W}_o - \|\tilde{W}_o\| \big) + \|PB\|\bar{\sigma}\Big).
+		\|-A_c^{-1}B + K^{-1}\mathcal{L}\,\mathcal{U}\| \bar{\sigma} + \|\tilde{W}_c\| \bar{W}_c - \|\tilde{W}_c\|^2, \\
+		\chi_2 =& \|\tilde{W}_o\| \Big(\varrho_3^{-1} \vartheta_{3}\|C\|^2\|A_o^{-1} B\|\bar{\sigma} + \|C\| \big( \bar{W}_o - \|\tilde{W}_o\| \big) + \|PB\|\bar{\sigma}\Big).
 	\end{split}
 	\]
 	بازآرایی رابطه \eqref{NN:eq:Lyap1dot3} به ناتساوی زیر منجر می‌شود:
@@ -650,17 +650,29 @@ W_o \big(
 	در نهایت، کران‌داری حالت‌های کمکی در \eqref{NN:eq:ax} بررسی می‌شود. دینامیک کمکی یک سیستم خطی پایدار را تشکیل می‌دهد که توسط ورودی \( \Delta u \) تحریک می‌شود، زیرا ماتریس بهره \( K \) به‌گونه‌ای طراحی شده است که هرویتز باشد. کران‌داری \( \Delta u \) مستقیما از کران‌داری \( \hat{W}_{c} \) نتیجه می‌شود. در نتیجه، تمامی حالت‌های کمکی نیز کران‌دار هستند. این امر اثبات را کامل می‌کند.
 \end{proof}
 
-قوانین تطبیق \eqref{NN:eq:CtrlWeightsAdapt} و
-\eqref{NN:eq:ObsvWeightsAdapt} به‌ترتیب از توابع هزینه
-\(J_c=\tfrac{1}{2}r^Tr\) و
-\(J_o=\tfrac{1}{2}\tilde{y}^T\tilde{y}\)
-با اعمال الگوریتم پس‌انتشار\LTRfootnote{\lr{Back-propagation}} خطا به همراه قاعده زنجیره‌ای استخراج شده‌اند. قوانین به‌روزرسانی حاصل، به‌منظور بهبود قوام، با جملات اصلاحی\LTRfootnote{e-modification} \(e\) نیز تکمیل شده‌اند. در نتیجه، سازوکار یادگیری پیشنهادی علاوه بر تضمین کرانداری یکنواخت تمامی سیگنال‌های حلقه‌بسته از طریق تحلیل لیاپانوف، پارامترهای شبکه عصبی را به‌صورت پیوسته در جهتی تنظیم می‌کند که خطاهای ردیابی و تخمین حالت کاهش یابند. مراحل دقیق استخراج قوانین یادگیری را می‌توان در \cite{esfandiari2022neural,talebi2009neural,esfandiari2014adaptive,esfandiari2017adaptive} یافت.
+\begin{remark}
+	\label{NN:remark:learning_direction}
+	قوانین تطبیق \eqref{NN:eq:CtrlWeightsAdapt} و
+	\eqref{NN:eq:ObsvWeightsAdapt} به‌ترتیب از توابع هزینه
+	\(J_c=\tfrac{1}{2}r^Tr\) و
+	\(J_o=\tfrac{1}{2}\tilde{y}^T\tilde{y}\)
+	با اعمال الگوریتم پس‌انتشار\LTRfootnote{\lr{Back-propagation}} خطا به همراه قاعده زنجیره‌ای استخراج شده‌اند. قوانین به‌روزرسانی حاصل، به‌منظور بهبود قوام، با جملات اصلاحی\LTRfootnote{e-modification} \(e\) نیز تکمیل شده‌اند. در نتیجه، سازوکار یادگیری پیشنهادی علاوه بر تضمین کرانداری یکنواخت تمامی سیگنال‌های حلقه‌بسته از طریق تحلیل لیاپانوف، پارامترهای شبکه عصبی را به‌صورت پیوسته در جهتی تنظیم می‌کند که خطاهای ردیابی و تخمین حالت کاهش یابند. مراحل دقیق استخراج قوانین یادگیری را می‌توان در \cite{esfandiari2022neural,talebi2009neural,esfandiari2014adaptive,esfandiari2017adaptive} یافت.
+\end{remark}
 
-افزایش نرخ‌های یادگیری \(\vartheta\) عموما همگرایی را تسریع می‌کند، اما ممکن است نوسانات گذرای بزرگ‌تری ایجاد کند، در حالی که ضرایب میرایی بزرگ‌تر \(\varrho\) قوام را افزایش می‌دهند، ولی ممکن است به قیمت انحراف وزن‌های شبکه عصبی از مقادیر ایده‌آل تمام شود. به‌طور مشابه، قرار دادن مقادیر ویژه \(A_c\) و \(A_o\) در قسمت چپ صفحه مختلط و در فاصله بیشتر از مبدأ، از نظر تئوری همگرایی ردیابی و تخمین حالت را بهبود می‌دهد. با این حال، از آنجا که \(A_c^{-1}\) و \(A_o^{-1}\) در قوانین تطبیق \eqref{NN:eq:CtrlWeightsAdapt} و \eqref{NN:eq:ObsvWeightsAdapt} ظاهر می‌شوند، این انتخاب ممکن است یادگیری وزن‌های شبکه عصبی را کندتر کند.
+\begin{remark}
+	\label{NN:remark:learning_rates}
+	افزایش نرخ‌های یادگیری \(\vartheta\) عموما همگرایی را تسریع می‌کند، اما ممکن است نوسانات گذرای بزرگ‌تری ایجاد کند، در حالی که ضرایب میرایی بزرگ‌تر \(\varrho\) قوام را افزایش می‌دهند، ولی ممکن است به قیمت انحراف وزن‌های شبکه عصبی از مقادیر ایده‌آل تمام شود. به‌طور مشابه، قرار دادن مقادیر ویژه \(A_c\) و \(A_o\) در قسمت چپ صفحه مختلط و در فاصله بیشتر از مبدأ، از نظر تئوری همگرایی ردیابی و تخمین حالت را بهبود می‌دهد. با این حال، از آنجا که \(A_c^{-1}\) و \(A_o^{-1}\) در قوانین تطبیق \eqref{NN:eq:CtrlWeightsAdapt} و \eqref{NN:eq:ObsvWeightsAdapt} ظاهر می‌شوند، این انتخاب ممکن است یادگیری وزن‌های شبکه عصبی را کندتر کند.
+\end{remark}
 
-قرار دادن مقادیر ویژه \(K\) در قسمت چپ صفحه مختلط و در فاصله بیشتر از مبدأ، همگرایی حالت‌های کمکی را پس از کاهش اشباع تسریع می‌کند. با این حال، از آنجا که \(K^{-1}\) در قانون تطبیق ظاهر می‌شود، این انتخاب ممکن است در هنگام اشباع، تأثیر جبران‌سازی اشباع را تضعیف کند. افزایش \(\mathcal{L}\) می‌تواند این اثر را از طریق جمله \(K^{-1}\mathcal{L}\) جبران کند، اما مقادیر بیش از حد بزرگ ممکن است با منحرف‌کردن قابل‌توجه خطای ردیابی اصلاح‌شده \(\tilde{e}\) از \(e\) و غالب‌شدن \(K^{-1}\mathcal{L}\tfrac{\partial \Delta u}{\partial u}\) بر \(-A_c^{-1}B\)، فرایند یادگیری شبکه عصبی را مختل کند. در نتیجه، مقادیر بیش از حد بزرگ \(\mathcal{L}\) ممکن است وزن‌های یادگرفته‌شده را از مقادیر ایده‌آل آن‌ها دور کند.
+\begin{remark}
+	\label{NN:remark:aux_sys}
+	قرار دادن مقادیر ویژه \(K\) در قسمت چپ صفحه مختلط و در فاصله بیشتر از مبدأ، همگرایی حالت‌های کمکی را پس از کاهش اشباع تسریع می‌کند. با این حال، از آنجا که \(K^{-1}\) در قانون تطبیق ظاهر می‌شود، این انتخاب ممکن است در هنگام اشباع، تأثیر جبران‌سازی اشباع را تضعیف کند. افزایش \(\mathcal{L}\) می‌تواند این اثر را از طریق جمله \(K^{-1}\mathcal{L}\) جبران کند، اما مقادیر بیش از حد بزرگ ممکن است با منحرف‌کردن قابل‌توجه خطای ردیابی اصلاح‌شده \(\tilde{e}\) از \(e\) و غالب‌شدن \(K^{-1}\mathcal{L}\,\mathcal{U}\) بر \(-A_c^{-1}B\)، فرایند یادگیری شبکه عصبی را مختل کند. در نتیجه، مقادیر بیش از حد بزرگ \(\mathcal{L}\) ممکن است وزن‌های یادگرفته‌شده را از مقادیر ایده‌آل آن‌ها دور کند.
+\end{remark}
 
-نکته مهم دیگر اینکه، تعداد نورون‌های لایه پنهان \(m_c\) و \(m_o\) پارامترهای طراحی هستند که برای آن‌ها یک قانون کلی و سراسری وجود ندارد. افزایش بیش از حد تعداد نورون‌های لایه پنهان، پیچیدگی محاسباتی را افزایش می‌دهد و ممکن است به بیش‌برازش\LTRfootnote{\lr{Over-fitting}} منجر شود. برای طرح پیشنهادی، یک رویه نظام‌مند آزمون‌وخطا توصیه می‌شود؛ بایستی با تعداد کمی از نورون‌های لایه پنهان شروع کرده و به‌نحوی تعداد آن‌ها را افزایش داد تا میان بهبود عملکرد و امکان‌پذیری اجرای بلادرنگ تعادل برقرار گردد.
+\begin{remark}
+	\label{NN:remark:num_neurons}
+	تعداد نورون‌های لایه پنهان \(m_c\) و \(m_o\) پارامترهای طراحی هستند که برای آن‌ها یک قانون کلی و سراسری وجود ندارد. افزایش بیش از حد تعداد نورون‌های لایه پنهان، پیچیدگی محاسباتی را افزایش می‌دهد و ممکن است به بیش‌برازش\LTRfootnote{\lr{Over-fitting}} منجر شود. برای طرح پیشنهادی، یک رویه نظام‌مند آزمون‌وخطا توصیه می‌شود؛ بایستی با تعداد کمی از نورون‌های لایه پنهان شروع کرده و به‌نحوی تعداد آن‌ها را افزایش داد تا میان بهبود عملکرد و امکان‌پذیری اجرای بلادرنگ تعادل برقرار گردد.
+\end{remark}
 
 \begin{figure*}[htbp]
 	\centering
