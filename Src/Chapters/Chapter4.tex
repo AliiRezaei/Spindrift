@@ -111,7 +111,9 @@
 			\Psi_{1c} &\triangleq \mathrm{diag}\left(\Big(1+\left|\ubar{M}^{-1}\big(\hat{W}_c \sigma(\hat{V}_c \hat{r}_e)-\bar{m}\big)\right|^q\Big) ^{-\frac{q+1}{q}}\right), \\
 			\Psi_{2c} &\triangleq 
 			\hat{r}_e^{T} \Pi_{\Lambda}
-			\big(-A_c^{-1}B + K^{-1}\mathcal{L}\tfrac{\partial \Delta u}{\partial u}\big),
+			\big(-A_c^{-1}B + K^{-1}\mathcal{L}\,\mathcal{U}\big), \\
+			\Psi_{3c} &\triangleq 
+			\Psi_{2c} \Psi_{1c}, \quad \Psi_{c} \triangleq \frac{\Psi_{3c}}{c_1 + \|\Psi_{3c}\|}, \quad c_1>0,
 			\label{NN:eq:CtrlWeightsAdaptETC_A}
 		\end{split}
 		&\quad t = t_k,
@@ -119,15 +121,15 @@
 		\begin{split}
 			\hat{W}_{c}^+
 			&= \vartheta_{1}
-			\Psi_{1c}^T\Psi_{2c}^T
-			\sigma^{T}\!\big(\hat{V}_{c} \hat{r}_e\big) + (1 - \varrho_{1}\,\|\hat{r}_e\|)\,\hat{W}_{c}, \\
+			\Psi_{c}^T
+			\sigma^{T}\!\big(\hat{V}_{c} \hat{r}_e\big) + (1 - \varrho_{1})\,\hat{W}_{c}, \\
 			\hat{V}_{c}^+
 			&= \vartheta_{2}
-			\Big( \Psi_{2c}\Psi_{1c}
+			\Big( \Psi_{c}
 			\hat{W}_{c}(I_{m_c}-\Pi_{c})
 			\Big)^{T}
 			\hat{r}_e^{T}
-			+ (1 - \varrho_{2}\,\|\hat{r}_e\|)\,\hat{V}_{c},
+			+ (1 - \varrho_{2})\,\hat{V}_{c},
 			\label{NN:eq:CtrlWeightsAdaptETC_B}
 		\end{split}
 		&\quad t = t_k,
@@ -141,8 +143,13 @@
 		\end{split}
 		&\quad t_k < t \leq t_{k+1}.
 	\end{align}
+	\label{NN:eq:CtrlWeightsAdaptETC}
 \end{subequations}
-باتوجه به تعریف جدید ورودی کنترلی در \eqref{NN:eq:UETC}، دینامیک سطح لغزش نیازمند محاسبه مجدد است. معادله 
+که در آن،
+\(0<\vartheta_{1}, \vartheta_{2}\)
+و
+\(0<\varrho_{1}, \varrho_{2}<1\)
+هستند. باتوجه به تعریف جدید ورودی کنترلی در \eqref{NN:eq:UETC}، دینامیک سطح لغزش نیازمند محاسبه مجدد است. معادله 
 \(\dot{r} = -L r + \Xi \tilde{u}\)
 با 
 \(\tilde{u} = \gamma(u-u^\ast)+(\gamma - I)u^\ast+\delta\)
@@ -168,7 +175,7 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 +
 \epsilon(\hat{r}) + \delta
 \),
-و مشابه فصل قبل، یک ثابت ناشناخته \( \bar{\nu}_c > 0\) وجود دارد به‌گونه‌ای که \( \|\nu_c\| \leq \bar{\nu}_c \).
+و مشابه فصل قبل، یک ثابت ناشناخته \( \bar{\nu}_c > 0\) وجود دارد به‌گونه‌ای که \( \|\nu_c\| \leq \bar{\nu}_c \) باشد.
 
 \subsection{رویتگر عصبی-تطبیقی با قوانین یادگیری جهشی}
 \label{NN:subsection:ETCObserverLearningLaws}
@@ -242,6 +249,75 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 \(\hat{x}_e\)
 استفاده می‌کند. واضح است که این نمونه‌برداری در لحظه تحریک انجام می‌پذیرد.
 
+\subsection{مکانیزم تحریک رویداد}
+\label{NN:subsection:TriggeringMechanismETC}
+در مرحله اول، فرض کنید ثابت‌های 
+\(\bar{\gamma}\)
+و
+\(\bar{\psi}\)
+معلوم باشند. در این حالت شرط تحریک رویداد به‌فرم 
+\(\|\mathcal{E}\| \leq \sigma_{tr}^\ast \) 
+درنظر گرفته می‌شود. که در آن
+\(\sigma_{tr}^\ast\)
+آستانه تحریک ایده‌آل است و مطابق زیر تعریف می‌شود:
+\begin{equation}
+	\sigma_{tr}^\ast=\frac{\alpha}{\alpha + \bar{\gamma}\bar{\psi}\mathcal{L}_{\sigma}\mathcal{L}_{q} \|\hat{W}_c\| \|\hat{V}_c\|}.
+	\label{NN:eq:TrigCond_ast}
+\end{equation}
+در اینجا، 
+\(\mathcal{L}_{\sigma}\)
+و
+\(\mathcal{L}_{q}\)،
+به‌ترتیب ثوابت لیپشیتز تابع فعال‌سازی 
+\(\sigma(\cdot)\)
+و
+\(\mathrm{sat}_q(\cdot)\)،
+را نشان می‌دهند و 
+\(0<\alpha<1\)
+یک ثابت طراحی است. درنظر بگیرید
+\(\omega^\ast = \bar{\gamma}\bar{\psi}\mathcal{L}_{\sigma}\mathcal{L}_{q}\)
+باشد. برای پیاده‌سازی
+\(\sigma_{tr}^\ast\)
+در \eqref{NN:eq:TrigCond_ast}، دردسترس بودن 
+\(\omega^\ast\)
+ضروری است. از آنجایی که  
+\(\omega^\ast\)
+نامعلوم است، فرض کنید 
+\(\hat{\omega}\)
+تخمینی از 
+\(\omega^\ast\)
+را نشان دهد و ضمناً خطای تخمین 
+\(\omega^\ast\)
+با 
+\(
+\tilde{\omega} = \omega^\ast - \hat{\omega}
+\)
+نمایش داده شود. با تعریف
+\(\Gamma_s=\|\hat{W}_c\| \|\hat{V}_c\|\)،
+شرط تحریک رویداد به‌فرم 
+\(\|\mathcal{E}\| \leq \sigma_{tr} \) 
+درنظر گرفته می‌شود. که در آن،
+\begin{equation}
+	\sigma_{tr}=\frac{\alpha}{\alpha + \hat{\omega} \Gamma_s}, \qquad \dot{\hat{\omega}} = \Gamma_s\|\hat{r}\|\|\mathcal{E}\|, \qquad \hat{\omega}(0) = \hat{\omega}_0>0.
+	\label{NN:eq:TrigCond}
+\end{equation}
+آستانه تحریک 
+\( \sigma_{tr} \) 
+در \eqref{NN:eq:TrigCond} کاملا از سیگنال‌های دردسترس استفاده می‌کند و قابلیت پیاده‌سازی دارد. در بخش تحلیل پایداری نشان داده خواهد شد که انتخاب 
+\(\sigma_{tr}\)
+مطابق با \eqref{NN:eq:TrigCond} انتخاب صحیحی است که پایداری را مختل نمی‌کند. دقت شود که قانون تطبیق
+\(\hat{\omega}\)
+لزوماً موجب همگرایی 
+\(\hat{\omega}\)
+به
+\(\omega^\ast\)
+نمی‌شود. برای شناسایی دقیق 
+\(\omega^\ast\)
+بایستی سیگنال رگرسور 
+\(\Gamma_s\|\hat{r}\|\|\mathcal{E}\|\)
+در \eqref{NN:eq:TrigCond} تحریک پایا\LTRfootnote{\lr{Persistency excitation}} باشد.
+
+
 \section{تحلیل همگرایی و پایداری} \label{NN:section:ETCStabilityAnalysis}
 
 یک سیستم دینامیکی ضربه‌ای\LTRfootnote{\lr{Impulsive dynamical system}} غیرخطی با شرایط اولیه
@@ -265,11 +341,9 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 \(\mathcal{Z}=\{\chi \in \mathcal{D}:\|\mathcal{E}\| > \sigma_{tr}\}\)
 تعریف می‌شوند که در آن 
 \(\mathcal{D}\)
-یک مجموعه باز شامل مبدا است و 
-\(\sigma_{tr}\|\hat{r}\|\)
-آستانه فعال‌سازی رویداد را نشان می‌دهد و در ادامه به طراحی آن پرداخته خواهد شد. افزون بر این،
+یک مجموعه باز شامل مبدا است. افزون بر این،
 \(
-\Delta\chi=\chi(t^+)-\chi(t),
+\Delta\chi=\chi(t^+)-\chi(t)
 \)
 که در آن،
 \(
@@ -293,64 +367,64 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 			\\
 			\big(\frac{\partial V(\chi)}{\partial \chi}\big)^TF_c(\chi) < 0,&
 			\qquad \chi \in \mathcal{D},\quad
-			\chi \notin \mathcal{Z},\quad \|\chi\|>\Gamma
+			\chi \notin \mathcal{Z},\quad \|\chi\|>\mu
 			\label{NN:eq:lemma_1_4}
 			\\
 			V\bigl(\chi+F_d(\chi)\bigr)-V(\chi)\leq 0,&
 			\qquad \chi\in\mathcal{D},\quad
-			\chi\in\mathcal{Z},\quad \|\chi\|>\Gamma
+			\chi\in\mathcal{Z},\quad \|\chi\|>\mu
 			\label{NN:eq:lemma_1_5}
 		\end{align}
 	\end{subequations}
-	که در آن، \(\Gamma>0\) به‌گونه‌ای است که
+	که در آن، \(\mu>0\) به‌گونه‌ای است که
 	\(
-	\mathcal{B}_{\alpha^{-1}(\beta(\Gamma))}
+	\mathcal{B}_{\alpha^{-1}(\beta(\mu))}
 	=
 	\left\{
 	\chi\in\mathbb{R}^{n_\chi}:
-	\|\chi\|<\alpha^{-1}\bigl(\beta(\Gamma)\bigr)
+	\|\chi\|<\alpha^{-1}\bigl(\beta(\mu)\bigr)
 	\right\}
 	\subset\mathcal{D}
 	\)،
 	و
 	\(
-	\eta>\beta(\Gamma)
+	\eta>\beta(\mu)
 	\).
 	علاوه بر این، فرض کنید که
 	\(
 	\theta\triangleq
-	\sup_{\chi\in\overline{\mathcal{B}}_{\Gamma}\cap\mathcal{Z}}
+	\sup_{\chi\in\overline{\mathcal{B}}_{\mu}\cap\mathcal{Z}}
 	V\bigl(\chi+F_d(\chi)\bigr)
 	\)
 	وجود داشته باشد. در این صورت، سیستم دینامیکی ضربه‌ای غیرخطی وابسته به حالت، مطابق روابط  \eqref{NN:eq:impulsive_system_flow} و \eqref{NN:eq:impulsive_system_jump}، کرانداری نهایی یکنواخت را با کران
 	\(
 	\chi\triangleq\alpha^{-1}(\eta),
-	\eta\triangleq\max\{\beta(\Gamma),\theta\}
+	\eta\triangleq\max\{\beta(\mu),\theta\}
 	\)
 	دارا است. همچنین، کران بالای 
 	\(\chi\)
 	از رابطه
 	\(
 	\limsup_{t\to\infty}\|\chi(t)\|
-	\leq \alpha^{-1}\bigl(\beta(\Gamma)\bigr)
+	\leq \alpha^{-1}\bigl(\beta(\mu)\bigr)
 	\)
 	تبعیت می‌کند.
 \end{lemma}
 
 \begin{theorem}
-	صورت قضیه.
+	در نظر بگیرید که فرضیات \eqref{NN:assumption:diffeomorphism}\lr{--}\eqref{NN:assumption:ZeroDynStability} برقرار باشند. انتخاب قانون کنترلی رویداد محور \eqref{NN:eq:UETC} بهمراه سازوکار یادگیری \eqref{NN:eq:CtrlWeightsAdaptETC} و شرط تحریک \eqref{NN:eq:TrigCond}، همچنین انتخاب دینامیک رویتگر حالت به‌فرم \eqref{NN:eq:ObsvModel} با قوانین تطبیق \eqref{NN:eq:ObsvWeightsAdapt} و \eqref{NN:eq:ObsvAdaptiveKappa} در کنار ساختار جبران اشباع عملگر \eqref{NN:eq:ax}، منجر به پایداری نهایی یکنواخت تمامی سیگنال‌های سیستم حلقه بسته شکل \ref{NN:fig:BlockDiagram} در حضور عیب عملگر می‌شود.
 \end{theorem}
 \begin{proof}
 	با تعریف بردار حالت افزوده به‌فرم 
 	\(
-	\chi = [r^T, \hat{r}_e^T, \tilde{x}^T,  \mathrm{vec}(\tilde{W}_c)^T, \mathrm{vec}(\tilde{W}_o)^T]^T
+	\chi = [r^T, \hat{r}_e^T, \tilde{x}^T,  \mathrm{vec}(\tilde{W}_c)^T, \mathrm{vec}(\tilde{W}_o)^T, \tilde{\omega}]^T
 	\)،
 	سیستم دینامیکی ضربه‌ای بیان‌شده در  \eqref{NN:eq:impulsive_system_flow} و \eqref{NN:eq:impulsive_system_jump}، دارای دینامیک گذر و جهش زیر خواهد بود:
 	\begin{subequations}
 		\begin{alignat}{3}
-			F_c(\chi) &= [\dot{r}^T, 0^T, \dot{\tilde{x}}^T, 0^T, \mathrm{vec}(\dot{\tilde{W}}_o)^T]^T, \quad & \chi\in\mathcal{C}, \quad & \chi\notin\mathcal{Z},
+			F_c(\chi) &= [\dot{r}^T, 0^T, \dot{\tilde{x}}^T, 0^T, \mathrm{vec}(\dot{\tilde{W}}_o)^T, \dot{\tilde{\omega}}]^T, \quad & \chi\in\mathcal{C}, \quad & \chi\notin\mathcal{Z},
 			\label{NN:eq:impulsive_system_flowFc} \\
-			F_d(\chi) &= [0^T, \mathcal{E}^T, 0^T, \mathrm{vec}(\tilde{W}^+_c-\tilde{W}_c)^T, 0^T]^T, \quad & \chi\in\mathcal{D}, \quad & \chi\in\mathcal{Z}.
+			F_d(\chi) &= [0^T, \mathcal{E}^T, 0^T, \mathrm{vec}(\tilde{W}^+_c-\tilde{W}_c)^T, 0^T, 0]^T, \quad & \chi\in\mathcal{D}, \quad & \chi\in\mathcal{Z}.
 			\label{NN:eq:impulsive_system_jumpFd}
 		\end{alignat}
 	\end{subequations}
@@ -362,10 +436,18 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 		\label{NN:eq:LyapETC}
 	\end{equation}
 	که در آن، 
-	\(\bar{P}=\mathrm{diag}(I, I, P, \varrho_1^{-1}I, \varrho_3^{-1}I)\)
+	\(\bar{P}=\mathrm{diag}(I, I, P, \varrho_1^{-1}I, \varrho_3^{-1}I, 1)\)
 	یک ماتریس مثبت معین و متقارن است و مجدداً 
 	\(P\)
-	از حل معادله لیاپانف \eqref{NN:eq:LyapEqAc} بدست می‌آید. یادآوری می‌شود که برای یک ماتریس دلخواه  
+	از حل معادله لیاپانف \eqref{NN:eq:LyapEqAc} بدست می‌آید. قبل از بررسی پایداری دینامیک گذر و جهش، از تعریف 
+	\(V\)
+	در \eqref{NN:eq:LyapETC} واضح است که ناتساوی
+	\(-\lambda_{min}(\bar{P})\|\chi\|^2 \leq V \leq \lambda_{max}(\bar{P})\|\chi\|^2\)
+	صادق بوده و \eqref{NN:eq:lemma_1_3} با 
+	\(\alpha = -\lambda_{min}(\bar{P})\|\chi\|^2\)
+	و
+	\(\beta = \lambda_{max}(\bar{P})\|\chi\|^2\)
+	برقرار است. یادآوری می‌شود که برای یک ماتریس دلخواه  
 	\(A\)
 	تساوی 
 	\(\mathrm{vec}(A)^T\mathrm{vec}(A)=\mathrm{Tr}(A^TA)\)
@@ -377,7 +459,7 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 	\(V\)
 	را نشان می‌دهد که به‌صورت زیر قابل محاسبه است:
 	\begin{equation}
-		\dot{V} = r^T\dot{r} + \frac{1}{2}\tilde{x}^TP\dot{\tilde{x}} + \frac{1}{2}\dot{\tilde{x}}^TP\tilde{x} + \mathrm{Tr}(\tilde{W}_o^T\varrho_3^{-1}\dot{\tilde{W}}_o).
+		\dot{V} = r^T\dot{r} + \frac{1}{2}\tilde{x}^TP\dot{\tilde{x}} + \frac{1}{2}\dot{\tilde{x}}^TP\tilde{x} + \mathrm{Tr}(\tilde{W}_o^T\varrho_3^{-1}\dot{\tilde{W}}_o) + \tilde{\omega}\dot{\tilde{\omega}}.
 		\label{NN:eq:dotLyapETC1}
 	\end{equation}
 	مطابق \eqref{NN:eq:impulsive_system_flowFc}، در تساوی \eqref{NN:eq:dotLyapETC1} از این واقعیت استفاده شده است که در بازه گذر،
@@ -395,7 +477,7 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 			&+ \frac{1}{2}\tilde{x}^T\big(A_o^T P + PA_o\big)\tilde{x} + \tilde{x}^TPB\big(\tilde{W}_o \sigma(\hat{V}_o x_{o}) + \nu_o \big) \\
 			&+ \mathrm{Tr}\Big(\tilde{W}_o^T \varrho_3^{-1} \big( \vartheta_{3}
 			\Psi_o^T\sigma^{T}\!\big(\hat{V}_{o} x_{o}\big)
-			+ \varrho_{3}\,\|\tilde{y}\|\,\hat{W}_{o} \big) \Big).
+			+ \varrho_{3}\,\|\tilde{y}\|\,\hat{W}_{o} \big) \Big) + \tilde{\omega}\dot{\tilde{\omega}}.
 		\end{split}
 		\label{NN:eq:dotLyapETC2}
 	\end{equation}
@@ -412,7 +494,9 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 		\|\mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c \hat{r})\big) - \mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c \hat{r}_e)\big)\| \leq \mathcal{L}_{\sigma}\mathcal{L}_{q}\|\hat{W}_c\|\|\hat{V}_c\|\|\mathcal{E}\|.
 		\label{NN:eq:sigma_term}
 	\end{equation}
-	پس از انجام محاسبات جبری و جایگذاری \eqref{NN:eq:sigma_term}، کران بالایی برای \eqref{NN:eq:dotLyapETC2} را می‌توان به‌صورت زیر به دست آورد:
+	پس از انجام محاسبات جبری و جایگذاری \eqref{NN:eq:sigma_term} و همچنین باتوجه به اینکه 
+	\( \dot{\tilde{\omega}} = -\dot{\hat{\omega}}\)،
+	کران بالایی برای \eqref{NN:eq:dotLyapETC2} را می‌توان به‌صورت زیر به دست آورد:
 	\begin{equation}
 		\begin{split}
 			\dot{V} \leq &-l_{min} \|r\|^2 + \|r\| \Big( \bar{\gamma}\bar{\psi} \mathcal{L}_{\sigma}\mathcal{L}_{q}\|\hat{W}_c\|\|\hat{V}_c\|\|\mathcal{E}\| + \bar{\psi} \bar{\nu}_c\Big) - \tilde{\omega}\dot{\hat{\omega}} \\
@@ -424,20 +508,7 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 	\(l_{min} = \lambda_{\min}(L)>0\) و \(q_{min} = \lambda_{\min}(Q)>0\)
 	به‌ترتیب کوچک‌ترین مقادیر ویژه ماتریس‌های \(L\) و \(Q\) را نشان می‌دهند و همچنین،
 	\(\epsilon_1 = \varrho_3^{-1} \vartheta_{3}\|C\|^2\|A_o^{-1} B\|\bar{\sigma} + \|C\|\bar{W}_o + \|PB\|\bar{\sigma}\)
-	است. شرط تحریک رویداد به‌فرم 
-	\(\|\mathcal{E}\| \leq \sigma_{tr} \) 
-	درنظر گرفته می‌شود. که در آن، 
-	\begin{equation}
-		\sigma_{tr}=\frac{\alpha}{\alpha + \hat{\omega} \Gamma_s}, \qquad \dot{\hat{\omega}} = \Gamma_s\|\hat{r}\|\|\mathcal{E}\|, \qquad \tilde{\omega} = \omega^\ast - \hat{\omega}.
-		\label{NN:eq:TrigCond}
-	\end{equation}
-	در اینجا، 
-	\(\Gamma_s=\|\hat{W}_c\| \|\hat{V}_c\|\)
-	و
-	\(\omega^\ast = \bar{\gamma}\bar{\psi}\mathcal{L}_{\sigma}\mathcal{L}_{q}\)
-	هستند و 
-	\(0<\alpha<1\)
-	یک ثابت طراحی است. از طرفی، ترم‌های شامل 
+	است. از طرفی، ترم‌های شامل 
 	\(\|\tilde{W}_o\|\)
 	می‌توانند به‌فرم مربع کامل بازنویسی شوند. داریم:
 	\begin{equation}
@@ -449,7 +520,7 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 	\end{equation}
 	واضح است که ترم 
 	\(- \|C\|\|\tilde{x}\|\big(\|\tilde{W}_o\| - \frac{\epsilon_1}{2\|C\|}\big)^2\)
-	اکیداً منفی است و در ادامه می‌توان از آن صرف‌نظر نمود. درنظر بگیرید 
+	غیر مثبت است و در ادامه می‌توان از آن صرف‌نظر نمود. درنظر بگیرید 
 	\(\epsilon_2 = \|PB\|\nu_o+\frac{\epsilon_1^2}{4\|C\|}\)
 	باشد. حال با جایگذاری قانون تطبیق 
 	\(\hat{\omega}\)
@@ -481,18 +552,18 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 	و با توجه به اینکه 
 	\(|\tilde{\omega}| = |\omega^\ast-\hat{\omega}|\)
 	و
-	\(\hat{\omega}(t)\geq \omega_0\)
+	\(\hat{\omega}(t)\geq \hat{\omega}_0\)
 	برای
 	\(t\geq0\)،
 	درنتیجه
-	\(\frac{|\tilde{\omega}|\Gamma_s}{\alpha + \hat{\omega} \Gamma_s}<1 + \frac{\omega^\ast}{\omega_0}\)
-	است. کران بالای \eqref{NN:eq:dotLyapETC6} به‌صورت زیر ساده می‌شود:
+	\(\frac{|\tilde{\omega}|\Gamma_s}{\alpha + \hat{\omega} \Gamma_s}<1 + \frac{\omega^\ast}{\hat{\omega}_0}\)
+	برقرار است. کران بالای \eqref{NN:eq:dotLyapETC6} به‌صورت زیر ساده می‌شود:
 	\begin{equation}
-		\dot{V} \leq -l_{min} \|r\|^2 + \big(\bar{\psi} \bar{\nu}_c + \alpha\big)\|r\| - \frac{1}{2} q_{min} \|\tilde{x}\|^2 + \big(\epsilon_2+\alpha(1 + \frac{\omega^\ast}{\omega_0})\|\Pi_{\Lambda}\|\big)\|\tilde{x}\|,
+		\dot{V} \leq -l_{min} \|r\|^2 + \big(\bar{\psi} \bar{\nu}_c + \alpha\big)\|r\| - \frac{1}{2} q_{min} \|\tilde{x}\|^2 + \big(\epsilon_2+\alpha(1 + \frac{\omega^\ast}{\hat{\omega}_0})\|\Pi_{\Lambda}\|\big)\|\tilde{x}\|,
 		\label{NN:eq:dotLyapETC7}
 	\end{equation}
 	درنظر بگیرید
-	\(\epsilon_3=\epsilon_2+\alpha(1 + \frac{\omega^\ast}{\omega_0})\|\Pi_{\Lambda}\|\)
+	\(\epsilon_3=\epsilon_2+\alpha(1 + \frac{\omega^\ast}{\hat{\omega}_0})\|\Pi_{\Lambda}\|\)
 	باشد. ناتساوی \eqref{NN:eq:dotLyapETC7}  می‌تواند به‌صورت زیر به‌فرم مربع کامل بازنویسی شود.
 	\begin{equation}
 		\dot{V} \leq 
@@ -519,14 +590,19 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 		\end{split}
 		\label{NN:eq:r_and_x_tilde_bound_ETC}
 	\end{equation}
-این ناتساوی‌ها نشان می‌دهند که هرگاه \( \|r\| \) یا \( \|\tilde{x}\| \) از مجموعه‌های فشرده تعریف‌شده به‌ترتیب با شعاع‌های \( r_{\max} \) و \( \tilde{x}_{\max} \) فراتر رود، مشتق زمانی \( V \) منفی می‌شود و در نتیجه، کاهش \( V \) را تحمیل می‌کند. این موضوع، پایداری نهایی یکنواخت دینامیک گذر  \eqref{NN:eq:impulsive_system_flowFc} را نتیجه می‌دهد. در ادامه، به بررسی پایداری دینامیک جهش پرداخته می‌شود. باتوجه به قوانین یادگیری شبکه عصبی کنترل‌کننده در \eqref{NN:eq:CtrlWeightsAdaptETC_B}، دینامیک خطای تخمین وزن‌های شبکه در لحظه جهش به‌صورت زیر استخراج می‌گردد.
+این ناتساوی‌ها نشان می‌دهند که هرگاه \( \|r\| \) یا \( \|\tilde{x}\| \) از مجموعه‌های فشرده تعریف‌شده به‌ترتیب با شعاع‌های \( r_{\max} \) و \( \tilde{x}_{\max} \) فراتر رود، مشتق زمانی \( V \) منفی می‌شود و در نتیجه، کاهش \( V \) را تحمیل می‌کند. از رابطه 
+\(\hat{r} = -\Pi_{\Lambda}\tilde{x} + r\)
+نیز 
+شعاع پایداری 
+\(\|\hat{r}\| \leq \|\Pi_{\Lambda}\|\tilde{x}_{\max} + r_{\max} := \hat{r}_{\max}\)
+حاصل می‌شود. این موضوع، پایداری نهایی یکنواخت دینامیک گذر  \eqref{NN:eq:impulsive_system_flowFc} را نتیجه می‌دهد. به‌عبارت دیگر \eqref{NN:eq:lemma_1_4} برای \eqref{NN:eq:impulsive_system_flowFc} برقرار است. در ادامه، به بررسی پایداری دینامیک جهش پرداخته می‌شود. باتوجه به قوانین یادگیری شبکه عصبی کنترل‌کننده در \eqref{NN:eq:CtrlWeightsAdaptETC_B}، دینامیک خطای تخمین وزن‌های شبکه در لحظه جهش به‌صورت زیر استخراج می‌گردد.
 \begin{subequations}
 	\begin{align}
 		\begin{split}
 			\tilde{W}_{c}^+
 			&= \tilde{W}_{c} - \vartheta_{1}
-			\Psi_{1c}^T\Psi_{2c}^T
-			\sigma^{T}\!\big(\hat{V}_{c} \hat{r}_e\big) + \varrho_{1}\,\|\hat{r}_e\|\,\hat{W}_{c},
+			\Psi_{c}^T
+			\sigma^{T}\!\big(\hat{V}_{c} \hat{r}_e\big) + \varrho_{1}\,\hat{W}_{c},
 			\label{NN:eq:CtrlWeightsEstimErrorETC_A}
 		\end{split}
 		&\quad t = t_k,
@@ -534,11 +610,11 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 		\begin{split}
 			\tilde{V}_{c}^+
 			&= \tilde{V}_{c} - \vartheta_{2}
-			\Big( \Psi_{2c}\Psi_{1c}
+			\Big( \Psi_{c}
 			\hat{W}_{c}(I_{m_c}-\Pi_{c})
 			\Big)^{T}
 			\hat{r}_e^{T}
-			+ \varrho_{2}\,\|\hat{r}_e\|\,\hat{V}_{c},
+			+ \varrho_{2}\,\hat{V}_{c},
 			\label{NN:eq:CtrlWeightsEstimErrorETC_B}
 		\end{split}
 		&\quad t = t_k,
@@ -551,13 +627,300 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 نشان داده می‌شود، به‌صورت زیر قابل محاسبه است.
 \begin{equation}
 	\begin{split}
-		\Delta V = \frac{1}{2}\mathcal{E}^T\mathcal{E} + \mathrm{Tr}(\tilde{W}_c^{+T}\varrho_1^{-1}\tilde{W}_c^{+}) - \mathrm{Tr}(\tilde{W}_c^{T}\varrho_1^{-1}\tilde{W}_c).
+		\Delta V = \frac{1}{2}\big(\hat{r}^{+T}\hat{r}^+ - \hat{r}^T\hat{r} +  \hat{r}_e^{+T}\hat{r}_e^+ - \hat{r}_e^T\hat{r}_e\big) + \frac{\varrho_1^{-1}}{2} \big(\mathrm{Tr}(\tilde{W}_c^{+T}\tilde{W}_c^{+}) - \mathrm{Tr}(\tilde{W}_c^{T}\tilde{W}_c)\big).
 	\end{split}
 	\label{NN:eq:diffLyap1}
 \end{equation}
-
-
-
+از آنجایی که 
+\(\hat{r}_e^+ = \hat{r}\)
+و
+\(\hat{r}^+ = \hat{r}\)
+است و با جایگذاری دینامیک خطای تخمین وزن‌های شبکه عصبی \eqref{NN:eq:CtrlWeightsEstimErrorETC_A} در \eqref{NN:eq:diffLyap1} داریم:
+\begin{equation}
+	\begin{split}
+		\Delta V ={}& \frac{1}{2}\big(\hat{r}^T\hat{r} - \hat{r}_e^T\hat{r}_e\big)
+		-\frac{\varrho_1^{-1}}{2}\mathrm{Tr}\big(\tilde{W}_c^T\tilde{W}_c\big)
+		+\frac{\varrho_1^{-1}}{2}\Bigg(\mathrm{Tr}\bigg(\Big(
+		\tilde{W}_c-\vartheta_1\Psi_c^T\sigma^T\!\big(\hat{V}_c\hat{r}_e\big)+\varrho_1\hat{W}_c
+		\Big)^T
+		\\[-0.5ex]
+		&\qquad\times\Big(
+		\tilde{W}_c-\vartheta_1\Psi_c^T\sigma^T\!\big(\hat{V}_c\hat{r}_e\big)+\varrho_1\hat{W}_c
+		\Big)\bigg)\Bigg)
+		\\
+		={}& \frac{1}{2}\big(\hat{r}^T\hat{r} - \hat{r}_e^T\hat{r}_e\big)
+		-\frac{\vartheta_1}{\varrho_1}\mathrm{Tr}\!\left(\tilde{W}_c^T\Psi_c^T\sigma^T\!\big(\hat{V}_c\hat{r}_e\big)\right)
+		+\mathrm{Tr}\!\left(\tilde{W}_c^T\hat{W}_c\right)
+		+\frac{\varrho_1}{2}\mathrm{Tr}\!\left(\hat{W}_c^T\hat{W}_c\right)
+		\\
+		&+\frac{\vartheta_1^2}{2\varrho_1}\mathrm{Tr}\!\left(\sigma\!\big(\hat{V}_c\hat{r}_e\big)\Psi_c\Psi_c^T\sigma^T\!\big(\hat{V}_c\hat{r}_e\big)\right)
+		-\vartheta_1\mathrm{Tr}\!\left(\sigma\!\big(\hat{V}_c\hat{r}_e\big)\Psi_c\hat{W}_c\right).
+	\end{split}
+	\label{NN:eq:diffLyap2}
+\end{equation}
+با جایگذاری 
+\(\hat{W}_c = W_c - \tilde{W}_c\)
+و باتوجه به اینکه
+\(\|W_c\| \leq \bar{W}_c\)
+و همچنین شعاع پایداری 
+\(\hat{r} \leq \hat{r}_{\max}\)
+و
+با استفاده از
+\(\mathrm{Tr}\!\left(\hat{W}_c^T\hat{W}_c\right) \leq  \bar{W}_c^2 + \|\tilde{W}_c\|^2\)،
+یک کران بالا برای \eqref{NN:eq:diffLyap2} به‌صورت زیر بدست می‌آید:
+\begin{equation}
+	\begin{split}
+		\Delta V
+		\leq{}& -\frac{1}{2}\|\hat{r}_e\|^2 +\frac{1}{2} \hat{r}_{\max}^2
+		+\frac{\vartheta_1}{\varrho_1} \|\tilde{W}_c\| \|\Psi_{c}\| \bar{\sigma} + \|\tilde{W}_c\| \big( \bar{W}_c - \|\tilde{W}_c\| \big) 
+		\\[1ex]
+		&+\varrho_1 \big(\bar{W}_c^2 + \|\tilde{W}_c\|^2\big)
+		+\frac{\vartheta_1^2}{2\varrho_1}\|\Psi_{c}\|^2 \bar{\sigma}^2 +\vartheta_1\|\Psi_{c}\| \bar{\sigma}\big( \bar{W}_c + \|\tilde{W}_c\| \big).
+	\end{split}
+	\label{NN:eq:diffLyap3}
+\end{equation}
+باتوجه به تعریف
+\(\Psi_{c}\)
+در \eqref{NN:eq:CtrlWeightsAdaptETC_A} واضح است که همواره
+\(0\leq\|\Psi_{c}\|<1\)
+برقرار است. داریم:
+\begin{equation}
+	\begin{split}
+		\Delta V
+		\leq{}& -\frac{1}{2}\|\hat{r}_e\|^2 +\frac{1}{2} \hat{r}_{\max}^2
+		+\frac{\vartheta_1}{\varrho_1} \|\tilde{W}_c\|  \bar{\sigma} + \|\tilde{W}_c\| \big( \bar{W}_c - \|\tilde{W}_c\| \big) 
+		\\[1ex]
+		&+\varrho_1 \big(\bar{W}_c^2 + \|\tilde{W}_c\|^2\big)
+		+\frac{\vartheta_1^2}{2\varrho_1} \bar{\sigma}^2 +\vartheta_1 \bar{\sigma}\big( \bar{W}_c + \|\tilde{W}_c\| \big).
+	\end{split}
+	\label{NN:eq:diffLyap4}
+\end{equation}
+با تعریف 
+\(\epsilon_5 = \frac{\vartheta_1\bar{\sigma}(\varrho_1+1)}{\varrho_1} + \bar{W}_c\)
+و
+\(\epsilon_6 = \frac{1}{2} \hat{r}_{\max}^2 +\varrho_1 \bar{W}_c^2+\frac{\vartheta_1^2}{2\varrho_1} \bar{\sigma}^2 +\vartheta_1 \bar{\sigma}\bar{W}_c\)
+و مرتب‌سازی \eqref{NN:eq:diffLyap4} داریم:
+\begin{equation}
+	\begin{split}
+		\Delta V
+		\leq{}& -\frac{1}{2}\|\hat{r}_e\|^2 -(1-\varrho_1)\|\tilde{W}_c\|^2
+		+\epsilon_5 \|\tilde{W}_c\| + \epsilon_6.
+	\end{split}
+	\label{NN:eq:diffLyap5}
+\end{equation}
+ناتساوی \eqref{NN:eq:diffLyap5} می‌تواند به‌صورت زیر به‌فرم مربع کامل بازنویسی شود.
+\begin{equation}
+	\Delta V
+	\leq -\frac{1}{2}\|\hat{r}_e\|^2 -(1-\varrho_1) \big(\|\tilde{W}_c\| - \frac{\epsilon_5}{2(1-\varrho_1)}\big)^2 +\epsilon_7.
+	\label{NN:eq:diffLyap6}
+\end{equation}
+که در آن،
+\(\epsilon_7 =  \frac{\epsilon_5^2}{4(1-\varrho_1)} + \epsilon_6\)
+است. ناتساوی \eqref{NN:eq:dotLyapETC8} نشان می‌دهد که 
+\( \Delta V \)
+هرگاه حداقل یکی از شرایط زیر برقرار باشد، نامثبت است:
+\begin{equation}
+	\|\hat{r}_e\|
+	\geq
+	\sqrt{2\epsilon_7}
+	=: \hat{r}_{e, \max}, \quad
+	\|\tilde{W}_c\|
+	\geq
+	\sqrt{\frac{\epsilon_7}{1-\varrho_1}}
+	+ \frac{\epsilon_5}{2(1-\varrho_1)}
+	=: \tilde{W}_{c, \max}.
+	\label{NN:eq:r_hat_e_and_Wc_tilde_bound_ETC}
+\end{equation}
+این ناتساوی‌ها نشان می‌دهند که هرگاه \( \|\hat{r}_e\| \) یا \( \|\tilde{W}_c\| \) از مجموعه‌های فشرده تعریف‌شده به‌ترتیب با شعاع‌های \( \hat{r}_{e, \max} \) و \( \tilde{W}_{c, \max} \) فراتر رود، \( \Delta V \) منفی می‌شود و در نتیجه، کاهش \( V \) را تحمیل می‌کند. این موضوع، پایداری نهایی یکنواخت دینامیک جهش  \eqref{NN:eq:impulsive_system_jumpFd} را نتیجه می‌دهد. به‌عبارت دیگر \eqref{NN:eq:lemma_1_5} برای \eqref{NN:eq:impulsive_system_jumpFd} برقرار است. در مجموع، لم \ref{NN:lemma:impulsive_system_stability} برای سیستم دینامیکی ضربه‌ای تحت مطالعه برقرار بوده و 
+\(\mu\)
+که مستقیماً با شعاع پایداری بردار حالت افزوده 
+\(\chi\)
+در ارتباط است، از روی 
+\(r_{\max}\)،
+\(\hat{r}_{e, \max}\)،
+\(\tilde{x}_{\max}\)
+و
+\(\tilde{W}_{c, \max}\)
+قابل محاسبه است. افزون‌براین، نشان‌داده شد که تابعی 
+\(V\)
+با شعاع پایداری مشخص، هم برای بازه گذر و هم برای لحظه جهش کاهشی است، در نتیجه 
+\(\chi \in \mathcal{L}_{\infty}\)
+استنباط می‌شود. از طرفی استدلال‌های مطرح شده در بخش کنترل پیوسته برای پایداری خطای تخمین وزن لایه پنهان شبکه عصبی رویتگر
+\(\tilde{V}_o\)،
+بهره رویتگر
+\(\kappa\)
+و حالت‌های کمکی 
+\(\varsigma\)
+عیناً برقرار هستند. در ادامه به پایداری خطای تخمین وزن لایه پنهان شبکه عصبی کنترل‌کننده
+\(\tilde{V}_c\)
+پرداخته می‌شود. قانون تطبیق متناظر را می‌توان به‌صورت زیر بازنویسی کرد. 
+\begin{subequations}
+	\begin{align}
+		\begin{split}
+			\Delta \tilde{V}_{c}
+			&= - \varrho_{2}\,\tilde{V}_{c} - \vartheta_{2}
+			\Big( \Psi_{c}
+			\hat{W}_{c}(I_{m_c}-\Pi_{c})
+			\Big)^{T}
+			\hat{r}_e^{T}
+			+ \varrho_{2}\,V_{c},
+			\label{NN:eq:V_c_tilde_diff_ETC_A}
+		\end{split}
+		&\quad t = t_k,
+		\\[1ex]
+		\begin{split}
+			\dot{\tilde{V}}_{c}
+			&= 0,
+			\label{NN:eq:V_c_tilde_diff_ETC_B}
+		\end{split}
+		&\quad t_k < t \leq t_{k+1}.
+	\end{align}
+\end{subequations}
+باتوجه به کرانداری 
+\(\Psi_{c}\)،
+\(\hat{W}_{c}\)،
+\(\hat{r}_e\)
+و
+\(V_{c}\)،
+و همچنین باتوجه به اینکه
+\(0<\varrho_{2}<1\)
+است، ترم
+\(- \varrho_{2}\,\tilde{V}_{c}\)
+یک ترم پایدار است و زیر سیستم \eqref{NN:eq:V_c_tilde_diff_ETC_A} یک سیستم گسسته خطی با ورودی برون‌زاد کراندار 
+\(\mathcal{F}_{c} = - \vartheta_{2}
+\Big( \Psi_{c}
+\hat{W}_{c}(I_{m_c}-\Pi_{c})
+\Big)^{T}
+\hat{r}_e^{T}
++ \varrho_{2}\,V_{c}\)
+است که به‌صورت نمایی پایدار است و کرانداری
+\(\Delta \tilde{V}_{c}\)
+را در لحظه جهش تضمین می‌کند. از طرفی در بازه گذر
+\(\dot{\tilde{V}}_{c} = 0\)
+است که نشان می‌دهد خطای تخمین 
+\(\tilde{V}_{c}\)
+در این بازه ثابت است. از‌این‌رو، 
+\(\tilde{V}_{c} \in \mathcal{L}_{\infty}\)
+حاصل می‌گردد و این، اثبات را به اتمام می‌رساند.
 \end{proof}
 
 
+\begin{remark}
+	نکات \ref{NN:remark:learning_direction} الی \ref{NN:remark:num_neurons} برقرار هستند.
+\end{remark}
+
+\section{پدیده زنو} 
+\label{NN:section:ETCZenoBehavior}
+در این بخش، وجود یک کران پایین مثبت و غیرصفر برای فواصل زمانی بین رویدادها\LTRfootnote{\lr{Inter-event times}}، بررسی می‌شود. این موضوع برای نشان دادن برحذر بودن ساختار کنترل رویداد محور پیشنهادی از پدیده زنو\LTRfootnote{\lr{Zeno behavior}} ضروری است. درواقع بایستی این اطمینان حاصل گردد که در مدت زمان محدود، تعداد رویدادها نیز محدود هستند.
+
+
+\begin{theorem}
+	سیستم دینامیکی ضربه‌ای \eqref{NN:eq:impulsive_system_flowFc} و \eqref{NN:eq:impulsive_system_jumpFd} را با مفروضات  \eqref{NN:assumption:diffeomorphism}\lr{--}\eqref{NN:assumption:ZeroDynStability} درنظر بگیرید. فرض کنید ماتریس‌های وزنی شبکه عصبی کنترل‌کننده طبق رابطه \eqref{NN:eq:CtrlWeightsAdaptETC} و در پی تحریک رویداد \eqref{NN:eq:TrigCond} و ماتریس‌های وزنی شبکه عصبی  و بهره رویتگر مطابق \eqref{NN:eq:ObsvWeightsAdapt} و \eqref{NN:eq:ObsvAdaptiveKappa} به‌صورت پیوسته به‌روزرسانی شوند. در این صورت، کران پایین فواصل زمانی بین رویدادها، یعنی $\delta\tau_k = \tau_{k+1} - \tau_k$ برای تمام $k \in \mathbb{N}$، مقداری مثبت و متمایز از صفر دارد و به صورت زیر بیان می‌شود:
+	\[
+	\delta\tau_k \geq \left(\frac{1}{\|A\|}\right) \ln\left(1 + \frac{\|A\|}{\nu_{1,k}} \sigma_{tr, \min} B_x s_{\max}\right) > 0
+	\]
+	که در آن $\sigma_{tr, \min}$ کمینه مقدار ضریب آستانه تحریک در تمام فواصل زمانی بین رویدادها است. علاوه بر این، داریم:
+	\[
+	\nu_{1,k} = g_{\max}(\|\tilde{W}_{c,k}\|\phi_{u,\max} + \varepsilon_{u,\max}) + 2g_{\max}L_{\phi_u}\phi_{u,\max}\|\hat{W}_{c,k}\|
+	\]
+	که در آن $\tilde{W}_{c,k}$ خطای تخمین وزن‌های شبکه عصبی و $\hat{W}_{c,k}$ برآورد وزن‌ها برای بازه گذر $k$-ام هستند.
+\end{theorem}
+\begin{proof}
+	با در نظر گرفتن قانون به‌روزرسانی وزن‌های شبکه عصبی \lr{(NN)} در رابطه (19)، نامساوی زیر برقرار است:
+	\begin{equation}
+		\|\dot{x}\| \leq \|A\|\|x\| + \nu_{1,k},
+		\quad \text{for } \tau_k < t \leq \tau_{k+1}
+		\tag{A.22}
+	\end{equation}
+	که در آن
+	\begin{equation*}
+		\begin{aligned}
+			\nu_{1,k}
+			={}& g_{\max}\left(
+			\|\tilde{W}_{u,k}\|\varphi_{u,\max}
+			+ \epsilon_{u,\max}
+			\right) \\
+			&+ 2g_{\max}L_{\varphi_u}\varphi_{u,\max}
+			\|\hat{W}_{u,k}\|
+		\end{aligned}
+	\end{equation*}
+	یک تابع ثابت‌تکه‌ای است؛ زیرا خطای تخمین وزن‌های شبکه عصبی، یعنی $\tilde{W}_{u,k}$، و تخمین وزن‌ها، یعنی $\hat{W}_{u,k}$، به دلیل عدم به‌روزرسانی وزن‌ها، در هر بازه جریان $k$ام ثابت هستند.
+	
+	اکنون خطای سازوکار تحریک رویداد $e_s$ را در نظر بگیرید. مشتق این خطا را می‌توان به‌صورت زیر بیان کرد:
+	\begin{equation}
+		\frac{de_s}{dt}
+		\leq \|\dot{e}_s\|
+		= \|\dot{x}^{*}-\dot{x}\|
+		= \|\dot{x}\|
+		\leq \|A\|\|x\|+\nu_{1,k}
+		\tag{A.23}
+	\end{equation}
+	که در آن $\tau_k < t \leq \tau_{k+1}$ است. با استفاده از لم مقایسه [23]، پاسخ نامساوی دیفرانسیلی (A.23) با شرط اولیه $e_s^{+}=0$ در لحظه $t=\tau_k$، به‌صورت زیر از بالا کران‌دار می‌شود:
+	\begin{equation}
+		\begin{aligned}
+			\|e_s\|
+			&\leq \int_{\tau_k^{+}}^{t}
+			\exp\left(\|A\|(t-s)\right)\nu_{1,k}\,ds \\
+			&= \frac{\nu_{1,k}}{\|A\|}
+			\left[
+			\exp\left(\|A\|(t-\tau_k)\right)-1
+			\right],
+			\quad \tau_k < t \leq \tau_{k+1}.
+		\end{aligned}
+		\tag{A.24}
+	\end{equation}
+	
+	کران پایین زمان بین دو رویداد متوالی در بازه $k$ام، یعنی $\delta\tau_k=\tau_{k+1}-\tau_k$، مدت‌زمانی است که طول می‌کشد تا $\|e_s\|$ از مقدار صفر به حداقل مقدار آستانه، یعنی $\sigma_{s,\min}=\min_k(\sigma_{s,k}\|x\|)$، در تمامی بازه‌های جریان برسد.
+	
+	توجه کنید که ضریب آستانه $\sigma_s$ در رابطه (36)، به دلیل عدم به‌روزرسانی وزن شبکه عصبی $\hat{W}_u$ در طول بازه جریان، یک تابع ثابت‌تکه‌ای است. بنابراین، حداقل مقدار آستانه $\sigma_s\|x\|$، مطابق رابطه (35)، در بازه جریان $(\tau_k,\tau_{k+1}]$ برای تمام مقادیر $k=1,2,\ldots$، به‌صورت زیر خواهد بود:
+	\begin{equation}
+		\sigma_{s,\min} B_{s,\max}^{x}
+		=
+		\left(
+		\frac{\Gamma_s q_{\min}}
+		{4g_{\max}L_{\varphi_u}\hat{W}_{u,\max}\|P\|}
+		\right) B_{s,\max}^{x}
+		> 0.
+		\tag{A.25}
+	\end{equation}
+	که در آن، مطابق ملاحظه 3، برای وقوع یک رویداد باید $\|x\|\geq B_{s,\max}^{x}$ برقرار باشد. همچنین،
+	\begin{equation*}
+		\hat{W}_{u,\max}
+		= \max_k(\hat{W}_{u,k})
+	\end{equation*}
+	بیشترین مقدار تخمین وزن‌های شبکه عصبی برای تمام مقادیر $k=1,2,\ldots$ است. وجود مقدار بیشینه $\hat{W}_{u,\max}$ تضمین شده است؛ زیرا طبق قضیه 2، تخمین وزن‌ها برای تمام $t>T$ کراندار هستند.
+	
+	علاوه بر این، در لحظه وقوع رویداد بعدی، یعنی $\tau_{k+1}$، رابطه زیر برقرار است:
+	\begin{equation*}
+		\|e_s(\tau_{k+1})\|
+		= \sigma_{s,\min}B_{s,\max}^{x}.
+	\end{equation*}
+	با استفاده از این رابطه و مقایسه آن با رابطه (A.24)، خواهیم داشت:
+	\begin{equation}
+		\sigma_{s,\min}B_{s,\max}^{x}
+		\leq
+		\left(\frac{\nu_{1,k}}{\|A\|}\right)
+		\left(
+		\exp\left(\|A\|(\tau_{k+1}-\tau_k)\right)-1
+		\right).
+		\tag{A.26}
+	\end{equation}
+	
+	با حل نامساوی (A.26)، کران پایین زمان بین دو رویداد متوالی به‌صورت زیر به دست می‌آید:
+	\begin{equation}
+		\delta\tau_k
+		\geq
+		\frac{1}{\|A\|}
+		\ln\left(
+		1+\frac{\|A\|}{\nu_{1,k}}
+		\sigma_{s,\min}B_{s,\max}^{x}
+		\right).
+		\tag{A.27}
+	\end{equation}
+	
+	بنابراین، مطابق رابطه (A.27)، کران پایین زمان بین دو رویداد متوالی برای تمام مقادیر $k=1,2,\ldots$، مثبت است؛ یعنی $\delta\tau_k>0$، زیرا
+	\[
+	\frac{\|A\|}{\nu_{1,k}}
+	\sigma_{s,\min}B_{s,\max}^{x}>0.
+	\]
+\end{proof}
