@@ -412,6 +412,7 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 \end{lemma}
 
 \begin{theorem}
+	\label{NN:theorem:ETCStability}
 	در نظر بگیرید که فرضیات \eqref{NN:assumption:diffeomorphism}\lr{--}\eqref{NN:assumption:ZeroDynStability} برقرار باشند. انتخاب قانون کنترلی رویداد محور \eqref{NN:eq:UETC} بهمراه سازوکار یادگیری \eqref{NN:eq:CtrlWeightsAdaptETC} و شرط تحریک \eqref{NN:eq:TrigCond}، همچنین انتخاب دینامیک رویتگر حالت به‌فرم \eqref{NN:eq:ObsvModel} با قوانین تطبیق \eqref{NN:eq:ObsvWeightsAdapt} و \eqref{NN:eq:ObsvAdaptiveKappa} در کنار ساختار جبران اشباع عملگر \eqref{NN:eq:ax}، منجر به پایداری نهایی یکنواخت تمامی سیگنال‌های سیستم حلقه بسته شکل \ref{NN:fig:BlockDiagram} در حضور عیب عملگر می‌شود.
 \end{theorem}
 \begin{proof}
@@ -816,111 +817,166 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 
 \begin{theorem}
 	سیستم دینامیکی ضربه‌ای \eqref{NN:eq:impulsive_system_flowFc} و \eqref{NN:eq:impulsive_system_jumpFd} را با مفروضات  \eqref{NN:assumption:diffeomorphism}\lr{--}\eqref{NN:assumption:ZeroDynStability} درنظر بگیرید. فرض کنید ماتریس‌های وزنی شبکه عصبی کنترل‌کننده طبق رابطه \eqref{NN:eq:CtrlWeightsAdaptETC} و در پی تحریک رویداد \eqref{NN:eq:TrigCond} و ماتریس‌های وزنی شبکه عصبی  و بهره رویتگر مطابق \eqref{NN:eq:ObsvWeightsAdapt} و \eqref{NN:eq:ObsvAdaptiveKappa} به‌صورت پیوسته به‌روزرسانی شوند. در این صورت، کران پایین فواصل زمانی بین رویدادها، یعنی $\delta\tau_k = \tau_{k+1} - \tau_k$ برای تمام $k \in \mathbb{N}$، مقداری مثبت و متمایز از صفر دارد و به صورت زیر بیان می‌شود:
-	\[
-	\delta\tau_k \geq \left(\frac{1}{\|A\|}\right) \ln\left(1 + \frac{\|A\|}{\nu_{1,k}} \sigma_{tr, \min} B_x s_{\max}\right) > 0
-	\]
-	که در آن $\sigma_{tr, \min}$ کمینه مقدار ضریب آستانه تحریک در تمام فواصل زمانی بین رویدادها است. علاوه بر این، داریم:
-	\[
-	\nu_{1,k} = g_{\max}(\|\tilde{W}_{c,k}\|\phi_{u,\max} + \varepsilon_{u,\max}) + 2g_{\max}L_{\phi_u}\phi_{u,\max}\|\hat{W}_{c,k}\|
-	\]
-	که در آن $\tilde{W}_{c,k}$ خطای تخمین وزن‌های شبکه عصبی و $\hat{W}_{c,k}$ برآورد وزن‌ها برای بازه گذر $k$-ام هستند.
-\end{theorem}
-\begin{proof}
-	با در نظر گرفتن قانون به‌روزرسانی وزن‌های شبکه عصبی \lr{(NN)} در رابطه (19)، نامساوی زیر برقرار است:
 	\begin{equation}
-		\|\dot{x}\| \leq \|A\|\|x\| + \nu_{1,k},
-		\quad \text{for } \tau_k < t \leq \tau_{k+1}
-		\tag{A.22}
+		\begin{split}
+			\delta\tau_k
+			\geq&
+			\frac{1}{a_1}
+			\ln\left(
+			1+\frac{a_1}{b_1}
+			\sigma_{tr,\min}
+			\right) > 0, \\
+			a_1 =& \sqrt{(\|L\| + \omega^\ast \Gamma_{s, max})^2 + (\omega^\ast\Gamma_{s, max} \|\Pi_{\Lambda}\|)^2 + (\|\Pi_{\Lambda}\| \|A_o\|)^2}>0, \\
+			b_1 =& \sqrt{(\omega^\ast \Gamma_{s, max} \hat{r}_{e, \max} + \bar{\psi} \nu_{c, k})^2 + (\|\Pi_{\Lambda}\|\|B\|\big( \tilde{W}_{o, \max} \bar{\sigma} + \bar{\nu}_o)^2}>0,
+		\end{split}
+		\label{NN:eq:Zeno_inter_event_time_1}
+	\end{equation}
+	که در آن 
+	\(\Gamma_{s, max} = \hat{W}_{c, \max} \hat{V}_{c, \max}\)
+	و
+	\(\nu_{c, k} = \bar{\gamma} \mathcal{L}_q \|\hat{W}_{c, k}\| \bar{\sigma} \bar{\delta} + \bar{W}_c \bar{\sigma} + \bar{\epsilon}_{c}\)
+	و $\sigma_{tr, \min}$ کمینه مقدار ضریب آستانه تحریک در تمام فواصل زمانی بین رویدادها است.
+\begin{proof}
+	برای دینامیک سطح لغزش \eqref{NN:eq:r_hat_dot}، ناتساوی زیر برقرار است:
+	\begin{equation}
+		\begin{split}
+			\|\dot{r}\| \leq& \|L\|\|r\| + \omega^\ast\Gamma_{s, max} \|\mathcal{E}\| + \bar{\psi} \nu_{c, k},
+			\quad \tau_k < t \leq \tau_{k+1}, \\
+			=& \big(\|L\| + \omega^\ast \Gamma_{s, max} \big)\|r\| + \omega^\ast\Gamma_{s, max} \big( \|\Pi_{\Lambda}\| \|\tilde{x}\| + \hat{r}_{e, \max} \big) + \bar{\psi} \nu_{c, k}, \\
+		\end{split}
+		\label{NN:eq:Zeno_r_hat_ineq1}
+	\end{equation}
+	باتوجه به اثبات کرانداری  
+	\(\hat{W}_{c}\)
+	و
+	\(\hat{V}_{c}\)
+	در قضیه \ref{NN:theorem:ETCStability}، ثابت‌های 
+	\(\hat{W}_{c, \max}\)
+	و
+	\(\hat{V}_{c, \max}\)
+	موجود هستند. علاوه بر این،
+	\(\nu_{c, k}\)
+	یک تابع به‌صورت تکه‌ای ثابت‌ است؛ زیرا خطای تخمین وزن‌های شبکه عصبی، یعنی $\tilde{W}_{u,k}$، و تخمین وزن‌ها، یعنی $\hat{W}_{u,k}$، به دلیل عدم به‌روزرسانی وزن‌ها در \(k\)امین بازه گذر ثابت هستند. به‌طریق مشابه، ناتساوی زیر برای دینامیک خطای تخمین حالت \eqref{NN:eq:ObsvErrorDyn} برقرار است:
+	\begin{equation}
+		\|\dot{\tilde{x}}\| \leq \|A_o\| \|\tilde{x}\| + \|B\|\big( \tilde{W}_{o, \max} \bar{\sigma} + \bar{\nu}_o \big)
+		\label{NN:eq:Zeno_x_tilde_ineq1}
+	\end{equation}
+	اکنون خطای مکانیزم تحریک رویداد $\mathcal{E}$ را در نظر بگیرید. مشتق این خطا از رابطه
+	\(\dot{\mathcal{E}} = \dot{\hat{r}}-\dot{\hat{r}}_e\)
+	تبعیت می‌کند. از آنجایی که در بازه گذر 
+	\(\dot{\hat{r}}_e = 0\)
+	است،
+	\(\dot{\mathcal{E}}\)
+	را می‌توان از
+	\(\dot{\mathcal{E}} = \dot{\hat{r}}\)
+	محاسبه نمود. از طرفی با توجه به ارتباط 
+	\(\hat{r}\)
+	و
+	\(r\)
+	در \eqref{NN:eq:r_hat}، عبارت 
+	\(\|\dot{\mathcal{E}}\| \leq \|\dot{r}\| + \|\Pi_{\Lambda}\| \|\dot{\tilde{x}}\|\)
+	حاصل می‌شود. اکنون درنظر بگیرید
+	\(z = [r^T, \tilde{x}^T]^T\)
+	باشد. ناتساوی زیر برای مشتق زمانی
+	\(\mathcal{E}\)
+	برقرار است:
+	\begin{equation}
+		\|\dot{\mathcal{E}}\|
+		\leq \|\mathcal{A}\|\|z\|+\|\mathcal{B}\|, \quad \tau_k < t \leq \tau_{k+1}.
+		\label{NN:eq:Zeno_e_ineq1}
 	\end{equation}
 	که در آن
-	\begin{equation*}
-		\begin{aligned}
-			\nu_{1,k}
-			={}& g_{\max}\left(
-			\|\tilde{W}_{u,k}\|\varphi_{u,\max}
-			+ \epsilon_{u,\max}
-			\right) \\
-			&+ 2g_{\max}L_{\varphi_u}\varphi_{u,\max}
-			\|\hat{W}_{u,k}\|
-		\end{aligned}
-	\end{equation*}
-	یک تابع ثابت‌تکه‌ای است؛ زیرا خطای تخمین وزن‌های شبکه عصبی، یعنی $\tilde{W}_{u,k}$، و تخمین وزن‌ها، یعنی $\hat{W}_{u,k}$، به دلیل عدم به‌روزرسانی وزن‌ها، در هر بازه جریان $k$ام ثابت هستند.
-	
-	اکنون خطای سازوکار تحریک رویداد $e_s$ را در نظر بگیرید. مشتق این خطا را می‌توان به‌صورت زیر بیان کرد:
 	\begin{equation}
-		\frac{de_s}{dt}
-		\leq \|\dot{e}_s\|
-		= \|\dot{x}^{*}-\dot{x}\|
-		= \|\dot{x}\|
-		\leq \|A\|\|x\|+\nu_{1,k}
-		\tag{A.23}
+		\mathcal{A} = 
+		\begin{bmatrix}
+			\|L\| + \omega^\ast \Gamma_{s, max} & \omega^\ast\Gamma_{s, max} \|\Pi_{\Lambda}\| \\
+			0 & \|\Pi_{\Lambda}\| \|A_o\|
+		\end{bmatrix}, \quad
+		\mathcal{B} = 
+		\begin{bmatrix}
+			\omega^\ast \Gamma_{s, max} \hat{r}_{e, \max} + \bar{\psi} \nu_{c, k} \\
+			\|\Pi_{\Lambda}\|\|B\|\big( \tilde{W}_{o, \max} \bar{\sigma} + \bar{\nu}_o \big)
+		\end{bmatrix}.
+		\label{NN:eq:Zeno_A_B}
 	\end{equation}
-	که در آن $\tau_k < t \leq \tau_{k+1}$ است. با استفاده از لم مقایسه [23]، پاسخ نامساوی دیفرانسیلی (A.23) با شرط اولیه $e_s^{+}=0$ در لحظه $t=\tau_k$، به‌صورت زیر از بالا کران‌دار می‌شود:
+	با استفاده از لم مقایسه\LTRfootnote{\lr{Comparison lemma}}\cite{khalil2002nonlinear} کران بالای پاسخ ناتساوی دیفرانسیلی \eqref{NN:eq:Zeno_e_ineq1} با شرط اولیه $\mathcal{E}^{+}=0$ در لحظه $t=\tau_k$، به‌صورت زیر محاسبه می‌شود:
 	\begin{equation}
 		\begin{aligned}
-			\|e_s\|
+			\|\mathcal{E}\|
 			&\leq \int_{\tau_k^{+}}^{t}
-			\exp\left(\|A\|(t-s)\right)\nu_{1,k}\,ds \\
-			&= \frac{\nu_{1,k}}{\|A\|}
-			\left[
-			\exp\left(\|A\|(t-\tau_k)\right)-1
-			\right],
-			\quad \tau_k < t \leq \tau_{k+1}.
+			\exp\left(\|\mathcal{A}\|(t-s)\right)\|\mathcal{B}\|\,ds,
+			\quad \tau_k < t \leq \tau_{k+1} \\
+			&= \frac{\|\mathcal{B}\|}{\|\mathcal{A}\|}
+			\big(
+			\exp\left(\|\mathcal{A}\|(t-\tau_k)\right)-1
+			\big).
 		\end{aligned}
-		\tag{A.24}
+		\label{NN:eq:Zeno_e_response}
 	\end{equation}
-	
-	کران پایین زمان بین دو رویداد متوالی در بازه $k$ام، یعنی $\delta\tau_k=\tau_{k+1}-\tau_k$، مدت‌زمانی است که طول می‌کشد تا $\|e_s\|$ از مقدار صفر به حداقل مقدار آستانه، یعنی $\sigma_{s,\min}=\min_k(\sigma_{s,k}\|x\|)$، در تمامی بازه‌های جریان برسد.
-	
-	توجه کنید که ضریب آستانه $\sigma_s$ در رابطه (36)، به دلیل عدم به‌روزرسانی وزن شبکه عصبی $\hat{W}_u$ در طول بازه جریان، یک تابع ثابت‌تکه‌ای است. بنابراین، حداقل مقدار آستانه $\sigma_s\|x\|$، مطابق رابطه (35)، در بازه جریان $(\tau_k,\tau_{k+1}]$ برای تمام مقادیر $k=1,2,\ldots$، به‌صورت زیر خواهد بود:
+	کران پایین زمان بین دو رویداد متوالی در بازه $k$ام، یعنی $\delta\tau_k=\tau_{k+1}-\tau_k$، مدت‌زمانی است که طول می‌کشد تا $\|\mathcal{E}\|$ از مقدار صفر به حداقل مقدار آستانه، یعنی $\sigma_{tr,\min}=\min_k(\sigma_{tr,k})$، در تمامی بازه‌های گذر برسد. توجه شود که مقدار آستانه $\sigma_{tr}$ در رابطه \eqref{NN:eq:TrigCond}، به دلیل عدم به‌روزرسانی وزن‌های شبکه عصبی $\hat{W}_u$ و $\hat{V}_u$ در طول بازه گذر، یک تابع به‌صورت ‌تکه‌ای ثابت است. بنابراین، حداقل مقدار آستانه \(\sigma_{tr}\) در بازه جریان $\tau_k < t \leq \tau_{k+1}$ برای تمام مقادیر $k=1,2,\ldots$، به‌صورت 
+	\(\sigma_{tr,\min} =\frac{\alpha}{\alpha + \hat{\omega}_0 \Gamma_{s, \max}} > 0\)
+خواهد بود. علاوه بر این، در لحظه وقوع رویداد بعدی، یعنی $\tau_{k+1}$، رابطه 
+\(\|\mathcal{E}(\tau_{k+1})\|= \sigma_{tr,\min}\)
+برقرار است. با استفاده از این رابطه و مقایسه آن با رابطه \eqref{NN:eq:Zeno_e_response} خواهیم داشت:
 	\begin{equation}
-		\sigma_{s,\min} B_{s,\max}^{x}
-		=
-		\left(
-		\frac{\Gamma_s q_{\min}}
-		{4g_{\max}L_{\varphi_u}\hat{W}_{u,\max}\|P\|}
-		\right) B_{s,\max}^{x}
-		> 0.
-		\tag{A.25}
-	\end{equation}
-	که در آن، مطابق ملاحظه 3، برای وقوع یک رویداد باید $\|x\|\geq B_{s,\max}^{x}$ برقرار باشد. همچنین،
-	\begin{equation*}
-		\hat{W}_{u,\max}
-		= \max_k(\hat{W}_{u,k})
-	\end{equation*}
-	بیشترین مقدار تخمین وزن‌های شبکه عصبی برای تمام مقادیر $k=1,2,\ldots$ است. وجود مقدار بیشینه $\hat{W}_{u,\max}$ تضمین شده است؛ زیرا طبق قضیه 2، تخمین وزن‌ها برای تمام $t>T$ کراندار هستند.
-	
-	علاوه بر این، در لحظه وقوع رویداد بعدی، یعنی $\tau_{k+1}$، رابطه زیر برقرار است:
-	\begin{equation*}
-		\|e_s(\tau_{k+1})\|
-		= \sigma_{s,\min}B_{s,\max}^{x}.
-	\end{equation*}
-	با استفاده از این رابطه و مقایسه آن با رابطه (A.24)، خواهیم داشت:
-	\begin{equation}
-		\sigma_{s,\min}B_{s,\max}^{x}
+		\sigma_{tr,\min}
 		\leq
-		\left(\frac{\nu_{1,k}}{\|A\|}\right)
-		\left(
-		\exp\left(\|A\|(\tau_{k+1}-\tau_k)\right)-1
-		\right).
-		\tag{A.26}
+		\frac{\|\mathcal{B}\|}{\|\mathcal{A}\|}
+		\big(
+		\exp\left(\|\mathcal{A}\|(\tau_{k+1}-\tau_k)\right)-1
+		\big).
+		\label{NN:eq:Zeno_sigma_min_bound}
 	\end{equation}
-	
-	با حل نامساوی (A.26)، کران پایین زمان بین دو رویداد متوالی به‌صورت زیر به دست می‌آید:
+	با حل ناتساوی \eqref{NN:eq:Zeno_sigma_min_bound}، کران پایین زمان بین دو رویداد متوالی به‌صورت زیر به دست می‌آید:
 	\begin{equation}
 		\delta\tau_k
 		\geq
-		\frac{1}{\|A\|}
+		\frac{1}{\|\mathcal{A}\|}
 		\ln\left(
-		1+\frac{\|A\|}{\nu_{1,k}}
-		\sigma_{s,\min}B_{s,\max}^{x}
+		1+\frac{\|\mathcal{A}\|}{\|\mathcal{B}\|}
+		\sigma_{tr,\min}
 		\right).
-		\tag{A.27}
+		\label{NN:eq:Zeno_inter_event_time_bound_2}
 	\end{equation}
-	
-	بنابراین، مطابق رابطه (A.27)، کران پایین زمان بین دو رویداد متوالی برای تمام مقادیر $k=1,2,\ldots$، مثبت است؛ یعنی $\delta\tau_k>0$، زیرا
-	\[
-	\frac{\|A\|}{\nu_{1,k}}
-	\sigma_{s,\min}B_{s,\max}^{x}>0.
-	\]
+	از طرفی باتوجه به تعریف 
+	\(a_1\)
+	و
+	\(b_1\)
+	در \eqref{NN:eq:Zeno_inter_event_time_1} و مقایسه آن با تعریف 
+	\(\mathcal{A}\)
+	و
+	\(\mathcal{B}\)
+	در \eqref{NN:eq:Zeno_A_B}، واضح است که 
+	\(\|\mathcal{A}\| = a_1\)
+	و
+	\(\|\mathcal{B}\| = b_1\)،
+	بنابراین، مطابق رابطه \eqref{NN:eq:Zeno_inter_event_time_bound_2}، کران پایین زمان بین دو رویداد متوالی برای تمام مقادیر $k=1,2,\ldots$، مثبت است و اثبات \eqref{NN:eq:Zeno_inter_event_time_1} به اتمام می‌رسد.
 \end{proof}
+
+
+\begin{figure*}[htbp]
+	\centering
+	\subfloat[مسیرهای حالت سیستم و رویتگر]
+	{\includegraphics[width=0.33\textwidth,height=0.40\textwidth]{../Figs/Chp3/Fig_Sim_States.pdf}}\hfill
+	\subfloat[پروفایل عیب و ورودی کنترلی]
+	{\includegraphics[width=0.33\textwidth,height=0.40\textwidth]{../Figs/Chp3/Fig_Sim_ControlSignal.pdf}}\hfill
+	\subfloat[خطاهای ردیابی و تخمین حالت]
+	{\includegraphics[width=0.33\textwidth,height=0.40\textwidth]{../Figs/Chp3/Fig_Sim_Errors.pdf}}\hfill
+	\caption{نتایج شبیه‌سازی طرح کنترلی پیشنهادی: (آ) حالت‌های سیستم و تخمین‌های متناظر، (ب) ضرایب کاهش اثربخشی عملگر و ورودی کنترلی حاصل، و (ج) خطاهای ردیابی و تخمین حالت.}
+	\label{NN:fig:SimResultsXandUETC}
+\end{figure*}
+
+\section{شبیه‌سازی} 
+\label{NN:section:ETCSimulationResults}
+برای بررسی عملکرد طرح کنترلی رویداد محور و مقایسه با کنترل پیوسته که در فصل گدشته بررسی شد، شبیه‌سازی بخش \ref{NN:section:ETCSimulationResults} برای سیستم \eqref{NN:eq:SimDyn} تحت ساختار کنترلی ارائه‌شده در این فصل انجام می‌پذیرد. به‌منظور قیاس منطقی، پارامترهای کنترل کننده مشابه جدول \ref{NN:tab:SimParams} و سناریوی شبیه‌سازی شامل پروفایل عیب، سیگنال مرجع و قید ورودی کنترلی عیناً مشابه با بخش کنترل پیوسته درنظر گرفته می‌شود.
+
+شکل \ref{NN:fig:SimResultsXandUETC} نتایج شبیه‌سازی را نشان می‌دهد. با وجود ترم‌های غیرخطی پیچیده و عیب عملگر، ردیابی دقیق خروجی حاصل می‌شود، در حالی که ورودی کنترلی در محدوده تعیین‌شده کران‌دار باقی می‌ماند. کنترل‌کننده، سیگنال \(u\) را برای جبران عیوب ضربی و جمعی عملگر تطبیق می‌دهد و بدین ترتیب، عملکرد ردیابی را حفظ می‌کند، این درحالی است که ورودی معیوب \(u_f\) به فرایند اعمال می‌شود. از آنجا که سیستم \eqref{NN:eq:SimDyn} غیرکانونیکال است، تخمین‌های رویتگر به حالت‌های نگاشت‌شده \(x\)، و نه حالت‌های اصلی \(\xi\)، همگرا می‌شوند. به‌طور خاص با گذر زمان، حالت اول 
+\(\hat{x}_1\)
+به خروجی
+\(y\)
+و حالت دوم 
+\(\hat{x}_2\)
+به 
+مشتق خروجی یعنی
+\(\dot{y}\)
+همگرا می‌شوند و از این طریق کنترل فیدبک خروجی را ممکن می‌سازند.
