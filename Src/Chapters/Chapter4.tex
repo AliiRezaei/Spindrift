@@ -953,30 +953,29 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 	بنابراین، مطابق رابطه \eqref{NN:eq:Zeno_inter_event_time_bound_2}، کران پایین زمان بین دو رویداد متوالی برای تمام مقادیر $k=1,2,\ldots$، مثبت است و اثبات \eqref{NN:eq:Zeno_inter_event_time_1} به اتمام می‌رسد.
 \end{proof}
 
-
-\begin{figure*}[htbp]
-	\centering
-	\subfloat[مسیرهای حالت سیستم و رویتگر]
-	{\includegraphics[width=0.33\textwidth,height=0.40\textwidth]{../Figs/Chp3/Fig_Sim_States.pdf}}\hfill
-	\subfloat[پروفایل عیب و ورودی کنترلی]
-	{\includegraphics[width=0.33\textwidth,height=0.40\textwidth]{../Figs/Chp3/Fig_Sim_ControlSignal.pdf}}\hfill
-	\subfloat[خطاهای ردیابی و تخمین حالت]
-	{\includegraphics[width=0.33\textwidth,height=0.40\textwidth]{../Figs/Chp3/Fig_Sim_Errors.pdf}}\hfill
-	\caption{نتایج شبیه‌سازی طرح کنترلی پیشنهادی: (آ) حالت‌های سیستم و تخمین‌های متناظر، (ب) ضرایب کاهش اثربخشی عملگر و ورودی کنترلی حاصل، و (ج) خطاهای ردیابی و تخمین حالت.}
-	\label{NN:fig:SimResultsXandUETC}
-\end{figure*}
-
 \section{شبیه‌سازی} 
 \label{NN:section:ETCSimulationResults}
-برای بررسی عملکرد طرح کنترلی رویداد محور و مقایسه با کنترل پیوسته که در فصل گدشته بررسی شد، شبیه‌سازی بخش \ref{NN:section:ETCSimulationResults} برای سیستم \eqref{NN:eq:SimDyn} تحت ساختار کنترلی ارائه‌شده در این فصل انجام می‌پذیرد. به‌منظور قیاس منطقی، پارامترهای کنترل کننده مشابه جدول \ref{NN:tab:SimParams} و سناریوی شبیه‌سازی شامل پروفایل عیب، سیگنال مرجع و قید ورودی کنترلی عیناً مشابه با بخش کنترل پیوسته درنظر گرفته می‌شود.
+برای بررسی عملکرد طرح کنترلی رویداد محور و مقایسه با کنترل پیوسته که در فصل گدشته بررسی شد، شبیه‌سازی بخش \ref{NN:section:ETCSimulationResults} برای سیستم \eqref{NN:eq:SimDyn} تحت ساختار کنترلی ارائه‌شده در این فصل انجام می‌پذیرد. به‌منظور قیاس منطقی، پارامترهای کنترل کننده مشابه جدول \ref{NN:tab:SimParams} و سناریوی شبیه‌سازی شامل پروفایل عیب، سیگنال مرجع و قید ورودی کنترلی عیناً مشابه با بخش کنترل پیوسته درنظر گرفته می‌شود. شکل \ref{NN:fig:SimResultsETC} نتایج شبیه‌سازی را نشان می‌دهد.
+\begin{figure*}[!t]
+	\centering
+	\subfloat[\label{NN:fig:SystemOutput_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_SystemOutput_ETC.pdf}}\hfill
+	\subfloat[\label{NN:fig:ControlSignal_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_ControlSignal_ETC.pdf}}\hfill
+	\subfloat[\label{NN:fig:EventSampledSlidingSurface_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_EventSampledSlidingSurface_ETC.pdf}}
+	
+	\vfill
+	
+	\subfloat[\label{NN:fig:ObserverSecondState_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_ObserverSecondState_ETC.pdf}}\hfill
+	\subfloat[\label{NN:fig:EventError_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_EventError_ETC.pdf}}\hfill
+	\subfloat[\label{NN:fig:OutputTrackingError_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_OutputTrackingError_ETC.pdf}}
+	
+	\vfill
+	
+	\subfloat[\label{NN:fig:SystemExternalInternalDynamics_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_SystemExternalInternalDynamics_ETC.pdf}}\hfill
+	\subfloat[\label{NN:fig:InterEventTimes_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_InterEventTimes_ETC.pdf}}\hfill
+	\subfloat[\label{NN:fig:ObservationError_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_ObservationError_ETC.pdf}}
+	
+	\caption{نتایج شبیه‌سازی کنترل رویداد محور: (آ) خروجی اندازه‌گیری‌شده، مرجع و تخمین متناظر، (ب) ورودی کنترلی، (ج) سطح لغزش نمونه‌برداری‌شده، (د) حالت دوم رویتگر و مشتق خروجی، (ه) خطای رویداد، (و) خطای ردیابی، (ز) حالت‌های سیستم اصلی، (ح) زمان بین دو رویداد متوالی، (ط) خطای رویتگر.}
+	\label{NN:fig:SimResultsETC}
+\end{figure*}
 
-شکل \ref{NN:fig:SimResultsXandUETC} نتایج شبیه‌سازی را نشان می‌دهد. با وجود ترم‌های غیرخطی پیچیده و عیب عملگر، ردیابی دقیق خروجی حاصل می‌شود، در حالی که ورودی کنترلی در محدوده تعیین‌شده کران‌دار باقی می‌ماند. کنترل‌کننده، سیگنال \(u\) را برای جبران عیوب ضربی و جمعی عملگر تطبیق می‌دهد و بدین ترتیب، عملکرد ردیابی را حفظ می‌کند، این درحالی است که ورودی معیوب \(u_f\) به فرایند اعمال می‌شود. از آنجا که سیستم \eqref{NN:eq:SimDyn} غیرکانونیکال است، تخمین‌های رویتگر به حالت‌های نگاشت‌شده \(x\)، و نه حالت‌های اصلی \(\xi\)، همگرا می‌شوند. به‌طور خاص با گذر زمان، حالت اول 
-\(\hat{x}_1\)
-به خروجی
-\(y\)
-و حالت دوم 
-\(\hat{x}_2\)
-به 
-مشتق خروجی یعنی
-\(\dot{y}\)
-همگرا می‌شوند و از این طریق کنترل فیدبک خروجی را ممکن می‌سازند.
+
