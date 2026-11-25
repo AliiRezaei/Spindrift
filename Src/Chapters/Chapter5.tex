@@ -244,12 +244,12 @@
 	\label{NN:eq:motor_normal}
 \end{equation}
 
-از آنجا که $a_R>0$ است، با انتخاب $v_d=0$ و فرض کراندار بودن $T_L$، دینامیک صفر سیستم \eqref{NN:eq:motor_normal} پایدار نهایی یکنواخت خواهد بود. در حالت خاص $T_L=0$، پایداری مجانبی دینامیک صفر حاصل می‌شود. بنابراین، امکان به‌کارگیری کنترل‌کننده پیشنهادی با $\rho=3$ برای ورودی $v_q$ فراهم است.
+از آنجا که $a_R>0$ است، با انتخاب $v_d=0$ و فرض کراندار بودن $T_L$، دینامیک صفر سیستم \eqref{NN:eq:motor_normal} پایدار خواهد بود. در حالت خاص $T_L=0$، پایداری مجانبی دینامیک صفر حاصل می‌شود. بنابراین، امکان به‌کارگیری کنترل‌کننده پیشنهادی با $\rho=3$ برای ورودی $v_q$ فراهم است.
 
 \subsection{اهداف و تفکیک با کنترل میدان‌محور متداول}
 \label{NN:subsection:MotorTwoControllers}
 
-در این بخش، نتایج پیاده‌سازی کنترل‌کننده پیوسته پیشنهادی در فصل چهارم بر روی موتور \lr{XM9025GB-SR} ارائه می‌شود. هدف، ردیابی مسیر مرجع $y_d=2+0.8\sin(2t)$ با رعایت محدودیت ولتاژ $|v_q|\leq8$ ولت و محدودیت گشتاور $|u|\leq2.2$ نیوتن‌متر است. همچنین، به‌منظور ارزیابی عملکرد کنترل‌کننده در حضور افت ناگهانی عملکرد عملگر، فرض می‌شود که ولتاژ ورودی $v_q$ در بازه زمانی $t\in[3,6]$ به میزان $25\%$ کاهش می‌یابد.
+در این بخش، نتایج پیاده‌سازی کنترل‌کننده پیوسته پیشنهادی در فصل چهارم بر روی موتور \lr{XM9025GB-SR} ارائه می‌شود. هدف، ردیابی مسیر مرجع $y_d=2+0.8\sin(2t)$ با رعایت محدودیت ولتاژ $|v_q|\leq8$ ولت و محدودیت گشتاور $|u|\leq2.2$ نیوتن‌متر است. همچنین، به‌منظور ارزیابی عملکرد کنترل‌کننده در حضور افت ناگهانی عملکرد عملگر، فرض می‌شود که ولتاژ ورودی $v_q$ در بازه زمانی $t\in[3,6]$ به میزان $20\%$ کاهش می‌یابد.
 
 برای مقایسه عملکرد، دو روش پیاده‌سازی در نظر گرفته شده است. در روش نخست، کنترل‌کننده پیشنهادی با $\rho=3$ مستقیماً برای کنترل موقعیت موتور به کار گرفته می‌شود. در این ساختار، جریان‌های فاز اندازه‌گیری نمی‌شوند و ولتاژ کنترلی $v_q$ مستقیماً در \lr{MATLAB} محاسبه و به میکروکنترلر ارسال می‌شود. در روش دوم، کنترل‌کننده موقعیت با $\rho=2$ اجرا شده و گشتاور موردنیاز پس از محاسبه در \lr{MATLAB} به میکروکنترلر ارسال می‌شود. در ادامه، میکروکنترلر با تبدیل فرمان گشتاور به جریان‌های مرجع $i_d^\ast$ و $i_q^\ast$، اندازه‌گیری جریان‌های فاز و محاسبه جریان‌های $i_d$ و $i_q$ از طریق تبدیلات مختصات مناسب، حلقه‌های کنترل جریان را اجرا می‌کند تا گشتاور موردنیاز تأمین شود.
 
@@ -267,6 +267,83 @@
 
 \subsection{نتایج پیاده‌سازی برای دو درجه نسبی متفاوت}
 \label{NN:subsection:MotorTwoControllersResults}
+در پیاده‌سازی، ماتریس‌های وزن هر دو شبکه عصبی با استفاده از نمونه‌های شبه‌تصادفی حاصل از یک توزیع نرمال با میانگین صفر و واریانس 
+\(0.1\)
+مقداردهی اولیه می‌شوند. موقعیت‌های زاویه‌ای اولیه برابر با 
+\(\theta_{\rho_2}(0) = 2.1166\)
+و
+\(\theta_{\rho_3}(0) = 1.7576\)
+رادیان و همچنین حالت‌های رویتگر برای هر دو ساختار با مقدار صفر آغاز به کار می‌کنند.
+سایر پارامترها در جدول \ref{NN:tab:ExpParamsMotorControl} ارائه شده‌اند. 
+
+\begin{table}[!t]
+	\caption{پارامترهای تنظیم کنترل‌کننده و رویتگر برای کنترل مستقل موتور \lr{XM9025GB-SR}.}
+	\label{NN:tab:ExpParamsMotorControl}
+	\centering
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		\multirow{2}{*}{\textbf{پارامتر}} & \multirow{2}{*}{\textbf{نماد}} &
+		\multicolumn{2}{c|}{\textbf{مقدار}} \\
+		\cline{3-4}
+		& & \(\bm{\rho_2+\mathrm{FOC}}\) & \(\bm{\rho_3\backslash\mathrm{FOC}}\) \\
+		\hline
+		
+		بهره اولیه رویتگر
+		& $\kappa(0)$
+		& $2$ & $2$ \\
+		\cline{1-4}
+		
+		\multirow{3}{*}{پارامترهای تنظیم رویتگر}
+		& $\alpha$
+		& $[6,\;5]^T$ & $[6,\;11,\;6]^T$ \\ \cline{2-4}
+		& $\upsilon$
+		& $1$ & $1$ \\ \cline{2-4}
+		& $\lambda_{\kappa}$
+		& $0.01$ & $0.01$ \\
+		\cline{1-4}
+		
+		\multirow{2}{*}{تعداد نورون‌های لایه پنهان}
+		& $m_c$
+		& $3$ & $5$ \\ \cline{2-4}
+		& $m_o$
+		& $3$ & $5$ \\
+		\cline{1-4}
+		
+		\multirow{2}{*}{ماتریس‌های سیستم کمکی}
+		& $K$
+		& $-I_2$ & $-I_3$ \\ \cline{2-4}
+		& $\mathcal{L}$
+		& $-2[1,\;1]^T$ & $-0.1[1,\;1,\;1]^T$ \\
+		\cline{1-4}
+		
+		\multirow{2}{*}{پارامترهای سطح لغزش}
+		& $\Lambda$
+		& $2$ & $[1,\;2]^T$ \\ \cline{2-4}
+		& $l$
+		& $2$ & $1$ \\
+		\cline{1-4}
+		
+		پارامتر هموارسازی اشباع
+		& $q$
+		& $20$ & $20$ \\
+		\cline{1-4}
+		
+		\multirow{2}{*}{نرخ‌های یادگیری}
+		& $\vartheta_1,\vartheta_2$
+		& $5,\;5$ & $15,\;15$ \\ \cline{2-4}
+		& $\vartheta_3,\vartheta_4$
+		& $4,\;4$ & $2,\;2$ \\
+		\cline{1-4}
+		
+		\multirow{2}{*}{ضرایب میرایی}
+		& $\varrho_1,\varrho_2$
+		& $0.005,\;0.005$ & $0.005,\;0.005$ \\ \cline{2-4}
+		& $\varrho_3,\varrho_4$
+		& $0.02,\;0.02$ & $0.02,\;0.02$ \\
+		
+		\hline
+	\end{tabular}
+\end{table}
 
 شکل \ref{NN:fig:MotorControlResults} نتایج پیاده‌سازی عملی دو ساختار کنترلی
 \(\rho_2+\mathrm{FOC}\)
@@ -276,7 +353,19 @@
 \ref{NN:fig:MotorControlResults_u}
 و
 \ref{NN:fig:MotorControlResults_vq}،
-سیگنال کنترلی گشتاور در ساختار نخست و سیگنال کنترلی ولتاژ در ساختار دوم، به‌ترتیب در محدوده $\pm2.2$ نیوتن‌متر و $\pm8$ ولت باقی می‌مانند.
+سیگنال کنترلی گشتاور در ساختار نخست و سیگنال کنترلی ولتاژ در ساختار دوم، به‌ترتیب در محدوده $\pm2.2$ نیوتن‌متر و $\pm8$ ولت باقی می‌مانند. کنترل‌کننده دوم نسبت به کنترل‌کننده نخست پاسخ گذرای طولانی‌تری دارد که دلیل آن انتخاب متفاوت پارامترهای سطح لغزش و نرخ‌های یادگیری خصوصاً برای شبکه عصبی کنترل‌کننده است. علی‌رغم این‌که ولتاژ 
+\(v_q\)
+برای کنترل‌کننده فقط در لحظات ابتدایی به ناحیه مرزی اشباع رسیده است، جبران اشباع سریعاً به‌وقوع پیوسته است. سیگنال گشتاور برای کنترل‌کننده نخست در حوالی زمان‌های 
+\(t=8\)
+و
+\(t=10\)
+ثانیه و اطراف آن، به مرز اشباع رسیده است و این کنترل‌کننده برای خروج از این ناحیه نیازمند زمان بیشتری بوده است. دلیل این امر انتخاب متفاوت ضرایب ماتریس‌های کمکی مطابق جدول \ref{NN:tab:ExpParamsMotorControl} است. مقدار 
+\(\|K^{-1}\mathcal{L}\|\)
+برای دو کنترل‌کننده به‌ترتیب برابر با 
+\(2.8284\)
+و
+\(0.1732\)
+است که دلیل تفاوت سرعت در جبران اشباع را عیان می‌کند.
 
 دامنه خطای تخمین خروجی در هر دو ساختار تقریباً یکسان است. همچنین، با صرف‌نظر از رفتار گذرا، خطای ردیابی در حالت ماندگار در هر دو روش دامنه مشابهی دارد. در کل بازه زمانی $t\in[0,10]$، مقدار مجذور میانگین مربعات خطای ردیابی برای دو سیگنال $e_{\rho_2}$ و $e_{\rho_3}$ به‌ترتیب برابر با $0.1298$ و $0.2268$ رادیان است. این مقادیر، اختلاف اندک عملکرد دو ساختار را از نظر خطای ردیابی نشان می‌دهند. در مقابل، دامنه سیگنال‌های $\hat{r}_{\rho_2}$ و $\hat{r}_{\rho_3}$ در شکل \ref{NN:fig:MotorControlResults_r_hat} تفاوت قابل‌توجهی دارد؛ به‌طوری‌که مقدار آن در ساختار \(\rho_3\backslash\mathrm{FOC}\) بیشتر است. علت این تفاوت آن است که در ساختار اخیر، علاوه بر موقعیت و سرعت، شتاب تخمین‌زده‌شده، مطابق شکل \ref{NN:fig:MotorControlResults_Acc}، نیز در طراحی کنترل‌کننده دخیل است.
 
@@ -290,22 +379,97 @@
 	\subfloat[خطای تخمین حالت]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_y_tilde.pdf}}\vfill
 	\subfloat[فرمان گشتاور\label{NN:fig:MotorControlResults_u}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_u.pdf}}\hspace{0.02\textwidth}%
 	\subfloat[فرمان ولتاژ\label{NN:fig:MotorControlResults_vq}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_vq.pdf}}\vfill
-	\caption{نتایج تجربی کنترل مستقل موتور \lr{XM9025GB-SR} با دو ساختار کنترلی متفاوت.}
+	\caption{نتایج تجربی کنترل مستقل موتور \lr{XM9025GB-SR} با دو ساختار کنترلی متفاوت. ناحیه خاکستری، بازه وقوع عیب عملگر را نشان می‌دهد.}
 	\label{NN:fig:MotorControlResults}
 \end{figure*}
 
 شکل \ref{NN:fig:MotorControlResultsTiming} زمان اجرای دستورات کنترلی در دو ساختار پیشنهادی را نشان می‌دهد. ستون‌های این نمودار به‌ترتیب بیانگر بیشترین، میانگین و کمترین زمان اجرای دستورات هستند. سطر نخست به اجرای کنترل‌کننده \(\rho_2+\mathrm{FOC}\) اختصاص دارد و سطر دوم، اجرای کنترل‌کننده \(\rho_3\backslash\mathrm{FOC}\) را نشان می‌دهد. بر اساس نتایج، ساختار دوم به‌طور میانگین حدود $5.695$ برابر سریع‌تر اجرا می‌شود. همچنین، انحراف معیار زمان اجرای دستورات کنترلی برای دو ساختار به‌ترتیب برابر با $0.9207$ و $0.0512$ میکروثانیه است. این مقادیر نشان می‌دهند که زمان اجرای دستورات در ساختار نخست با پراکندگی بیشتری همراه است.
 
-این نتایج با توجه به تفاوت مراحل محاسباتی دو ساختار قابل انتظار هستند. نخست، ساختار دوم به اندازه‌گیری جریان‌های فاز نیازی ندارد. لازم به ذکر است که با توجه به پیکربندی و فرکانس کلاک واحد جانبی مبدل آنالوگ به دیجیتال، اندازه‌گیری جریان هر فاز از طریق یک کانال مشخص \lr{ADC} حدود $10$ میکروثانیه زمان می‌برد. از آنجا که اندازه‌گیری جریان دو فاز ضروری است و جریان فاز سوم را می‌توان با استفاده از قانون جریان کیرشهف محاسبه کرد، در مجموع حدود $20$ میکروثانیه صرف اندازه‌گیری و پردازش جریان‌ها می‌شود. در ساختار نخست، بخش عمده زمان باقی‌مانده نیز به اجرای دو کنترل‌کننده \lr{PI} در محورهای $d-q$ و تولید سیگنال ولتاژ اختصاص دارد؛ درحالی‌که در ساختار دوم، سیگنال ولتاژ مستقیماً توسط کنترل‌کننده تولید می‌شود. در ادامه، فرمان ولتاژ در هر دو ساختار به سیگنال‌های سوئیچینگ موردنیاز برای راه‌اندازی موتور تبدیل می‌شود. این مرحله در هر دو روش یکسان است و مطابق شکل \ref{NN:fig:MotorControlResultsTiming}، به‌طور میانگین حدود $9.812$ میکروثانیه زمان می‌برد.
+باتوجه به اینکه ساختار دوم به اندازه‌گیری جریان‌های فاز نیازی ندارد، این نتایج با توجه به تفاوت مراحل محاسباتی دو ساختار قابل انتظار هستند. لازم به ذکر است که با توجه به پیکربندی و فرکانس کلاک واحد جانبی مبدل آنالوگ به دیجیتال، اندازه‌گیری جریان هر فاز از طریق یک کانال مشخص در حدود $10$ میکروثانیه زمان می‌برد. از آنجا که اندازه‌گیری جریان دو فاز ضروری است و جریان فاز سوم را می‌توان با استفاده از قانون جریان کیرشهف محاسبه کرد، در مجموع حدود $20$ میکروثانیه صرف اندازه‌گیری و پردازش جریان‌ها می‌شود. در ساختار نخست، بخش عمده زمان باقی‌مانده نیز به اجرای دو کنترل‌کننده \lr{PI} در محورهای $d-q$ و تولید سیگنال ولتاژ اختصاص دارد؛ درحالی‌که در ساختار دوم، سیگنال ولتاژ مستقیماً توسط کنترل‌کننده تولید می‌شود. در ادامه، فرمان ولتاژ در هر دو ساختار به سیگنال‌های سوئیچینگ موردنیاز برای راه‌اندازی موتور تبدیل می‌شود. این مرحله در هر دو روش یکسان است و مطابق شکل \ref{NN:fig:MotorControlResultsTiming}، به‌طور میانگین حدود $9.812$ میکروثانیه زمان می‌برد.
 
 در نهایت، نتایج نشان می‌دهند که هر دو ساختار از قابلیت اجرای زمان‌حقیقی\LTRfootnote{\lr{Real-time}} برخوردارند. با توجه به زمان‌بندی تسک تعریف‌شده، میکروکنترلر باید دستورات کنترلی را در هر $100$ میکروثانیه، معادل فرکانس $10$ کیلوهرتز، اجرا کند. مطابق شکل \ref{NN:fig:MotorControlResultsTiming}، بیشترین زمان اجرای دستورات برای ساختارهای نخست و دوم به‌ترتیب برابر با $60.313$ و $9.938$ میکروثانیه است. این نتایج هم‌زمان با اجرای آزمایش به مدت $10$ ثانیه، که نتایج آن در شکل \ref{NN:fig:MotorControlResults} ارائه شده است، ثبت شده‌اند. به‌عنوان جمع‌بندی، کنترل‌کننده \(\rho_3\backslash\mathrm{FOC}\) بدون افت محسوس عملکرد ردیابی، قابلیت اجرای سریع‌تر دارد.
 
 \begin{figure*}[!t]
 	\centering
 	{\includegraphics[width=0.85\textwidth]{../Figs/Chp5/MotorControl/Figure_ExecutionPulse_MinMeanMax.pdf}}
-	\caption{نمودار زمان اجرای دستورات کنترلی در دو ساختار پیشنهادی.}
+	\caption{زمان مورد نیاز برای اجرای دستورات کنترلی ارسال‌شده به میکروکنترلر در دو ساختار پیشنهادی.}
 	\label{NN:fig:MotorControlResultsTiming}
 \end{figure*}
 
+\section{کنترل تعاملی و توانبخشی}
+\label{NN:section:InteractiveControl}
+
+\subsection{کنترل نیرو در تماس با محیط صلب}
+\label{NN:subsection:ForceControl_HardEnv}
+
+\begin{figure*}[!t]
+	\centering
+	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_Pos.pdf}}\hfill
+	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_Vel.pdf}}\hfill
+	\subfloat[\label{NN:fig:ForceControl_HardEnvResults_f}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_f.pdf}}
+	
+	\vfill
+	
+	\subfloat[\label{NN:fig:ForceControl_HardEnvResults_r_hat}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_r_hat_e.pdf}}\hfill
+	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_e.pdf}}\hfill
+	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_y_tilde.pdf}}
+	
+	\vfill
+	
+	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_u.pdf}}\hfill
+	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_InterEventTimes.pdf}}\hfill
+	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_EventError.pdf}}
+	
+	
+	\caption{}
+	\label{NN:fig:ForceControl_HardEnvResults}
+\end{figure*}
 
 
+\subsection{کنترل نیرو در یک محیط مقید الاستیک}
+\label{NN:subsection:ForceControl_SoftEnv}
+
+\begin{figure*}[!t]
+	\centering
+	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_Pos.pdf}}\hfill
+	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_Vel.pdf}}\hfill
+	\subfloat[\label{NN:fig:ForceControl_SoftEnvResults_f}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_f.pdf}}
+	
+	\vfill
+	
+	\subfloat[\label{NN:fig:ForceControl_SoftEnvResults_r_hat}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_r_hat.pdf}}\hfill
+	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_e.pdf}}\hfill
+	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_y_tilde.pdf}}
+	
+	\vfill
+	
+	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_u.pdf}}
+	
+	
+	\caption{}
+	\label{NN:fig:ForceControl_SoftEnvResults}
+\end{figure*}
+
+\subsection{کنترل نیرو در حین تعامل فیزیکی انسان و ربات}
+\label{NN:subsection:ForceControl_Rehab}
+
+\begin{figure*}[!t]
+	\centering
+	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_Pos.pdf}}\hfill
+	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_Vel.pdf}}\hfill
+	\subfloat[\label{NN:fig:ForceControl_RehabResults_f}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_f.pdf}}
+	
+	\vfill
+	
+	\subfloat[\label{NN:fig:ForceControl_RehabResults_r_hat}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_r_hat.pdf}}\hfill
+	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_e.pdf}}\hfill
+	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_y_tilde.pdf}}
+	
+	\vfill
+	
+	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_u.pdf}}
+	
+	
+	\caption{}
+	\label{NN:fig:ForceControl_RehabResults}
+\end{figure*}
