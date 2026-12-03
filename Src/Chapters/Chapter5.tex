@@ -4,6 +4,13 @@
 \label{NN:section:ExperimentalResults}
 ساختار آزمایش در سه لایه سلسله‌مراتبی\lr{---}سیستم فیزیکی، سخت‌افزار و نرم‌افزار\lr{---}سازمان‌دهی شده است که در شکل \ref{NN:fig:LayeredPHS} نشان داده شده است. در لایه سیستم فیزیکی، ربات توانبخشی مچ دست\LTRfootnote{\lr{ٌWrist Rehabilitation Robot (WRR)}} به‌عنوان فرایند تحت کنترل مورد استفاده قرار می‌گیرد. \lr{WRR} یک سامانه توانبخشی مچ دست با سه درجه آزادی رول-پیچ-یاو است که سه مفصل دورانی متعامد آن توسط موتورهای جریان مستقیم بدون جاروبک\LTRfootnote{\lr{Brush-less Direct Current (BLDC)}} با محرک پولی\lr{--}تسمه به حرکت درمی‌آیند. لایه سخت‌افزار شامل عملگرهای \lr{BLDC}، درایورهای موتور، حسگرها و یک واحد میکروکنترلر نهفته است که چارچوب \lr{micro-ROS} را در کنار یک الگوریتم کنترل میدان‌محور\LTRfootnote{\lr{Field-oriented Control (FOC)}} اجرا می‌کند. درایورهای موتور، سیگنال‌های کلیدزنی\LTRfootnote{\lr{Switching}} را بر اساس فرمان‌های دریافتی از میکروکنترلر تولید می‌کنند، در حالی که حسگرها موقعیت مفاصل و جریان‌های موتور را اندازه‌گیری کرده و آن‌ها را به میکروکنترلر ارسال می‌کنند. پشته \lr{micro-ROS} ارتباط بلادرنگ میان میکروکنترلر و رابط سطح بالاتر \lr{ROS2} را فراهم می‌کند. در لایه نرم‌افزار، طرح کنترلی پیشنهادی در \lr{MATLAB/Simulink} پیاده‌سازی شده است. از طریق رابط \lr{ROS2}، فرمان‌های گشتاور به میکروکنترلر ارسال شده و داده‌های اندازه‌گیری‌شده حسگرها به \lr{Simulink} بازگردانده می‌شوند. این چارچوب حلقه‌بسته دوسویه، اعتبارسنجی تجربی بلادرنگ طرح کنترلی پیشنهادی را امکان‌پذیر می‌سازد \RTLfootnote{جزئیات پیاده‌سازی به‌صورت متن‌باز در \href{https://github.com/AliiRezaei/Panik}{\lr{https://github.com/AliiRezaei/Panik}} موجود است.}.
 
+\begin{figure}[!t]
+	\centering
+	\includegraphics[width=1\textwidth]{../Figs/Chp5/ImpDetails/Fig_ImpDetails_Setup.jpg}
+	\caption{مجموعه ستاپ آزمایشگاهی.}
+	\label{NN:fig:Setup}
+\end{figure}
+
 \input{../Src/TikZ/HW-SW}
 
 در این مطالعه، تنها کنترل موقعیت در نظر گرفته شده است و کنترل نیرو/امپدانس مورد بررسی قرار نمی‌گیرد. در غیاب خطاهای عملگر و اشباع، دینامیک \lr{WRR} در فضای مفصل را می‌توان با استفاده از روش لاگرانژ به‌صورت زیر نوشت:
@@ -23,7 +30,7 @@
 	\subfloat[نمای جانبی در $t_2 = 27 s$]{\includegraphics[width=0.18\textwidth]{../Figs/Chp5/RealRobotResults/Fig_RealRobotResults_t2_right.jpg}}\hfill
 	\subfloat[نمای جانبی در $t_3 = 44 s$]{\includegraphics[width=0.18\textwidth]{../Figs/Chp5/RealRobotResults/Fig_RealRobotResults_t3_right.jpg}}\hfill
 	\subfloat[نمای جانبی در $t_4 = 60 s$]{\includegraphics[width=0.18\textwidth]{../Figs/Chp5/RealRobotResults/Fig_RealRobotResults_t4_right.jpg}}
-	\caption{اعتبارسنجی تجربی طرح کنترلی پیشنهادی بر روی ربات \lr{WRR}. تصاویر لحظه‌ای از نمای جانبی، پیکربندی ربات در پنج لحظه متفاوت در طول مسیر کمینه‌جرک.}
+	\caption{اعتبارسنجی تجربی طرح کنترلی پیشنهادی بر روی ربات \lr{WRR}. تصاویر لحظه‌ای از نمای جانبی، پیکربندی ربات در پنج لحظه متفاوت در طول مسیر کمینه‌جرک را نشان می‌دهند.}
 	\label{NN:fig:RealRobotExp}
 \end{figure*}
 
@@ -212,7 +219,7 @@
 \section{کنترل گشتاور عملگر با طراحی مستقیم ولتاژ}
 \label{NN:section:MotorSpecialization}
 
-همان‌طور که پیش‌تر بیان شد، عملگرهای ربات از نوع \lr{BLDC} هستند و الگوریتم کنترل میدان‌محور \lr{FOC}، مطابق ستاپ آزمایشگاهی نشان‌داده‌شده در شکل \ref{NN:fig:LayeredPHS}، در پایین‌ترین لایه سخت‌افزاری اجرا می‌شود. این الگوریتم با کنترل جریان‌های فاز، امکان کنترل گشتاور موتور را فراهم می‌کند و پیاده‌سازی آن مستلزم اندازه‌گیری دقیق جریان‌ها است. توضیحات تکمیلی در پیوست الف ارائه شده است. در این بخش، دو ساختار کنترلی مبتنی بر طرح پیشنهادی فصل چهارم بررسی می‌شوند که تفاوت آن‌ها در اجرای حلقه‌های کنترل جریان الگوریتم \lr{FOC} است.
+همان‌طور که پیش‌تر بیان شد، عملگرهای ربات از نوع \lr{BLDC} هستند و الگوریتم کنترل میدان‌محور \lr{FOC}، مطابق ستاپ آزمایشگاهی نشان‌داده‌شده در شکل \ref{NN:fig:LayeredPHS}، در پایین‌ترین لایه سخت‌افزاری اجرا می‌شود. این الگوریتم با کنترل جریان‌های فاز، امکان کنترل گشتاور موتور را فراهم می‌کند و پیاده‌سازی آن مستلزم اندازه‌گیری دقیق جریان‌ها است. توضیحات تکمیلی در پیوست الف ارائه شده است. در این بخش، دو ساختار کنترلی مبتنی بر طرح کنترل پیوسته پیشنهادشده در فصل چهارم بررسی می‌شوند که تفاوت آن‌ها در اجرای حلقه‌های کنترل جریان الگوریتم \lr{FOC} است.
 
 \subsection{مدل‌سازی در دستگاه مختصات گردان}
 \label{NN:subsection:MotorModel}
@@ -399,6 +406,15 @@
 \section{کنترل تعاملی و توانبخشی}
 \label{NN:section:InteractiveControl}
 
+\begin{figure}[!t]
+	\centering
+	\subfloat[ربات در تعامل با یک محیط صلب.]{\includegraphics[width=0.31\textwidth]{../Figs/Chp5/ForceControl/Fig_ForceControl_HardEnv.jpg}}\hfill
+	\subfloat[ربات در تعامل با یک محیط الاستیک.]{\includegraphics[width=0.31\textwidth]{../Figs/Chp5/ForceControl/Fig_ForceControl_SoftEnv.jpg}}\hfill
+	\subfloat[ربات در تعامل با دست بیمار.]{\includegraphics[width=0.31\textwidth]{../Figs/Chp5/ForceControl/Fig_ForceControl_Rehab.jpg}}
+	\caption{}
+	\label{NN:fig:ForceControl_Envs}
+\end{figure}
+
 \subsection{کنترل نیرو در تماس با محیط صلب}
 \label{NN:subsection:ForceControl_HardEnv}
 
@@ -473,3 +489,7 @@
 	\caption{}
 	\label{NN:fig:ForceControl_RehabResults}
 \end{figure*}
+
+
+
+\section{نتیجه‌گیری}
