@@ -9,7 +9,7 @@
 
 
 
-\section{کنترل رویداد-محور هم‌مکان با رویتگر}
+\section{کنترل رویدادمحور هم‌مکان با رویتگر}
 \label{NN:section:Co-locatedObsreverWithETC}
 
 توضیح درمورد هم‌مکان\LTRfootnote{\lr{Co-located}} بودن رویتگر با کنترل‌کننده و ارجاع به \cite{narayanan2018event}. این نکته جی‌پی‌تی هم جالب بود: مهم‌ترین نکته این است که موقعیت فیزیکی رویتگر، تعیین‌کننده قاعده تحریک آن نیست. موقعیت مکانی مشخص می‌کند که کدام سیگنال‌ها به‌صورت محلی در دسترس هستند و کدام‌یک باید از یک پیوند ارتباطی\LTRfootnote{\lr{communication link}} عبور کنند؛ اما معماری تحریک تعیین می‌کند که چه زمانی اندازه‌گیری‌ها، تخمین‌ها و فرمان‌های کنترلی به‌روزرسانی یا ارسال شوند.
@@ -77,20 +77,11 @@
 	\mathcal{E}^+ = 0, \quad  t=t_k. 
 	\label{NN:eq:es_reset}
 \end{equation}
-
-\begin{lemma} [\cite{sahoo2015neural}]
-	\label{NN:lemma:EDfuncAppr}
-فرض کنید \(f(x):\Omega \rightarrow \mathbb{R}^{n}\) تابعی هموار و به‌طور یکنواخت پیوسته در یک مجموعه فشرده برای تمام \(x \in \Omega \subset \mathbb{R}^{n}\) باشد. در این صورت، شبکه عصبی‌ای با تعداد کافی نورون در لایه پنهان وجود دارد که در آن تابع \(f(x)\) با استفاده از وزن‌های ثابت و تابع فعال‌سازی رویداد-محور، به صورت زیر تقریب زده می‌شود:
-\begin{equation}
-	f(x)=W\sigma(Vx_e)+\epsilon(x_e,\mathcal{E})
-\end{equation}
-که در آن \(W\) و \(V\) ماتریس‌های وزن شبکه عصبی هدف هستند، \(\sigma(\cdot)\) تابع فعال‌سازی کران‌دار است و \(\epsilon(x_e,\mathcal{E})\) خطای بازسازی شبکه عصبی رویداد-محور می‌باشد؛ همچنین \(x_e\) نشان‌دهنده آخرین حالت نمونه‌برداری‌شده بر اساس رویداد است که از طریق نگهدارنده مرتبه صفر حفظ شده است.
-\end{lemma}
-درواقع، لم \ref{NN:lemma:EDfuncAppr} به‌عنوان یک نتیجه ارزشمند از \textit{قضیه 1 }در مرجع \cite{sahoo2015neural} استخراج شده است. یادآوری می‌گردد که در قضیه \ref{NN:theorem:existence_u_star} ثابت شد که یک قانون کنترل 
+یادآوری می‌گردد که در قضیه \ref{NN:theorem:existence_u_star} ثابت شد که یک قانون کنترل 
 \(u^\ast\)
-وجود دارد که شرایط مسئله را برآورده می‌سازد. این قانون کنترلی برای پیکربندی از یک ورودی پیوسته استفاده می‌کند که در فصل قبلی بررسی شد. ادغام این موضوع با لم اخیر، این اجازه را می‌دهد که بجای بروزرسانی مقادیر سیگنال کنترلی به‌صورت پیوسته زمان، از نسخه رویداد-محور آن استفاده شود.  با این استدلال، می‌توان یک قانون کنترل رویداد-محور مبتنی بر شبکه عصبی چنان یافت که مطلوب مسئله همچنان ارضا گردد.
+وجود دارد که شرایط مسئله را برآورده می‌سازد. این قانون کنترلی برای پیکربندی از یک ورودی پیوسته استفاده می‌کند که در فصل قبلی بررسی شد. ادغام این موضوع با لم \ref{NN:lemma:EventDrivenFunctionsApproximation}، این اجازه را می‌دهد که بجای بروزرسانی مقادیر سیگنال کنترلی به‌صورت پیوسته زمان، از نسخه رویدادمحور آن استفاده شود.  با این استدلال، می‌توان یک قانون کنترل رویدادمحور مبتنی بر شبکه عصبی چنان یافت که مطلوب مسئله همچنان ارضا گردد.
 
-\subsection{کنترل رویداد-محور با قوانین یادگیری جهشی}
+\subsection{کنترل رویدادمحور با قوانین یادگیری جهشی}
 \label{NN:subsection:ETCControlAndLearningLaws}
 
 می‌توان قانون کنترل را در بازه گذر به‌فرم زیر انتخاب کرد:
@@ -102,7 +93,7 @@
 \end{equation}
 از آنجایی که آخرین ورودی ارسال‌شده در 
 \(t=t_k\)
-بروزرسانی می‌شود، قانون کنترل رویداد-محور \eqref{NN:eq:UETC} نیز به‌هنگام رویداد بروزرسانی می‌گردد. به‌منظور کاهش بار محاسباتی، برای بروزرسانی ماتریس‌های وزن شبکه عصبی نیز یک ساختار رویداد محور پیشنهاد می‌شود. این ساختار بایستی به‌گونه‌ای باشد که در بازه گذر ثابت بوده و صرفا برای لحظاتی که رویدادی اتفاق بیفتد، بطور خاص برای
+بروزرسانی می‌شود، قانون کنترل رویدادمحور \eqref{NN:eq:UETC} نیز به‌هنگام رویداد بروزرسانی می‌گردد. به‌منظور کاهش بار محاسباتی، برای بروزرسانی ماتریس‌های وزن شبکه عصبی نیز یک ساختار رویداد محور پیشنهاد می‌شود. این ساختار بایستی به‌گونه‌ای باشد که در بازه گذر ثابت بوده و صرفا برای لحظاتی که رویدادی اتفاق بیفتد، بطور خاص برای
 \(t=t_k\)،
 ماتریس‌های وزن شبکه را بروزرسانی کند. بنابراین از قوانین یادگیری زیر بجای \eqref{NN:eq:CtrlWeightsAdapt} استفاده می‌شود:
 \begin{subequations}
@@ -149,11 +140,7 @@
 \(0<\vartheta_{1}, \vartheta_{2}\)
 و
 \(0<\varrho_{1}, \varrho_{2}<1\)
-هستند. باتوجه به تعریف جدید ورودی کنترلی در \eqref{NN:eq:UETC}، دینامیک سطح لغزش نیازمند محاسبه مجدد است. معادله 
-\(\dot{r} = -L r + \Xi \tilde{u}\)
-با 
-\(\tilde{u} = \gamma(u-u^\ast)+(\gamma - I)u^\ast+\delta\)
-در فصل قبلی استخراج شد. با جایگذاری 
+هستند. باتوجه به تعریف جدید ورودی کنترلی در \eqref{NN:eq:UETC}، دینامیک سطح لغزش نیازمند محاسبه مجدد است. با جایگذاری 
 \(u
 =
 - \mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c \hat{r}_e)\big)\)
@@ -161,8 +148,8 @@
 \(u^\ast
 =
 - W_c \sigma(V_c \hat{r})
-- \epsilon(\hat{r})\)،
-دینامیک سطح لغزش به‌فرم زیر محاسبه می‌شود:
+- \epsilon(\hat{r})\)
+در \eqref{NN:eq:r_dot_compact_PI}، دینامیک سطح لغزش به‌فرم زیر محاسبه می‌شود:
 \begin{equation}
 	\dot{r} = - Lr + \Xi\Big(\gamma\mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c \hat{r})\big) - \gamma\mathrm{sat}_q\big(\hat{W}_c \sigma(\hat{V}_c \hat{r}_e)\big) + \nu_c\Big).
 	\label{NN:eq:r_hat_dot}
@@ -238,7 +225,7 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 
 \subsection{رویتگر عصبی-تطبیقی هم‌مکان با سنسور}
 \label{NN:subsection:ETCContObserverLearningLaws}
-از همان مدل ارائه‌شده در \eqref{NN:eq:ObsvModel} با قوانین یادگیری \eqref{NN:eq:ObsvWeightsAdapt} و \eqref{NN:eq:ObsvAdaptiveKappa} استفاده می‌شود. لازم به ذکر است که ورودی کنترلی پیوسته، به‌عنوان یکی از ورودی‌های شبکه عصبی رویتگر در فصل قبلی استفاده شد. تنها تفاوت ساختار رویتگر پیشنهادی این فصل در این است که از نسخه رویداد-محور
+از همان مدل ارائه‌شده در \eqref{NN:eq:ObsvModel} با قوانین یادگیری \eqref{NN:eq:ObsvWeightsAdapt} و \eqref{NN:eq:ObsvAdaptiveKappa} استفاده می‌شود. لازم به ذکر است که ورودی کنترلی پیوسته، به‌عنوان یکی از ورودی‌های شبکه عصبی رویتگر در فصل قبلی استفاده شد. تنها تفاوت ساختار رویتگر پیشنهادی این فصل در این است که از نسخه رویدادمحور
 \(u\)
 که از یک نگهدارنده مرتبه صفر عبور می‌کند، بجای ورودی پیوسته کنترلی استفاده می‌شود. بنابراین ورودی شبکه همان 
 \(x_o\)
@@ -805,7 +792,7 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 \end{proof}
 
 \begin{remark}
-	نکات \ref{NN:remark:learning_direction} الی \ref{NN:remark:num_neurons} برقرار هستند.
+	نکات \ref{NN:remark:learning_direction} الی \ref{NN:remark:num_neurons} برای ساختار رویدادمحور نیز برقرار هستند.
 \end{remark}
 
 \section{پدیده زنو} 
@@ -818,13 +805,13 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 	\begin{split}
 		\delta\tau_k
 		\geq&
-		\frac{1}{a_1}
+		\frac{1}{\sqrt{a_1}}
 		\ln\left(
-		1+\frac{a_1}{b_1}
+		1+\frac{\sqrt{a_1}}{\sqrt{b_1}}
 		\sigma_{tr,\min}
 		\right) > 0, \\
-		a_1 =& \sqrt{(\|L\| + \omega^\ast \Gamma_{s, max})^2 + (\omega^\ast\Gamma_{s, max} \|\Pi_{\Lambda}\|)^2 + (\|\Pi_{\Lambda}\| \|A_o\|)^2}>0, \\
-		b_1 =& \sqrt{(\omega^\ast \Gamma_{s, max} \hat{r}_{e, \max} + \bar{\psi} \nu_{c, k})^2 + (\|\Pi_{\Lambda}\|\|B\|\big( \tilde{W}_{o, \max} \bar{\sigma} + \bar{\nu}_o))^2}>0,
+		a_1 =& (\|L\| + \omega^\ast \Gamma_{s, max})^2 + (\omega^\ast\Gamma_{s, max} \|\Pi_{\Lambda}\|)^2 + (\|\Pi_{\Lambda}\| \|A_o\|)^2>0, \\
+		b_1 =& (\omega^\ast \Gamma_{s, max} \hat{r}_{e, \max} + \bar{\psi} \nu_{c, k})^2 + (\|\Pi_{\Lambda}\|\|B\|\big( \tilde{W}_{o, \max} \bar{\sigma} + \bar{\nu}_o))^2>0,
 	\end{split}
 	\label{NN:eq:Zeno_inter_event_time_1}
 	\end{equation}	که در آن 
@@ -915,8 +902,8 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 		\(b_1\)		در \eqref{NN:eq:Zeno_inter_event_time_1} و مقایسه آن با تعریف 
 		\(\mathcal{A}\)		و
 		\(\mathcal{B}\)		در \eqref{NN:eq:Zeno_A_B}، واضح است که 
-		\(\|\mathcal{A}\| = a_1\)		و
-		\(\|\mathcal{B}\| = b_1\)،		بنابراین، مطابق رابطه \eqref{NN:eq:Zeno_inter_event_time_bound_2}، کران پایین زمان بین دو رویداد متوالی برای تمام مقادیر $k=1,2,\ldots$، مثبت است و اثبات \eqref{NN:eq:Zeno_inter_event_time_1} به اتمام می‌رسد.
+		\(\|\mathcal{A}\| = \sqrt{a_1}\)		و
+		\(\|\mathcal{B}\| = \sqrt{b_1}\)،		بنابراین، مطابق رابطه \eqref{NN:eq:Zeno_inter_event_time_bound_2}، کران پایین زمان بین دو رویداد متوالی برای تمام مقادیر $k=1,2,\ldots$، مثبت است و اثبات \eqref{NN:eq:Zeno_inter_event_time_1} به اتمام می‌رسد.
 \end{proof}
 
 \section{شبیه‌سازی} 
