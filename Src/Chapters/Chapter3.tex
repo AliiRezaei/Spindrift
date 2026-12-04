@@ -1,4 +1,6 @@
-\chapter{روش پیشنهادی}
+\chapter{کنترل پیوسته}
+
+\section{مقدمه}
 
 \section{فرمول‌بندی مسئله}
 \label{NN:section:ProblemFormulation}
@@ -10,18 +12,7 @@
 	\end{split}
 	\label{NN:eq:SysDynGeneral}
 \end{equation}
-که در آن \( \xi \in \mathbb{R}^n \)، \( u_f \in \mathbb{R}^p \)، و \( y \in \mathbb{R}^p \) به‌ترتیب بیانگر حالت‌ها، ورودی معیوب و خروجی اندازه‌گیری‌شده هستند. تابع \( \mathrm{sat}(\cdot) \) بیانگر اشباع عملگر است که سیگنال کنترلی قابل اعمال را محدود می‌کند. همچنین، \( f(\cdot) : \mathbb{R}^n \times \mathbb{R}^p \rightarrow \mathbb{R}^n \) و \( h(\cdot) : \mathbb{R}^n \rightarrow \mathbb{R}^p \) توابع غیرخطی هموار ناشناخته و برداری هستند. با توجه به اینکه عملگرها در معرض عیب قرار دارند، سیگنال اعمال‌شده به ورودی فرایند به‌صورت زیر است:
-\begin{equation}
-	u_f = \gamma u + \delta,
-	\label{NN:eq:FaultModel}
-\end{equation}
-که در آن \(u\in \mathbb{R}^p\) خروجی کنترل‌کننده، \( \gamma = \mathrm{diag}(\gamma_i) \) با \( \gamma_i \in (0,1] \) بیانگر ضرایب کاهش اثربخشی\LTRfootnote{\lr{Loss of effectiveness}} عملگرها، و
-\( \delta = [\delta_i] \in \mathbb{R}^p \) بیانگر یک سیگنال  جمع‌شونده ناشناخته است که فرض می‌شود کران‌دار باشد. همچنین، \( \gamma \) و \( \delta \) ممکن است وابسته به زمان یا حالت باشند و \( \delta \) می‌تواند اغتشاشات ورودی سازگار\LTRfootnote{\lr{Matched Input Disturbances}} را نیز شامل شود. به دلیل محدودیت عملگرها، هر ورودی کنترلی \( u_i \)، مشمول یک قید اشباع نامتقارن به‌صورت زیر است:
-\begin{equation}
-	\mathrm{sat}(u_i) = \min (\max(u_i, u_{i_{min}}), u_{i_{max}})
-	\label{NN:eq:sat_ui}
-\end{equation}
-که در آن \( u_{i_{max}} \) و \( u_{i_{min}} \) به‌ترتیب بیشینه و کمینه تلاش کنترلی مجاز را نشان می‌دهند. اهداف کنترلی عبارت‌اند از طراحی قانون کنترل \(u\) به‌گونه‌ای که: الف) خروجی سیستم \(y\) مسیر مطلوب \(y_d\) را دنبال کند. ب) اثر اشباع به‌طور مؤثر جبران شود. ج) عیب عملگرها تا حد امکان جبران شوند. د) تمامی سیگنال‌های موجود در سیستم حلقه‌بسته کران‌داری نهایی یکنواخت\LTRfootnote{\lr{Uniform Ultimate Bounded (UUB)}} داشته باشند. یک نکته حائز اهمیت اینکه، اشباع عملگر عموما مانع پایدارسازی سراسری \eqref{NN:eq:SysDynGeneral} می‌شود. این موضوع در \cite{esfandiari2014adaptive} نادیده گرفته شده است، در حالی که \cite{wen2011robust} یک فرض محافظه‌کارانه پایداری ورودی-به-حالت\LTRfootnote{\lr{Input-to-State Stability}} را تحمیل می‌کند. نتایج کران‌داری نیمه‌سراسری در \cite{chen2011adaptive,li2020adaptive} ارائه شده‌اند و نواحی پایداری برای سیستم‌های خطی اشباع‌شده در \cite{tarbouriech2011stability} بررسی شده‌اند. در اینجا، صرفا فرض می‌کنیم که شرایط اولیه و مسیرهای مطلوب به‌گونه‌ای انتخاب شده‌اند که کنترل‌پذیری در حضور اشباع حفظ شود.
+که در آن \( \xi \in \mathbb{R}^n \)، \( u_f \in \mathbb{R}^p \)، و \( y \in \mathbb{R}^p \) به‌ترتیب بیانگر حالت‌ها، ورودی معیوب و خروجی اندازه‌گیری‌شده هستند. تابع \( \mathrm{sat}(\cdot) \) بیانگر اشباع عملگر است که سیگنال کنترلی قابل اعمال را محدود می‌کند. همچنین، \( f(\cdot) : \mathbb{R}^n \times \mathbb{R}^p \rightarrow \mathbb{R}^n \) و \( h(\cdot) : \mathbb{R}^n \rightarrow \mathbb{R}^p \) توابع غیرخطی هموار ناشناخته و برداری هستند. اهداف کنترلی عبارت‌اند از طراحی قانون کنترل \(u\) به‌گونه‌ای که: الف) خروجی سیستم \(y\) مسیر مطلوب \(y_d\) را دنبال کند. ب) اثر اشباع به‌طور مؤثر جبران شود. ج) عیب عملگرها تا حد امکان جبران شوند. د) تمامی سیگنال‌های موجود در سیستم حلقه‌بسته کران‌داری نهایی یکنواخت\LTRfootnote{\lr{Uniform Ultimate Bounded (UUB)}} داشته باشند. یک نکته حائز اهمیت اینکه، اشباع عملگر عموما مانع پایدارسازی سراسری \eqref{NN:eq:SysDynGeneral} می‌شود. این موضوع در \cite{esfandiari2014adaptive} نادیده گرفته شده است، در حالی که \cite{wen2011robust} یک فرض محافظه‌کارانه پایداری ورودی-به-حالت\LTRfootnote{\lr{Input-to-State Stability}} را تحمیل می‌کند. نتایج کران‌داری نیمه‌سراسری در \cite{chen2011adaptive,li2020adaptive} ارائه شده‌اند و نواحی پایداری برای سیستم‌های خطی اشباع‌شده در \cite{tarbouriech2011stability} بررسی شده‌اند. در اینجا، صرفا فرض می‌کنیم که شرایط اولیه و مسیرهای مطلوب به‌گونه‌ای انتخاب شده‌اند که کنترل‌پذیری در حضور اشباع حفظ شود.
 
 \begin{asum}
 	\label{NN:assumption:diffeomorphism}
@@ -86,65 +77,8 @@ C_i = [1, 0, \ldots, 0]^T
 	\label{NN:assumption:ZeroDynStability}
 \end{asum}
 
-\begin{lemma}
-	\label{NN:lemma:SmoothnessOfSat}
-	برای هر $q>0$، رابطه زیر را در نظر بگیرید:
-	\begin{equation}
-		\mathrm{sat}_q(x)=\frac{x}{(1+|x|^q)^{1/q}},\qquad x\in\mathbb{R}.
-		\label{NN:eq:sat_q}
-	\end{equation}
-	آنگاه $\mathrm{sat}_q$ حداقل از کلاس \(\mathcal{C}^1\) است. افزون بر این، هنگامی که \(q\) یک عدد صحیح زوج باشد، از کلاس \(\mathcal{C}^{\infty}\) است؛ هنگامی که \(q\) یک عدد صحیح فرد باشد، از کلاس \(\mathcal{C}^{q}\setminus \mathcal{C}^{q+1}\) است؛ و هنگامی که \(q\) عدد صحیح نباشد، از کلاس \(\mathcal{C}^{\lfloor q\rfloor+1}\setminus\mathcal{C}^{\lfloor q\rfloor+2}\) است.
-\end{lemma}
 
-\begin{proof}
-	این تابع روی \(\mathbb{R}\setminus\{0\}\) هموار\LTRfootnote{\lr{Smooth}} است. بنابراین، مشتق‌پذیری تنها در مبدأ با مشکل مواجه می‌شود. برای \(x\) نزدیک به صفر،
-	\[
-	\mathrm{sat}_q(x)=x-\frac1q x^{q+1}+O(x^{2q+1}).
-	\]
-	ازاین‌رو، $\mathrm{sat}_q(x)=x-\frac1q \varphi(x)+R(x)$ با $\varphi(x)=x|x|^q$ و $R(x)=O(|x|^{2q+1})$. همواری $\mathrm{sat}_q$ با همواری $\varphi$ یکسان است، زیرا جمله \(x\) از کلاس \(\mathcal{C}^{\infty}\) است و \(R\) تنها جملات مرتبه‌بالا را اضافه می‌کند که بر بیشترین درجه همواری حاصل‌شده تأثیری ندارند. تحلیل $\varphi(x)=x|x|^q$ به نتایج زیر منجر می‌شود:
-	
-	اگر \(q = 2m\) برای یک عدد صحیح \(m \geq 1\) باشد، آنگاه $\varphi(x)=x^{2m+1}$ که یک تابع تحلیلی و بی‌نهایت مشتق‌پذیر است. بنابراین، \(\varphi(x) \in \mathcal{C}^{\infty}\).
-	
-	اگر \(q = 2m+1\) برای یک عدد صحیح \(m \geq 0\) باشد، آنگاه $\varphi(x)=x^{2m+2}\mathrm{sign}(x)$، مشتق مرتبه \((2m+1)\)-ام آن پیوسته است، اما مشتق مرتبه \((2m+2)\)-ام در \(0\) دچار پرش می‌شود. بنابراین، $\varphi\in \mathcal{C}^{q}\setminus \mathcal{C}^{q+1}$.
-	
-	برای \(q\) غیرصحیح، \(n=\lfloor q\rfloor\) را در نظر بگیرید. در این صورت، $\varphi(x)=\mathrm{sign}(x)|x|^{q+1}$ با \(q+1=n+1+\varepsilon\)، \(\varepsilon\in(0,1)\) است. مشتق مرتبه \((n+1)\)-ام پیوسته است، در حالی که مشتق مرتبه \((n+2)\)-ام واگرا می‌شود؛ بنابراین، $\varphi\in \mathcal{C}^{\lfloor q\rfloor+1}\setminus\mathcal{C}^{\lfloor q\rfloor+2}$.
-\end{proof}
 
-\begin{proposition}
-	\label{NN:proposition:ConvergenceToHardSat}
-	برای هر \(x\in\mathbb{R}\)، تساوی زیر برقرار است:
-	\[
-	\lim_{q\to\infty} \mathrm{sat}_q(x) = \mathrm{sat}(x) := \min(\max(x,-1),1).
-	\]
-\end{proposition}
-
-\begin{proof}
-	این نتیجه مستقیما از تعریف $\mathrm{sat}_q$ در \eqref{NN:eq:sat_q} و گرفتن حد هنگامی که \(q\to\infty\) به دست می‌آید.
-\end{proof}
-
-\begin{proposition}
-	\label{NN:proposition:dsatq}
-	برای هر \(x\in\mathbb{R}\)، تساوی زیر قابل استنباط است:
-	\[
-	\frac{d}{dx}\mathrm{sat}_q(x) = \big( 1 + \left|x\right|^q \big)^{-\frac{q+1}{q}}.
-	\]
-	در نتیجه، برای هر \(x\in\mathbb{R}\) ناتساوی \(0 < \frac{d}{dx}\mathrm{sat}_q(x) \le 1\) برقرار است.
-\end{proposition}
-\begin{proof}
-	این نتیجه از مشتق‌گیری مستقیم \eqref{NN:eq:sat_q} نسبت به \(x\) حاصل می‌شود.
-\end{proof}
-
-\begin{proposition}
-	\label{NN:proposition:Lipsatq}
-	برای هر \(x_1,x_2\in\mathbb{R}\)، ثابت \(c\) بین \(x_1\) و \(x_2\) وجود دارد به‌گونه‌ای که
-	\[
-	\mathrm{sat}_q(x_1)-\mathrm{sat}_q(x_2) = \bigl(1+|c|^q\bigr)^{-\frac{q+1}{q}}\,(x_1-x_2).
-	\]
-	در نتیجه، \(|\mathrm{sat}_q(x_1)-\mathrm{sat}_q(x_2)|\leq |x_1-x_2|\)، یعنی $\mathrm{sat}_q$ دارای خاصیت \lr{Lipschitz-1} است.
-\end{proposition}
-\begin{proof}
-	این نتیجه با اعمال قضیه مقدار میانگین \cite{khalil2002nonlinear} بر روی \(\mathrm{sat}_q\) و استفاده از گزاره \ref{NN:proposition:dsatq} حاصل می‌شود.
-\end{proof}
 
 \section{طرح کنترلی پیشنهادی}
 \label{NN:section:ControllerDesign}
@@ -159,7 +93,57 @@ C_i = [1, 0, \ldots, 0]^T
 
 \subsection{جبران اشباع}
 \label{NN:subsection:SaturationCompensation}
-از آنجا که ورودی کنترلی پیاده‌سازی‌شده تحت قید اشباع نامتقارن \eqref{NN:eq:sat_ui} قرار دارد، این محدودیت باید به‌طور صریح در طراحی کنترل وارد شود. در نظر بگیرید:
+از آنجا که ورودی کنترلی پیاده‌سازی‌شده تحت قید اشباع نامتقارن \eqref{NN:eq:sat_ui} قرار دارد، این محدودیت باید به‌طور صریح در طراحی کنترل وارد شود. 
+\begin{lemma}
+	\label{NN:lemma:SmoothnessOfSat}
+	برای هر $q>0$، رابطه زیر را در نظر بگیرید:
+	\begin{equation}
+		\mathrm{sat}_q(x)=\frac{x}{(1+|x|^q)^{1/q}},\qquad x\in\mathbb{R}.
+		\label{NN:eq:sat_q}
+	\end{equation}
+	آنگاه $\mathrm{sat}_q$ حداقل از کلاس \(\mathcal{C}^1\) است. افزون بر این، هنگامی که \(q\) یک عدد صحیح زوج باشد، از کلاس \(\mathcal{C}^{\infty}\) است؛ هنگامی که \(q\) یک عدد صحیح فرد باشد، از کلاس \(\mathcal{C}^{q}\setminus \mathcal{C}^{q+1}\) است؛ و هنگامی که \(q\) عدد صحیح نباشد، از کلاس \(\mathcal{C}^{\lfloor q\rfloor+1}\setminus\mathcal{C}^{\lfloor q\rfloor+2}\) است.
+\end{lemma}
+
+\begin{proof}
+	این تابع روی \(\mathbb{R}\setminus\{0\}\) هموار\LTRfootnote{\lr{Smooth}} است. بنابراین، مشتق‌پذیری تنها در مبدأ با مشکل مواجه می‌شود. برای \(x\) نزدیک به صفر می‌توان نوشت:
+	\begin{equation}
+		\mathrm{sat}_q(x)=x-\frac1q x^{q+1}+O(x^{2q+1}).
+	\end{equation}
+	ازاین‌رو، $\mathrm{sat}_q(x)=x-\frac1q \varphi(x)+R(x)$ با $\varphi(x)=x|x|^q$ و $R(x)=O(|x|^{2q+1})$. همواری $\mathrm{sat}_q$ با همواری $\varphi$ یکسان است، زیرا جمله \(x\) از کلاس \(\mathcal{C}^{\infty}\) است و \(R\) تنها جملات مرتبه‌بالا را اضافه می‌کند که بر بیشترین درجه همواری حاصل‌شده تأثیری ندارند. تحلیل $\varphi(x)=x|x|^q$ به نتایج زیر منجر می‌شود:
+	
+	اگر \(q = 2m\) برای یک عدد صحیح \(m \geq 1\) باشد، آنگاه $\varphi(x)=x^{2m+1}$ که یک تابع تحلیلی و بی‌نهایت مشتق‌پذیر است. بنابراین، \(\varphi(x) \in \mathcal{C}^{\infty}\).
+	
+	اگر \(q = 2m+1\) برای یک عدد صحیح \(m \geq 0\) باشد، آنگاه $\varphi(x)=x^{2m+2}\mathrm{sign}(x)$، مشتق مرتبه \((2m+1)\)-ام آن پیوسته است، اما مشتق مرتبه \((2m+2)\)-ام در \(0\) دچار پرش می‌شود. بنابراین، $\varphi\in \mathcal{C}^{q}\setminus \mathcal{C}^{q+1}$.
+	
+	برای \(q\) غیرصحیح، \(n=\lfloor q\rfloor\) را در نظر بگیرید. در این صورت، $\varphi(x)=\mathrm{sign}(x)|x|^{q+1}$ با \(q+1=n+1+\varepsilon\)، \(\varepsilon\in(0,1)\) است. مشتق مرتبه \((n+1)\)-ام پیوسته است، در حالی که مشتق مرتبه \((n+2)\)-ام واگرا می‌شود؛ بنابراین، $\varphi\in \mathcal{C}^{\lfloor q\rfloor+1}\setminus\mathcal{C}^{\lfloor q\rfloor+2}$.
+\end{proof}
+\begin{proposition}
+	\label{NN:proposition:ConvergenceToHardSat}
+	برای هر \(x\in\mathbb{R}\)، تساوی زیر برقرار است:
+	\[
+	\lim_{q\to\infty} \mathrm{sat}_q(x) = \mathrm{sat}(x) := \min(\max(x,-1),1).
+	\]
+\end{proposition}
+
+\begin{proof}
+	این نتیجه مستقیما از تعریف $\mathrm{sat}_q$ در \eqref{NN:eq:sat_q} و گرفتن حد هنگامی که \(q\to\infty\) به دست می‌آید که نشان می‌دهد تابع پیشنهادی 
+	\(\mathrm{sat}_q(\cdot)\)
+	می‌تواند با دقت مناسبی 
+	\(\mathrm{sat}(\cdot)\)
+	را تقریب بزند.
+\end{proof}
+\begin{figure*}[!t]
+	\centering
+	\subfloat[تقریب اشباع $\mathrm{sat}_q(x)$]
+	{\includegraphics[width=0.33\textwidth,height=0.16\textwidth]{../Figs/Chp3/Fig_Sim_Sat_q.pdf}}\hfill
+	\subfloat[مشتق اول $\mathrm{sat}_q(x)$]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp3/Fig_Sim_dSat_q.pdf}}\hfill
+	\subfloat[مشتق دوم $\mathrm{sat}_q(x)$]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp3/Fig_Sim_ddSat_q.pdf}}\hfill
+	\caption{پروفایل‌های تقریب هموار اشباع پیشنهادی برای یک اشباع نامتقارن با $x_{\min}=-2$ و $x_{\max}=4$ تحت مقادیر مختلف \(q\): (آ) $\mathrm{sat}_q(x)$، (ب) مشتق اول آن، و (ج) مشتق دوم آن.}
+	\label{NN:fig:Sat_q}
+\end{figure*}
+اکنون در نظر بگیرید:
 \begin{equation}
 	\begin{split}
 		\Delta u_i &\triangleq u_i - \mathrm{sat}_q(u_i), \quad i=1,2,\ldots,p, \\
@@ -167,7 +151,7 @@ C_i = [1, 0, \ldots, 0]^T
 	\end{split}
 	\label{NN:eq:sat_redef}
 \end{equation}
-که در آن \(\bar{m}_i = \tfrac{u_{i_{max}}+u_{i_{min}}}{2}\)، و \(\ubar{m}_i = \tfrac{u_{i_{max}}-u_{i_{min}}}{2}\) است. از \eqref{NN:eq:sat_redef} به‌وضوح مشخص است که $\Delta u_i$ بیانگر بخشی از ورودی کنترلی است که به دلیل اشباع عملگر نمی‌تواند به فرایند اعمال شود.
+که در آن \(\bar{m}_i = (u_{i, \max}+u_{i, \min})/2\)، و \(\ubar{m}_i = (u_{i, \max}-u_{i, \min})/2\) است. از \eqref{NN:eq:sat_redef} به‌وضوح مشخص است که $\Delta u_i$ بیانگر بخشی از ورودی کنترلی است که به دلیل اشباع عملگر نمی‌تواند به فرایند اعمال شود.
 برای جبران اثرات نامطلوب اشباع، یک سیستم کمکی به‌صورت زیر معرفی می‌شود:
 \begin{equation}
 	\dot{\varsigma}_i = K_i \varsigma_i + \mathcal{L}_i \Delta u_i,
@@ -192,23 +176,9 @@ C_i = [1, 0, \ldots, 0]^T
 	\quad i=1,2,\ldots,p,
 	\label{NN:eq:TrackingErrorModFiltered}
 \end{equation}
-که در آن \(\Lambda_i=[\lambda_{i1},\ldots,\lambda_{i(\rho_i-1)}]^T\) با \( \lambda_{ij}>0 \) به‌گونه‌ای انتخاب می‌شوند که چندجمله‌ای \(s^{\rho_i-1} + \lambda_{i(\rho_i-1)}s^{\rho_i-2} + \cdots + \lambda_{i1}\) برای \(j=1,\ldots,\rho_i-1\) هرویتز باشد. در نتیجه، هرگاه \(r_i\to0\)، آنگاه $\tilde{e}_i\to0$.
-
-ظاهرا، زیرسیستم \eqref{NN:eq:ax} نشان می‌دهد که \(\varsigma\) حاصل کانولوشن یک جمله نمایی با \(\Delta u\) است
+که در آن \(\Lambda_i=[\lambda_{i1},\ldots,\lambda_{i(\rho_i-1)}]^T\) با \( \lambda_{ij}>0 \) به‌گونه‌ای انتخاب می‌شوند که چندجمله‌ای \(s^{\rho_i-1} + \lambda_{i(\rho_i-1)}s^{\rho_i-2} + \cdots + \lambda_{i1}\) برای \(j=1,\ldots,\rho_i-1\) هرویتز باشد. زیرسیستم \eqref{NN:eq:ax} نشان می‌دهد که \(\varsigma\) حاصل کانولوشن یک جمله نمایی با \(\Delta u\) است
 و اگر و تنها اگر \(\Delta u\) به صفر میل کند، به صفر همگرا می‌شود. همچنین می‌توان بررسی کرد که به محض غیرصفر شدن \(\Delta u\) (وقوع اشباع)، حالت‌های کمکی
 غیرصفر خواهند شد. برخلاف \cite{esfandiari2014adaptive}، که پس از معرفی سیستم کمکی \eqref{NN:eq:ax} و خطای ردیابی اصلاح‌شده \eqref{NN:eq:TrackingErrorModFiltered}، اشباع را از طراحی کنترل حذف می‌کند، رویکرد ما اثر اشباع را در سراسر فرایند طراحی حفظ می‌کند. تابع اشباع در نقاط گوشه خود مشتق‌پذیر نیست و این موضوع چالشی برای تحلیل و سازگارسازی ایجاد می‌کند. برای غلبه بر این مسئله، با استفاده از لم \ref{NN:lemma:SmoothnessOfSat}، از یک تقریب هموار برای تابع اشباع استفاده می‌کنیم. این تقریب به تابع اشباع واقعی به‌طور دلخواه نزدیک است و به‌صورت پیوسته مشتق‌پذیر است. بر این اساس، در ادامه مقاله، تابع \(\mathrm{sat}(.)\) با تقریب هموار آن، یعنی \(\mathrm{sat}_q(.)\)، جایگزین می‌شود. شکل \ref{NN:fig:Sat_q} تقریب یک تابع اشباع نامتقارن را برای چندین مقدار از پارامتر هموارسازی \(q\) نشان می‌دهد. با افزایش \(q\)، تابع \(\mathrm{sat}_q(x)\) به \(\mathrm{sat}(x)\) نزدیک می‌شود، در حالی که همچنان هموار و مشتق‌پذیر باقی می‌ماند.
-
-\begin{figure*}[htbp]
-	\centering
-	\subfloat[تقریب اشباع $\mathrm{sat}_q(x)$]
-	{\includegraphics[width=0.33\textwidth,height=0.16\textwidth]{../Figs/Chp3/Fig_Sim_Sat_q.pdf}}\hfill
-	\subfloat[مشتق اول $\mathrm{sat}_q(x)$]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp3/Fig_Sim_dSat_q.pdf}}\hfill
-	\subfloat[مشتق دوم $\mathrm{sat}_q(x)$]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp3/Fig_Sim_ddSat_q.pdf}}\hfill
-	\caption{پروفایل‌های تقریب هموار اشباع پیشنهادی برای یک اشباع نامتقارن با $x_{\min}=-2$ و $x_{\max}=4$ تحت مقادیر مختلف \(q\): (آ) $\mathrm{sat}_q(x)$، (ب) مشتق اول آن، و (ج) مشتق دوم آن.}
-	\label{NN:fig:Sat_q}
-\end{figure*}
 
 \subsection{قانون کنترل ایده‌آل}
 \label{NN:subsection:IdealControlLaw}
@@ -241,6 +211,30 @@ C_i = [1, 0, \ldots, 0]^T
 	l_i r_i .
 	\label{NN:eq:Yid}
 \end{equation}
+قبل از بررسی وجود قانون کنترل ایده‌آل، چند گزاره مفید از لم \ref{NN:lemma:SmoothnessOfSat} ارائه می‌گردد.
+\begin{proposition}
+	\label{NN:proposition:dsatq}
+	برای هر \(x\in\mathbb{R}\)، تساوی زیر قابل استنباط است:
+	\begin{equation}
+		\frac{d}{dx}\mathrm{sat}_q(x) = \big( 1 + \left|x\right|^q \big)^{-\frac{q+1}{q}}.
+	\end{equation}
+	در نتیجه، برای هر \(x\in\mathbb{R}\) ناتساوی \(0 < \frac{d}{dx}\mathrm{sat}_q(x) \le 1\) برقرار است.
+\end{proposition}
+\begin{proof}
+	این نتیجه از مشتق‌گیری مستقیم \eqref{NN:eq:sat_q} نسبت به \(x\) حاصل می‌شود.
+\end{proof}
+
+\begin{proposition}
+	\label{NN:proposition:Lipsatq}
+	برای هر \(x_1,x_2\in\mathbb{R}\)، ثابت \(c\) بین \(x_1\) و \(x_2\) وجود دارد به‌گونه‌ای که
+	\begin{equation}
+		\mathrm{sat}_q(x_1)-\mathrm{sat}_q(x_2) = \bigl(1+|c|^q\bigr)^{-\frac{q+1}{q}}\,(x_1-x_2).
+	\end{equation}
+	در نتیجه، \(|\mathrm{sat}_q(x_1)-\mathrm{sat}_q(x_2)|\leq |x_1-x_2|\)، یعنی $\mathrm{sat}_q$ دارای خاصیت \lr{Lipschitz-1} است.
+\end{proposition}
+\begin{proof}
+	این نتیجه با اعمال قضیه مقدار میانگین بر روی \(\mathrm{sat}_q\) و استفاده از گزاره \ref{NN:proposition:dsatq} حاصل می‌شود.
+\end{proof}
 
 \begin{theorem}
 	\label{NN:theorem:existence_u_star}
@@ -368,7 +362,9 @@ C_i = [1, 0, \ldots, 0]^T
 	\end{split}
 	\label{NN:eq:CtrlWeightsAdapt}
 \end{equation}
-ثابت‌های \(\vartheta_1,\vartheta_2>0\) و \(\varrho_1,\varrho_2>0\)، به‌ترتیب نرخ‌های یادگیری و ضرایب میرایی شبکه کنترل کننده را نشان می‌دهند. علاوه بر این، \(\ubar{M}=\mathrm{diag}(\ubar{m}_i)\)، \(\bar{m}=[\bar{m}_i]\in\mathbb{R}^{p}\) و ثابت‌های \(\bar{m}_i\) و \(\ubar{m}_i\) در \eqref{NN:eq:sat_redef} تعریف شده‌اند، و \(\mathcal{U}\) یک ماتریس قطری است که مؤلفه‌های آن در \eqref{NN:eq:PartialDeltaU_i} داده شده‌اند. با در نظر گرفتن \eqref{NN:eq:r_dot_compact_PI} و جایگذاری قانون کنترل عصبی-تطبیقی
+ثابت‌های \(\vartheta_1,\vartheta_2>0\) و \(\varrho_1,\varrho_2>0\)، به‌ترتیب نرخ‌های یادگیری و ضرایب میرایی شبکه کنترل کننده را نشان می‌دهند. علاوه بر این، \(\ubar{M}=\mathrm{diag}(\ubar{m}_i)\)، \(\bar{m}=[\bar{m}_i]\in\mathbb{R}^{p}\) و ثابت‌های \(\bar{m}_i\) و \(\ubar{m}_i\) در \eqref{NN:eq:sat_redef} تعریف شده‌اند، و 
+\(\mathcal{U}=[\frac{\partial \Delta u_i}{\partial u_i}]\)
+ یک ماتریس قطری است که مؤلفه‌های آن در \eqref{NN:eq:PartialDeltaU_i} داده شده‌اند. با در نظر گرفتن \eqref{NN:eq:r_dot_compact_PI} و جایگذاری قانون کنترل عصبی-تطبیقی
 \eqref{NN:eq:UNN} به همراه قانون کنترل ایده‌آل \eqref{NN:eq:UastNN}، دینامیک سطح لغزش را می‌توان به‌صورت زیر بازنویسی کرد:
 \begin{equation}
 	\dot{r} = -L r + \Xi\big(\gamma\mu\tilde{W}_c \sigma(\hat{V}_c x_{c}) + \nu_c \big),
@@ -810,3 +806,6 @@ W_o \big(
 		\hline
 	\end{tabular}
 \end{table}
+
+
+\section{نتیجه‌گیری}
