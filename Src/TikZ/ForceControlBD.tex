@@ -1,0 +1,85 @@
+\begin{figure}[!t]
+	\centering
+	\resizebox{\textwidth}{!}{
+		\begin{tikzpicture}[
+			>=Stealth,
+			thick,
+			block/.style={
+				draw,
+				rectangle,
+				rounded corners=2pt,
+				minimum height=1.25cm,
+				minimum width=2.7cm,
+				align=center,
+				font=\small
+			},
+			sum/.style={
+				draw,
+				circle,
+				minimum size=8mm,
+				inner sep=0pt
+			},
+			signal/.style={->, thick},
+			feedback/.style={->, thick, dashed}
+			]
+			
+			% Main blocks
+			\node[sum] (sum) at (0,0) {};
+			
+			\node[block] (admittance) at (2.9,0) {
+				\lr{Admittance} \\
+				\lr{Controller}
+			};
+			
+			\node[block] (position) at (6.3,0) {
+				\lr{Position} \\
+				\lr{Controller}
+			};
+			
+			\node[block] (robot) at (9.4,0) {
+				\lr{Robot}
+			};
+			
+			\node[block] (environment) at (12.4,0) {
+				\lr{Human} \\
+				\lr{/Environment}
+			};
+			
+			% Force reference
+			\node[left=1.1cm of sum] (Fd) {$F_d$};
+			\draw[signal] (Fd) -- (sum.west);
+			
+			% Summation signs
+			\node at (-0.55,0.25) {$+$};
+			\node at (-0.25,-0.55) {$-$};
+			
+			% Forward path
+			\draw[signal] (sum.east) --
+			node[above] {$e_f$} (admittance.west);
+			
+			\draw[signal] (admittance.east) --
+			node[above] {$x_r$} (position.west);
+			
+			\draw[signal] (position.east) --
+			node[above] {$u_c$} (robot.west);
+			
+			\draw[signal] (robot.east) --
+			node[above] {\lr{Motion}} (environment.west);
+			
+			% Force sensor
+			\node[block, minimum width=2.7cm, below=1.65cm of environment] (sensor) {
+				\lr{Force Sensor}
+			};
+			
+			% Measured interaction force
+			\draw[feedback] (environment.south) --
+			node[right, font=\small] {$F_e$} (sensor.north);
+			
+			% Feedback path
+			\draw[feedback] (sensor.west) -| (sum.south);
+			
+		\end{tikzpicture}
+	}
+	\caption{ساختار کلی کنترل ادمیتانس برای تنظیم نیروی برهم‌کنش ربات با محیط}
+	\label{NN:fig:ForceControl_BlockDiagram}
+\end{figure}

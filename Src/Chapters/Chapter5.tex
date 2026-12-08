@@ -1,8 +1,9 @@
 \chapter{پیاده‌سازی}
+\label{NN:chapter:Implementation}
 
 \section{مقدمه} 
 \label{NN:section:ExperimentalResults}
-ساختار آزمایش در سه لایه سلسله‌مراتبی\lr{---}سیستم فیزیکی، سخت‌افزار و نرم‌افزار\lr{---}سازمان‌دهی شده است که در شکل \ref{NN:fig:LayeredPHS} نشان داده شده است. در لایه سیستم فیزیکی، ربات توانبخشی مچ دست\LTRfootnote{\lr{ٌWrist Rehabilitation Robot (WRR)}} به‌عنوان فرایند تحت کنترل مورد استفاده قرار می‌گیرد. \lr{WRR} یک سامانه توانبخشی مچ دست با سه درجه آزادی رول-پیچ-یاو است که سه مفصل دورانی متعامد آن توسط موتورهای جریان مستقیم بدون جاروبک\LTRfootnote{\lr{Brush-less Direct Current (BLDC)}} با محرک پولی\lr{--}تسمه به حرکت درمی‌آیند. لایه سخت‌افزار شامل عملگرهای \lr{BLDC}، درایورهای موتور، حسگرها و یک واحد میکروکنترلر نهفته است که چارچوب \lr{micro-ROS} را در کنار یک الگوریتم کنترل میدان‌محور\LTRfootnote{\lr{Field-oriented Control (FOC)}} اجرا می‌کند. درایورهای موتور، سیگنال‌های کلیدزنی\LTRfootnote{\lr{Switching}} را بر اساس فرمان‌های دریافتی از میکروکنترلر تولید می‌کنند، در حالی که حسگرها موقعیت مفاصل و جریان‌های موتور را اندازه‌گیری کرده و آن‌ها را به میکروکنترلر ارسال می‌کنند. پشته \lr{micro-ROS} ارتباط بلادرنگ میان میکروکنترلر و رابط سطح بالاتر \lr{ROS2} را فراهم می‌کند. در لایه نرم‌افزار، طرح کنترلی پیشنهادی در \lr{MATLAB/Simulink} پیاده‌سازی شده است. از طریق رابط \lr{ROS2}، فرمان‌های گشتاور به میکروکنترلر ارسال شده و داده‌های اندازه‌گیری‌شده حسگرها به \lr{Simulink} بازگردانده می‌شوند. این چارچوب حلقه‌بسته دوسویه، اعتبارسنجی تجربی بلادرنگ طرح کنترلی پیشنهادی را امکان‌پذیر می‌سازد \RTLfootnote{جزئیات پیاده‌سازی به‌صورت متن‌باز در \href{https://github.com/AliiRezaei/Panik}{\lr{https://github.com/AliiRezaei/Panik}} موجود است.}.
+ساختار آزمایش در سه لایه سلسله‌مراتبی\lr{---}سیستم فیزیکی، سخت‌افزار و نرم‌افزار\lr{---}سازمان‌دهی شده است که در شکل \ref{NN:fig:LayeredPHS} نشان داده شده است. در لایه سیستم فیزیکی، ربات توانبخشی مچ دست\LTRfootnote{\lr{ٌWrist Rehabilitation Robot (WRR)}} به‌عنوان فرایند تحت کنترل مورد استفاده قرار می‌گیرد. \lr{WRR} یک سیستم توانبخشی مچ دست با سه درجه آزادی رول-پیچ-یاو است که سه مفصل دورانی متعامد آن توسط موتورهای جریان مستقیم بدون جاروبک\LTRfootnote{\lr{Brush-less Direct Current (BLDC)}} با محرک پولی\lr{--}تسمه به حرکت درمی‌آیند. لایه سخت‌افزار شامل عملگرهای \lr{BLDC}، درایورهای موتور، حسگرها و یک واحد میکروکنترلر نهفته است که چارچوب \lr{micro-ROS} را در کنار یک الگوریتم کنترل میدان‌محور\LTRfootnote{\lr{Field-oriented Control (FOC)}} اجرا می‌کند. درایورهای موتور، سیگنال‌های کلیدزنی\LTRfootnote{\lr{Switching}} را بر اساس فرمان‌های دریافتی از میکروکنترلر تولید می‌کنند، در حالی که حسگرها موقعیت مفاصل و جریان‌های موتور را اندازه‌گیری کرده و آن‌ها را به میکروکنترلر ارسال می‌کنند. پشته \lr{micro-ROS} ارتباط بلادرنگ میان میکروکنترلر و رابط سطح بالاتر \lr{ROS2} را فراهم می‌کند. در لایه نرم‌افزار، طرح کنترلی پیشنهادی در \lr{MATLAB/Simulink} پیاده‌سازی شده است. از طریق رابط \lr{ROS2}، فرمان‌های گشتاور به میکروکنترلر ارسال شده و داده‌های اندازه‌گیری‌شده حسگرها به \lr{Simulink} بازگردانده می‌شوند. این چارچوب حلقه‌بسته دوسویه، اعتبارسنجی تجربی بلادرنگ طرح کنترلی پیشنهادی را امکان‌پذیر می‌سازد \RTLfootnote{جزئیات پیاده‌سازی به‌صورت متن‌باز در \href{https://github.com/AliiRezaei/Panik}{\lr{https://github.com/AliiRezaei/Panik}} موجود است.}.
 
 \begin{figure}[!t]
 	\centering
@@ -39,7 +40,7 @@
 	\subfloat[مسیرهای موقعیت مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_PositionsMinJerk.pdf}}\hfill
 	\subfloat[مسیرهای سرعت مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_VelocitiesMinJerk.pdf}}\hfill
 	\subfloat[پروفایل‌های گشتاور مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_TorquesMinJerk.pdf}}\hfill
-	\caption{نتایج تجربی سناریوی نخست: (الف) موقعیت‌های واقعی، تخمین‌زده‌شده و مرجع مفاصل، (ب) سرعت‌ها، (ج) گشتاورهای کنترلی. نواحی سایه‌روشن خاکستری روشن، بازه‌های وقوع خطا را نشان می‌دهند. نواحی خاکستری تیره، بازه اعمال گشتاور خارجی توسط دست بیمار را نشان می‌دهند.}
+	\caption{نتایج تجربی سناریوی نخست: (آ) موقعیت‌های واقعی، تخمین‌زده‌شده و مرجع مفاصل، (ب) سرعت‌ها، (ج) گشتاورهای کنترلی. نواحی سایه‌روشن خاکستری روشن، بازه‌های وقوع خطا را نشان می‌دهند. نواحی خاکستری تیره، بازه اعمال گشتاور خارجی توسط دست بیمار را نشان می‌دهند.}
 	\label{NN:fig:ExpResultsMinJerkStates}
 \end{figure*}
 
@@ -155,7 +156,7 @@
 	\subfloat[مسیرهای موقعیت مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_PositionsJoy.pdf}}\hfill
 	\subfloat[مسیرهای سرعت مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_VelocitiesJoy.pdf}}\hfill
 	\subfloat[پروفایل‌های گشتاور مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_TorquesJoy.pdf}}\hfill
-	\caption{نتایج تجربی سناریوی دوم: (الف) موقعیت‌های واقعی، تخمین‌زده‌شده و مرجع مفاصل، (ب) سرعت‌های تخمین‌زده‌شده و مرجع مفاصل، (ج) گشتاورهای کنترلی.}
+	\caption{نتایج تجربی سناریوی دوم: (آ) موقعیت‌های واقعی، تخمین‌زده‌شده و مرجع مفاصل، (ب) سرعت‌های تخمین‌زده‌شده و مرجع مفاصل، (ج) گشتاورهای کنترلی.}
 	\label{NN:fig:ExpResultsJoyStates}
 \end{figure*}
 
@@ -219,7 +220,7 @@
 \section{کنترل گشتاور عملگر با طراحی مستقیم ولتاژ}
 \label{NN:section:MotorSpecialization}
 
-همان‌طور که پیش‌تر بیان شد، عملگرهای ربات از نوع \lr{BLDC} هستند و الگوریتم کنترل میدان‌محور \lr{FOC}، مطابق ستاپ آزمایشگاهی نشان‌داده‌شده در شکل \ref{NN:fig:LayeredPHS}، در پایین‌ترین لایه سخت‌افزاری اجرا می‌شود. این الگوریتم با کنترل جریان‌های فاز، امکان کنترل گشتاور موتور را فراهم می‌کند و پیاده‌سازی آن مستلزم اندازه‌گیری دقیق جریان‌ها است. توضیحات تکمیلی در پیوست الف ارائه شده است. در این بخش، دو ساختار کنترلی مبتنی بر طرح کنترل پیوسته پیشنهادشده در فصل چهارم بررسی می‌شوند که تفاوت آن‌ها در اجرای حلقه‌های کنترل جریان الگوریتم \lr{FOC} است.
+همان‌طور که پیش‌تر بیان شد، عملگرهای ربات از نوع \lr{BLDC} هستند و الگوریتم کنترل میدان‌محور \lr{FOC}، مطابق ستاپ آزمایشگاهی نشان‌داده‌شده در شکل \ref{NN:fig:LayeredPHS}، در پایین‌ترین لایه سخت‌افزاری اجرا می‌شود. این الگوریتم با کنترل جریان‌های فاز، امکان کنترل گشتاور موتور را فراهم می‌کند و پیاده‌سازی آن مستلزم اندازه‌گیری دقیق جریان‌ها است. توضیحات تکمیلی در پیوست آ ارائه شده است. در این بخش، دو ساختار کنترلی مبتنی بر طرح کنترل پیوسته پیشنهادشده در فصل چهارم بررسی می‌شوند که تفاوت آن‌ها در اجرای حلقه‌های کنترل جریان الگوریتم \lr{FOC} است.
 
 \subsection{مدل‌سازی در دستگاه مختصات گردان}
 \label{NN:subsection:MotorModel}
@@ -237,7 +238,7 @@
 \end{equation}
 که در آن، $i_d$ و $i_q$ جریان‌ها و $v_d$ و $v_q$ ولتاژهای متناظر با محورهای $d$ و $q$ هستند. همچنین، $\theta$، $\omega$ و $T_L$ به‌ترتیب نشان‌دهنده موقعیت مکانیکی، سرعت مکانیکی و گشتاور بار هستند. پارامترهای $L_s$، $R_s$، $J$، $n_p$ و $\psi_f$ نیز به‌ترتیب بیانگر اندوکتانس استاتور، مقاومت استاتور، ممان اینرسی روتور، تعداد جفت‌قطب‌های موتور و شار پیوندی آهنربای دائم هستند.
 
-با فرض اینکه تنها خروجی قابل اندازه‌گیری سیستم \eqref{NN:eq:motor_dynamics}، موقعیت مکانیکی شفت موتور باشد، خواهیم داشت $y=\theta$. در این صورت، با انتخاب $v_q$ به‌عنوان ورودی کنترلی، سیستم دارای درجه نسبی برابر با $3$ خواهد بود. برای اختصار، پارامترهای $a_R=R_s/L_s$، $b_m=B_m/J$ و $k_m=k_t/J$ تعریف می‌شوند. سپس، با انتخاب بردار حالت سیستم اصلی به‌صورت $\xi=[\theta,\omega,i_d,i_q]^T$ و اعمال دیفئومورفیسم $T(\xi)=[y,\dot{y},\ddot{y}]^T$، مدل \eqref{NN:eq:motor_dynamics} به فرم کانونیکال زیر تبدیل می‌شود:
+با فرض اینکه تنها خروجی قابل اندازه‌گیری سیستم \eqref{NN:eq:motor_dynamics}، موقعیت مکانیکی شفت موتور باشد، خواهیم داشت $y=\theta$. در این صورت، با انتخاب $v_q$ به‌عنوان ورودی کنترلی، سیستم دارای درجه نسبی برابر با $3$ خواهد بود. برای اختصار، پارامترهای $a_R=R_s/L_s$، $b_m=B_m/J$ و $k_m=k_t/J$ تعریف می‌شوند. سپس، با انتخاب بردار حالت سیستم اصلی به‌صورت $\xi=[\theta,\omega,i_d,i_q]^T$ و اعمال دیفئومورفیسم $T(\xi)=[y,\dot{y},\ddot{y},i_d]^T$، مدل \eqref{NN:eq:motor_dynamics} به فرم کانونیکال زیر تبدیل می‌شود:
 \begin{equation}
 	\begin{split}
 		\dot x_1&=x_2,\\
@@ -403,41 +404,183 @@
 	\label{NN:fig:MotorControlResultsTiming}
 \end{figure*}
 
+%\section{کنترل تعاملی و توانبخشی}
+%\label{NN:section:InteractiveControl}
+%
+%\begin{figure}[!t]
+%	\centering
+%	\subfloat[ربات در تعامل با یک محیط صلب.]{\includegraphics[width=0.31\textwidth]{../Figs/Chp5/ForceControl/Fig_ForceControl_HardEnv.jpg}}\hfill
+%	\subfloat[ربات در تعامل با یک محیط الاستیک.]{\includegraphics[width=0.31\textwidth]{../Figs/Chp5/ForceControl/Fig_ForceControl_SoftEnv.jpg}}\hfill
+%	\subfloat[ربات در تعامل با دست بیمار.]{\includegraphics[width=0.31\textwidth]{../Figs/Chp5/ForceControl/Fig_ForceControl_Rehab.jpg}}
+%	\caption{}
+%	\label{NN:fig:ForceControl_Envs}
+%\end{figure}
+%
+%\subsection{کنترل نیرو در تماس با محیط صلب}
+%\label{NN:subsection:ForceControl_HardEnv}
+%
+%\begin{figure*}[!t]
+%	\centering
+%	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_Pos.pdf}}\hfill
+%	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_Vel.pdf}}\hfill
+%	\subfloat[\label{NN:fig:ForceControl_HardEnvResults_f}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_f.pdf}}
+%	
+%	\vfill
+%	
+%	\subfloat[\label{NN:fig:ForceControl_HardEnvResults_r_hat}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_r_hat_e.pdf}}\hfill
+%	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_e.pdf}}\hfill
+%	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_y_tilde.pdf}}
+%	
+%	\vfill
+%	
+%	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_u.pdf}}\hfill
+%	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_InterEventTimes.pdf}}\hfill
+%	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_EventError.pdf}}
+%	
+%	
+%	\caption{}
+%	\label{NN:fig:ForceControl_HardEnvResults}
+%\end{figure*}
+%
+%
+%\subsection{کنترل نیرو در یک محیط مقید الاستیک}
+%\label{NN:subsection:ForceControl_SoftEnv}
+%
+%\begin{figure*}[!t]
+%	\centering
+%	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_Pos.pdf}}\hfill
+%	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_Vel.pdf}}\hfill
+%	\subfloat[\label{NN:fig:ForceControl_SoftEnvResults_f}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_f.pdf}}
+%	
+%	\vfill
+%	
+%	\subfloat[\label{NN:fig:ForceControl_SoftEnvResults_r_hat}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_r_hat.pdf}}\hfill
+%	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_e.pdf}}\hfill
+%	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_y_tilde.pdf}}
+%	
+%	\vfill
+%	
+%	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_u.pdf}}
+%	
+%	
+%	\caption{}
+%	\label{NN:fig:ForceControl_SoftEnvResults}
+%\end{figure*}
+%
+%\subsection{کنترل نیرو در حین تعامل فیزیکی انسان و ربات}
+%\label{NN:subsection:ForceControl_Rehab}
+%
+%\begin{figure*}[!t]
+%	\centering
+%	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_Pos.pdf}}\hfill
+%	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_Vel.pdf}}\hfill
+%	\subfloat[\label{NN:fig:ForceControl_RehabResults_f}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_f.pdf}}
+%	
+%	\vfill
+%	
+%	\subfloat[\label{NN:fig:ForceControl_RehabResults_r_hat}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_r_hat.pdf}}\hfill
+%	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_e.pdf}}\hfill
+%	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_y_tilde.pdf}}
+%	
+%	\vfill
+%	
+%	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_u.pdf}}
+%	
+%	
+%	\caption{}
+%	\label{NN:fig:ForceControl_RehabResults}
+%\end{figure*}
+
+\input{../Src/TikZ/ForceControlBD}
+
 \section{کنترل تعاملی و توانبخشی}
 \label{NN:section:InteractiveControl}
 
+کنترل موقعیت به‌تنهایی برای توصیف کامل عملکرد یک ربات توانبخشی کافی نیست، زیرا در حین تعامل فیزیکی ربات با انسان \LTRfootnote{\lr{physical Human Robot Interaction (pHRI)}} یا محیط، نیروی اعمال‌شده در نقطه تماس نیز اهمیت قابل توجهی دارد. برای مثال، هنگامی که ربات در تماس با یک محیط صلب قرار می‌گیرد، امکان ادامه حرکت در جهت تماس محدود می‌شود. در مقابل، در برخورد با یک محیط الاستیک، تغییر شکل محیط می‌تواند موجب ایجاد نیروی وابسته به جابه‌جایی شود. همچنین، در تعامل مستقیم با اندام انسان، ویژگی‌های مکانیکی و میزان مشارکت کاربر بر پاسخ دینامیکی سیستم تأثیر می‌گذارند. بنابراین، ارزیابی عملکرد کنترل‌کننده در شرایط تعامل فیزیکی، مکمل مهمی برای آزمایش‌های ردیابی موقعیت محسوب می‌شود.
+
+به‌منظور بررسی قابلیت کنترل نیروی برهم‌کنش، از یک معماری کنترلی شامل دو حلقه داخلی و بیرونی استفاده شده است. در این ساختار، حلقه بیرونی وظیفه تنظیم نیروی برهم‌کنش و تولید مرجع حرکتی را بر عهده دارد، درحالی‌که حلقه داخلی موقعیت تولیدشده را دنبال می‌کند. کنترل‌کننده موقعیت در حلقه داخلی می‌تواند در دو ساختار پیوسته و رویدادمحور اجرا شود.
+
+همان‌طور که در شکل \ref{NN:fig:ForceControl_BlockDiagram} نشان داده‌شده است، در حلقه بیرونی، از یک مدل مجازی جرم-فنر-میرایی\LTRfootnote{\lr{Virtual Mass-Spring-Damper Model}} برای تولید مرجع حرکت استفاده می‌شود. ایده اصلی آن است که اختلاف بین نیروی مطلوب و نیروی اندازه‌گیری‌شده به یک پاسخ حرکتی مناسب تبدیل شود. اگر نیروی مطلوب و نیروی اندازه‌گیری‌شده در نقطه تماس به‌ترتیب با $f_d$ و $f_e$ نمایش داده شوند، خطای نیروی برهم‌کنش برابر با $e_f=f_d-f_e$ خواهد بود. با در نظر گرفتن مدل مجازی، رفتار حلقه بیرونی برای هر محور مورد بررسی به‌صورت زیر تعریف می‌شود:
+
+\begin{equation}
+	M_v\ddot{y}_d+
+	D_v\dot{y}_d+
+	K_v(y_d-y)
+	=
+	f_d-f_e,
+	\label{NN:eq:VirtualMassSpringDamper}
+\end{equation}
+
+که در آن، $M_v$، $D_v$ و $K_v$ به‌ترتیب جرم، میرایی و سختی مجازی، $y_d$ مرجع موقعیت تولیدشده توسط حلقه بیرونی و $y$ موقعیت ربات است. در این ساختار، پارامترهای مجازی رفتار مکانیکی مطلوب حلقه بیرونی را تعیین می‌کنند. جرم مجازی بر پاسخ شتابی، میرایی مجازی بر میزان کاهش نوسانات و سختی مجازی بر تمایل سیستم به بازگشت به ردیابی موقعیت اثر می‌گذارند. دقت شود که رابطه \eqref{NN:eq:VirtualMassSpringDamper} در فضای مفصلی بیان شده است
+
+با حل معادله مذکور، مرجع حرکتی متناسب با اختلاف نیروی مطلوب و نیروی اندازه‌گیری‌شده تولید می‌شود. این مرجع، مطابق ساختار پیاده‌سازی ربات، در اختیار حلقه داخلی کنترل موقعیت قرار می‌گیرد. بنابراین، حلقه داخلی وظیفه دارد حرکت موردنیاز برای تحقق پاسخ نیرویی حلقه بیرونی را دنبال کند. در این معماری، عملکرد حلقه بیرونی به دقت ردیابی حلقه داخلی وابسته است؛ زیرا هرگونه اختلاف میان حرکت مطلوب و حرکت واقعی ربات می‌تواند بر نیروی برهم‌کنش تأثیر بگذارد.
+
+از دیدگاه ساختار ورودی و خروجی، معماری فوق از نوع کنترل ادمیتانس\LTRfootnote{\lr{Admittance Control}} است؛ زیرا نیروی برهم‌کنش به‌عنوان ورودی حلقه بیرونی دریافت شده و مرجع حرکت به‌عنوان خروجی تولید می‌شود. استفاده از این ساختار در سیستم‌های تعامل فیزیکی انسان-ربات، امکان تعیین رفتار مکانیکی مطلوب از طریق تنظیم پارامترهای مجازی را فراهم می‌کند.
+
+به‌منظور بررسی عملکرد این معماری، سه آزمایش متفاوت از تعامل ربات با محیط درحضور و در غیاب عیب عملگر و کنترل پیوسته و رویدادمحور در نظر گرفته شده است. در آزمایش نخست، یک مانع صلب در نزدیکی مجری نهایی ربات قرار گرفته و نیروی مطلوب به‌صورت پله اعمال می‌شود. در آزمایش دوم، حرکت مجری نهایی ربات با استفاده از یک عنصر الاستیک محدود شده و مرجع نیرو به‌صورت پالسی انتخاب می‌شود. در آزمایش سوم، تعامل مستقیم فیزیکی با دست کاربر برقرار شده و یک مرجع نیروی سینوسی به سیستم اعمال می‌شود. نمای کلی این سه وضعیت آزمایشگاهی در شکل \ref{NN:fig:ForceControl_Envs} ارائه شده است. باتوجه به شکل \ref{NN:fig:ForceControl_Envs_Rehab}، در ربات لودسل قرار داده‌شده در محور هم‌راستا با \(q_3\)، امکان اندازه‌گیری نیرو را در راستای حرکتی بازشدن و خم شدن مچ دست مهیا می‌کند. از طرفی، اندازه‌گیری و کنترل نیرو در سایر درجات آزادی به‌دلیل عدم وجود سنسور امکان‌پذیر نیست. بنابراین در ادامه، مطالعه صرفا به محور حرکتی سوم محدود می‌شود.
+
 \begin{figure}[!t]
 	\centering
-	\subfloat[ربات در تعامل با یک محیط صلب.]{\includegraphics[width=0.31\textwidth]{../Figs/Chp5/ForceControl/Fig_ForceControl_HardEnv.jpg}}\hfill
-	\subfloat[ربات در تعامل با یک محیط الاستیک.]{\includegraphics[width=0.31\textwidth]{../Figs/Chp5/ForceControl/Fig_ForceControl_SoftEnv.jpg}}\hfill
-	\subfloat[ربات در تعامل با دست بیمار.]{\includegraphics[width=0.31\textwidth]{../Figs/Chp5/ForceControl/Fig_ForceControl_Rehab.jpg}}
-	\caption{}
+	\subfloat[ربات در تعامل با یک محیط صلب.]
+	{\includegraphics[width=0.31\textwidth]{../Figs/Chp5/ForceControl/Fig_ForceControl_HardEnv_Detailed.jpg}}
+	\hfill
+	\subfloat[ربات در تعامل با یک محیط الاستیک.]
+	{\includegraphics[width=0.31\textwidth]{../Figs/Chp5/ForceControl/Fig_ForceControl_SoftEnv_Detailed.jpg}}
+	\hfill
+	\subfloat[ربات در تعامل فیزیکی با دست کاربر.\label{NN:fig:ForceControl_Envs_Rehab}]
+	{\includegraphics[width=0.31\textwidth]{../Figs/Chp5/ForceControl/Fig_ForceControl_Rehab_Detailed.jpg}}
+	\caption{سه وضعیت آزمایشگاهی در ارزیابی کنترل نیروی برهم‌کنش: (آ) تماس با محیط صلب، (ب) تماس با محیط الاستیک و (ج) تعامل فیزیکی انسان و ربات.}
 	\label{NN:fig:ForceControl_Envs}
 \end{figure}
 
 \subsection{کنترل نیرو در تماس با محیط صلب}
 \label{NN:subsection:ForceControl_HardEnv}
 
+در نخستین آزمایش، به‌منظور بررسی عملکرد معماری کنترلی در شرایط تماس با یک محیط دارای سختی بالا، یک مانع صلب در نزدیکی مجری نهایی ربات قرار داده شده است. در این وضعیت، حرکت ربات در جهت مانع پس از برقراری تماس به‌شدت محدود می‌شود و ادامه اعمال فرمان حرکتی می‌تواند موجب افزایش نیروی تماس شود. بنابراین، این آزمایش شرایط مناسبی برای ارزیابی عملکرد حلقه بیرونی در تنظیم نیروی برهم‌کنش و بررسی نقش حلقه داخلی در دنبال‌کردن مرجع حرکتی تولیدشده فراهم می‌کند.
+
+برای این آزمایش، نیروی مطلوب به‌صورت یک سیگنال پله در نظر گرفته شده است. در نتیجه، حلقه بیرونی باید با توجه به اختلاف میان نیروی مطلوب و نیروی اندازه‌گیری‌شده، مرجع حرکتی مناسبی تولید کند تا نیروی تماس به مقدار موردنظر نزدیک شود. در ابتدای آزمایش، پیش از برقراری تماس، نیروی اندازه‌گیری‌شده تحت تأثیر شرایط تماس قرار دارد. پس از برخورد با مانع، محدودیت حرکتی محیط بر پاسخ سیستم اثر می‌گذارد و حلقه بیرونی با استفاده از بازخورد نیرو، مرجع حرکتی را متناسب با اختلاف نیروی موجود تنظیم می‌کند.
+
+در این آزمایش، علاوه بر بررسی پاسخ نیروی برهم‌کنش، عملکرد حلقه داخلی کنترل موقعیت نیز مورد ارزیابی قرار می‌گیرد. به همین منظور، تغییرات موقعیت و سرعت مرجع و واقعی، نیروی مطلوب و اندازه‌گیری‌شده و همچنین سیگنال‌های داخلی کنترل‌کننده ثبت شده‌اند. نتایج مربوط به این آزمایش در شکل \ref{NN:fig:ForceControl_HardEnvResults} ارائه شده‌اند.
+
+در بخش نخست شکل، پاسخ موقعیت و سرعت ربات نمایش داده شده است. بررسی این سیگنال‌ها امکان ارزیابی نحوه دنبال‌کردن مرجع حرکتی تولیدشده توسط حلقه بیرونی را فراهم می‌کند. با توجه به وجود مانع صلب، انتظار می‌رود رفتار حرکتی ربات در ناحیه تماس تحت تأثیر محدودیت محیط قرار گیرد. ازاین‌رو، تفسیر خطای موقعیت باید با توجه به شرایط تماس انجام شود و صرف وجود اختلاف میان مسیر آزاد و حرکت واقعی در ناحیه برخورد، لزوماً به معنای نامطلوب بودن عملکرد تنظیم نیرو نیست.
+
+پاسخ نیروی برهم‌کنش در زیرشکل مربوط به $F_e$ نمایش داده شده است. مقایسه نیروی مطلوب و نیروی اندازه‌گیری‌شده، معیار اصلی ارزیابی عملکرد حلقه بیرونی در این آزمایش محسوب می‌شود. به‌ویژه، نحوه پاسخ سیستم پس از اعمال مرجع پله‌ای و میزان اختلاف نیروی اندازه‌گیری‌شده با مرجع، اطلاعاتی درباره عملکرد کل معماری کنترلی فراهم می‌کند.
+
+همچنین، به‌منظور بررسی رفتار داخلی کنترل‌کننده، متغیرهای $\hat{r}_e$، خطای ردیابی $e$ و خطای خروجی رویتگر $\tilde{y}$ ثبت شده‌اند. این متغیرها امکان بررسی هم‌زمان رفتار سیگنال‌های کنترلی، کیفیت ردیابی و عملکرد ساختار مبتنی بر بازخورد خروجی را فراهم می‌کنند. از سوی دیگر، سیگنال ورودی کنترل $u$ نیز برای بررسی میزان تلاش کنترلی و نحوه عملکرد عملگر در شرایط تماس صلب ارائه شده است.
+
+از آنجا که یکی از اهداف این پژوهش بررسی نسخه رویدادمحور کنترل‌کننده است، فاصله زمانی بین رویدادهای متوالی و خطای تحریک نیز در این آزمایش ثبت شده‌اند. بررسی فواصل بین رویدادها امکان ارزیابی نحوه به‌روزرسانی کنترل‌کننده را فراهم می‌کند. همچنین، تغییرات خطای تحریک نشان می‌دهد که اختلاف میان مقدار واقعی سیگنال و آخرین مقدار نمونه‌برداری‌شده چگونه در طول اجرای کنترل‌کننده تغییر می‌کند. این دو کمیت در کنار پاسخ موقعیت، نیرو و سیگنال کنترلی، امکان ارزیابی عملکرد عملی ساختار رویدادمحور را فراهم می‌کنند.
+
 \begin{figure*}[!t]
 	\centering
-	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_Pos.pdf}}\hfill
-	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_Vel.pdf}}\hfill
-	\subfloat[\label{NN:fig:ForceControl_HardEnvResults_f}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_f.pdf}}
 	
-	\vfill
+	\subfloat[پاسخ موقعیت ربات.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_Pos.pdf}}
+	\hfill
+	\subfloat[پاسخ سرعت ربات.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_Vel.pdf}}
+	\hfill
+	\subfloat[نیروی مطلوب و نیروی اندازه‌گیری‌شده.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_f.pdf}}
+	\\
+	\subfloat[سیگنال $\hat{r}_e$.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_r_hat_e.pdf}}
+	\hfill
+	\subfloat[خطای ردیابی.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_e.pdf}}
+	\hfill
+	\subfloat[خطای خروجی رویتگر.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_y_tilde.pdf}}
+	\\
+	\subfloat[سیگنال ورودی کنترل.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_u.pdf}}
+	\hfill
+	\subfloat[فواصل زمانی بین رویدادهای متوالی.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_InterEventTimes.pdf}}
+	\hfill
+	\subfloat[خطای تحریک رویداد.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_EventError.pdf}}
 	
-	\subfloat[\label{NN:fig:ForceControl_HardEnvResults_r_hat}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_r_hat_e.pdf}}\hfill
-	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_e.pdf}}\hfill
-	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_y_tilde.pdf}}
-	
-	\vfill
-	
-	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_u.pdf}}\hfill
-	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_InterEventTimes.pdf}}\hfill
-	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_EventError.pdf}}
-	
-	
-	\caption{}
+	\caption{نتایج تجربی کنترل نیروی برهم‌کنش در تماس با محیط صلب: پاسخ موقعیت و سرعت، نیروی مطلوب و اندازه‌گیری‌شده، متغیرهای داخلی کنترل‌کننده، سیگنال ورودی، فواصل زمانی بین رویدادها و خطای تحریک.}
 	\label{NN:fig:ForceControl_HardEnvResults}
 \end{figure*}
 
@@ -445,51 +588,95 @@
 \subsection{کنترل نیرو در یک محیط مقید الاستیک}
 \label{NN:subsection:ForceControl_SoftEnv}
 
+در آزمایش دوم، به‌منظور بررسی عملکرد کنترل‌کننده در شرایطی متفاوت از تماس با محیط صلب، مجری نهایی ربات با استفاده از یک عنصر الاستیک، شامل یک نوار کشسان، مقید شده است. برخلاف محیط صلب که تغییر شکل آن در محدوده کاری آزمایش ناچیز است، محیط الاستیک امکان جابه‌جایی و تغییر شکل تحت تأثیر نیروی اعمال‌شده را فراهم می‌کند. در نتیجه، نیروی برهم‌کنش در این وضعیت علاوه بر حرکت ربات، به میزان تغییر شکل عنصر الاستیک نیز وابسته است.
+
+وجود این محدودیت الاستیک موجب می‌شود که رفتار سیستم در مقایسه با آزمایش قبلی متفاوت باشد. در این شرایط، نیروی تماس می‌تواند با جابه‌جایی مجری نهایی ربات تغییر کند و انرژی ذخیره‌شده در عنصر کشسان نیز بر پاسخ حرکتی سیستم تأثیر بگذارد. بنابراین، این آزمایش امکان ارزیابی عملکرد حلقه بیرونی در مواجهه با محیطی با قابلیت تغییر شکل را فراهم می‌کند.
+
+در این آزمایش، نیروی مطلوب به‌صورت یک سیگنال پالسی انتخاب شده است. با اعمال این مرجع، حلقه بیرونی باید متناسب با تغییرات نیروی مطلوب و نیروی اندازه‌گیری‌شده، مرجع حرکتی مناسب را تولید کند. در نتیجه، عملکرد سیستم نه‌تنها در مرحله افزایش نیروی مطلوب، بلکه در هنگام کاهش آن و بازگشت به شرایط اولیه نیز قابل بررسی خواهد بود. این ویژگی آزمایش پالسی را برای ارزیابی پاسخ گذرا و رفتار سیستم پس از پایان اعمال نیروی مطلوب مناسب می‌سازد.
+
+نتایج این آزمایش در شکل \ref{NN:fig:ForceControl_SoftEnvResults} ارائه شده‌اند. زیرشکل‌های مربوط به موقعیت و سرعت، پاسخ حرکتی ربات را در مواجهه با محدودیت الاستیک نشان می‌دهند. مقایسه نیروی مطلوب و نیروی اندازه‌گیری‌شده نیز برای ارزیابی توانایی حلقه بیرونی در تنظیم نیروی برهم‌کنش مورد استفاده قرار می‌گیرد.
+
+در ادامه، سیگنال $\hat{r}$، خطای ردیابی $e$ و خطای خروجی رویتگر $\tilde{y}$ ارائه شده‌اند تا رفتار داخلی کنترل‌کننده در این شرایط کاری بررسی شود. سیگنال ورودی کنترل $u$ نیز نحوه اعمال تلاش کنترلی برای دنبال‌کردن مرجع حرکتی را نشان می‌دهد. بررسی هم‌زمان این متغیرها امکان ارزیابی ارتباط میان عملکرد حلقه داخلی و پاسخ نیرویی کل سیستم را فراهم می‌کند.
+
+تفاوت اصلی این آزمایش با آزمایش محیط صلب، در ویژگی مکانیکی محیط تماس است. در حالت صلب، حرکت در جهت مانع به‌شدت محدود می‌شود؛ درحالی‌که در محیط الاستیک، تغییر شکل عنصر کشسان می‌تواند بخشی از پاسخ حرکتی و نیرویی سیستم را تعیین کند. بنابراین، مقایسه این دو آزمایش اطلاعات مفیدی درباره عملکرد معماری کنترلی در مواجهه با شرایط مختلف تماس فراهم می‌کند.
+
 \begin{figure*}[!t]
 	\centering
-	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_Pos.pdf}}\hfill
-	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_Vel.pdf}}\hfill
-	\subfloat[\label{NN:fig:ForceControl_SoftEnvResults_f}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_f.pdf}}
 	
-	\vfill
+	\subfloat[پاسخ موقعیت ربات.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_Pos.pdf}}
+	\hfill
+	\subfloat[پاسخ سرعت ربات.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_Vel.pdf}}
+	\hfill
+	\subfloat[نیروی مطلوب و نیروی اندازه‌گیری‌شده.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_f.pdf}}
+	\\
+	\subfloat[سیگنال $\hat{r}$.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_r_hat.pdf}}
+	\hfill
+	\subfloat[خطای ردیابی.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_e.pdf}}
+	\hfill
+	\subfloat[خطای خروجی رویتگر.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_y_tilde.pdf}}
+	\\
+	\subfloat[سیگنال ورودی کنترل.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_u.pdf}}
 	
-	\subfloat[\label{NN:fig:ForceControl_SoftEnvResults_r_hat}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_r_hat.pdf}}\hfill
-	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_e.pdf}}\hfill
-	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_y_tilde.pdf}}
-	
-	\vfill
-	
-	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_u.pdf}}
-	
-	
-	\caption{}
+	\caption{نتایج تجربی کنترل نیروی برهم‌کنش در حضور محیط مقید الاستیک: پاسخ موقعیت و سرعت، نیروی مطلوب و اندازه‌گیری‌شده، متغیرهای داخلی کنترل‌کننده و سیگنال ورودی.}
 	\label{NN:fig:ForceControl_SoftEnvResults}
 \end{figure*}
+
 
 \subsection{کنترل نیرو در حین تعامل فیزیکی انسان و ربات}
 \label{NN:subsection:ForceControl_Rehab}
 
+در آزمایش سوم، عملکرد معماری کنترلی در شرایط تعامل مستقیم فیزیکی انسان و ربات بررسی شده است. در این وضعیت، دست کاربر با مجری نهایی ربات در تماس قرار دارد و نیروی برهم‌کنش میان آن‌ها توسط حسگر اندازه‌گیری می‌شود. برخلاف دو آزمایش قبلی که ویژگی مکانیکی محیط تماس از پیش تعیین‌شده بود، در این آزمایش رفتار مکانیکی مؤثر محیط به وضعیت دست کاربر، میزان مشارکت او و نحوه اعمال نیروی انسانی وابسته است.
+
+تعامل مستقیم با انسان شرایط پیچیده‌تری برای ارزیابی کنترل‌کننده ایجاد می‌کند؛ زیرا نیروی اندازه‌گیری‌شده صرفاً تابع حرکت ربات نیست و رفتار کاربر نیز بر آن تأثیر می‌گذارد. در نتیجه، حلقه بیرونی باید با استفاده از بازخورد نیروی تماس، مرجع حرکتی متناسبی تولید کند و حلقه داخلی نیز این مرجع را با دقت مناسب دنبال نماید. این آزمایش امکان بررسی عملکرد معماری پیشنهادی را در شرایطی نزدیک‌تر به کاربرد توانبخشی فراهم می‌کند.
+
+در این آزمایش، نیروی مطلوب به‌صورت یک سیگنال سینوسی تعریف شده است. انتخاب این مرجع امکان بررسی عملکرد سیستم در حضور یک نیروی متغیر و پیوسته را فراهم می‌کند. در واقع، برخلاف مرجع پله‌ای آزمایش نخست و مرجع پالسی آزمایش دوم، در اینجا حلقه کنترلی باید به‌طور مداوم با تغییرات نیروی مطلوب سازگار شود. بنابراین، پاسخ سیستم در این شرایط می‌تواند اطلاعات مناسبی درباره قابلیت ردیابی نیروی متغیر در حین تعامل انسانی ارائه کند.
+
+نتایج مربوط به این آزمایش در شکل \ref{NN:fig:ForceControl_RehabResults} نمایش داده شده‌اند. پاسخ موقعیت و سرعت ربات، نحوه تغییر حرکت در حضور نیروی اعمال‌شده توسط کاربر و مرجع تولیدشده توسط حلقه بیرونی را نشان می‌دهند. همچنین، مقایسه نیروی مطلوب و نیروی اندازه‌گیری‌شده معیار اصلی ارزیابی عملکرد تنظیم نیروی برهم‌کنش در این وضعیت است.
+
+برای بررسی رفتار داخلی کنترل‌کننده، سیگنال $\hat{r}$، خطای ردیابی $e$ و خطای خروجی رویتگر $\tilde{y}$ نیز ثبت شده‌اند. این متغیرها در کنار سیگنال ورودی کنترل $u$، امکان تحلیل عملکرد ساختار مبتنی بر بازخورد خروجی در شرایط تعامل انسانی را فراهم می‌کنند. به‌ویژه، بررسی تغییرات ورودی کنترل در طول آزمایش می‌تواند نحوه واکنش کنترل‌کننده به تغییرات نیروی برهم‌کنش و مرجع حرکتی تولیدشده را مشخص کند.
+
+از آنجا که این آزمایش با مشارکت مستقیم انسان انجام شده است، نتایج آن علاوه بر ارزیابی عملکرد ردیابی، رفتار سیستم را در حضور تغییرات شرایط تماس نیز منعکس می‌کند. بااین‌حال، عملکرد مطلوب در یک آزمایش تعامل انسانی به‌تنهایی معادل اعتبارسنجی بالینی ایمنی یا اثربخشی توانبخشی نیست و تفسیر نتایج باید در محدوده شرایط آزمایشگاهی و وظیفه کنترلی اجراشده انجام شود.
+
 \begin{figure*}[!t]
 	\centering
-	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_Pos.pdf}}\hfill
-	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_Vel.pdf}}\hfill
-	\subfloat[\label{NN:fig:ForceControl_RehabResults_f}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_f.pdf}}
 	
-	\vfill
+	\subfloat[پاسخ موقعیت ربات.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_Pos.pdf}}
+	\hfill
+	\subfloat[پاسخ سرعت ربات.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_Vel.pdf}}
+	\hfill
+	\subfloat[نیروی مطلوب و نیروی اندازه‌گیری‌شده.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_f.pdf}}
+	\\
+	\subfloat[سیگنال $\hat{r}$.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_r_hat.pdf}}
+	\hfill
+	\subfloat[خطای ردیابی.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_e.pdf}}
+	\hfill
+	\subfloat[خطای خروجی رویتگر.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_y_tilde.pdf}}
+	\\
+	\subfloat[سیگنال ورودی کنترل.]
+	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_u.pdf}}
 	
-	\subfloat[\label{NN:fig:ForceControl_RehabResults_r_hat}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_r_hat.pdf}}\hfill
-	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_e.pdf}}\hfill
-	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_y_tilde.pdf}}
-	
-	\vfill
-	
-	\subfloat[]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_u.pdf}}
-	
-	
-	\caption{}
+	\caption{نتایج تجربی کنترل نیروی برهم‌کنش در حین تعامل فیزیکی انسان و ربات: پاسخ موقعیت و سرعت، نیروی مطلوب و اندازه‌گیری‌شده، متغیرهای داخلی کنترل‌کننده و سیگنال ورودی.}
 	\label{NN:fig:ForceControl_RehabResults}
 \end{figure*}
 
 
+در مجموع، سه آزمایش فوق عملکرد معماری کنترل تعاملی را در مواجهه با شرایط تماس متفاوت بررسی می‌کنند. آزمایش محیط صلب، رفتار سیستم را در شرایط محدودیت شدید حرکتی و اعمال مرجع نیروی پله‌ای ارزیابی می‌کند. آزمایش محیط الاستیک، اثر تغییر شکل محیط تماس و پاسخ سیستم به مرجع نیروی پالسی را مورد بررسی قرار می‌دهد. در نهایت، آزمایش تعامل انسانی امکان ارزیابی عملکرد کنترل‌کننده در حضور تغییرات نیروی اعمال‌شده توسط کاربر و یک مرجع نیروی سینوسی را فراهم می‌سازد.
+
+بررسی هم‌زمان پاسخ موقعیت، سرعت و نیروی برهم‌کنش در این سه وضعیت، امکان ارزیابی عملکرد حلقه داخلی و بیرونی را فراهم می‌کند. علاوه بر این، ثبت سیگنال‌های داخلی کنترل‌کننده و ورودی اعمال‌شده به سیستم، اطلاعات تکمیلی درباره رفتار الگوریتم‌های پیشنهادی ارائه می‌دهد. در ساختار رویدادمحور نیز بررسی زمان‌های بین‌رویدادی و خطای تحریک، امکان ارزیابی نحوه به‌روزرسانی کنترل‌کننده و میزان استفاده از نمونه‌برداری‌های غیرضروری را فراهم می‌کند.
+
+بنابراین، آزمایش‌های انجام‌شده نشان‌دهنده کاربرد کنترل‌کننده‌های موقعیت پیشنهادی در یک معماری گسترده‌تر برای تعامل فیزیکی هستند. در این ساختار، کنترل موقعیت و تنظیم نیروی برهم‌کنش دو مسئله مستقل از یکدیگر نیستند، بلکه عملکرد مناسب حلقه داخلی نقش مستقیمی در تحقق رفتار مطلوب حلقه بیرونی دارد. به این ترتیب، ارزیابی کنترل‌کننده صرفاً به ردیابی مسیرهای مرجع محدود نمی‌شود و عملکرد آن در حضور شرایط مختلف تماس با محیط نیز مورد بررسی قرار می‌گیرد.
 
 \section{نتیجه‌گیری}
