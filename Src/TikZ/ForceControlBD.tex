@@ -19,8 +19,7 @@
 				minimum size=8mm,
 				inner sep=0pt
 			},
-			signal/.style={->, thick},
-			feedback/.style={->, thick, dashed}
+			signal/.style={->, thick}
 			]
 			
 			% Main blocks
@@ -36,17 +35,17 @@
 				\lr{Controller}
 			};
 			
-			\node[block] (robot) at (9.4,0) {
+			\node[block] (robot) at (9.6,0) {
 				\lr{Robot}
 			};
 			
-			\node[block] (environment) at (12.4,0) {
+			\node[block] (environment) at (12.8,-1.35) {
 				\lr{Human} \\
 				\lr{/Environment}
 			};
 			
 			% Force reference
-			\node[left=1.1cm of sum] (Fd) {$F_d$};
+			\node[left=1.1cm of sum] (Fd) {$f_d$};
 			\draw[signal] (Fd) -- (sum.west);
 			
 			% Summation signs
@@ -58,28 +57,34 @@
 			node[above] {$e_f$} (admittance.west);
 			
 			\draw[signal] (admittance.east) --
-			node[above] {$x_r$} (position.west);
+			node[above] {$y_d$} (position.west);
 			
 			\draw[signal] (position.east) --
-			node[above] {$u_c$} (robot.west);
+			node[above] {$\tau$} (robot.west);
 			
-			\draw[signal] (robot.east) --
-			node[above] {\lr{Motion}} (environment.west);
+			\draw[signal] (environment.north) |-
+			node[right, font=\small] {$\tau_e$} (robot.east);
 			
 			% Force sensor
-			\node[block, minimum width=2.7cm, below=1.65cm of environment] (sensor) {
+			\node[block, minimum width=2.7cm, below=1.65cm of robot] (sensor) {
 				\lr{Force Sensor}
 			};
 			
 			% Measured interaction force
-			\draw[feedback] (environment.south) --
-			node[right, font=\small] {$F_e$} (sensor.north);
+			\draw[signal] ([xshift=5mm]robot.south) -- ([xshift=5mm]sensor.north);
+			
+			% Measured position
+			\draw[signal] ([xshift=-5mm]robot.south) --
+			node[right, font=\small] {$y$} ([xshift=-5mm,yshift=0.82cm]sensor.north) -| (position.south);
+			
+			\draw[signal] ([xshift=-5mm,yshift=0.82cm]sensor.north) -| (admittance.south);
 			
 			% Feedback path
-			\draw[feedback] (sensor.west) -| (sum.south);
+			\draw[signal] (sensor.west) -|
+			node[above right, font=\small] {$f_e$} (sum.south);
 			
 		\end{tikzpicture}
 	}
-	\caption{ساختار کلی کنترل ادمیتانس برای تنظیم نیروی برهم‌کنش ربات با محیط}
+	\caption{ساختار حلقه بسته کنترل ادمیتانس برای تنظیم نیروی برهم‌کنش ربات با محیط.}
 	\label{NN:fig:ForceControl_BlockDiagram}
 \end{figure}
