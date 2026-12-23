@@ -61,7 +61,6 @@
 	\end{split}
 	\label{NN:eq:motor_normal}
 \end{equation}
-
 از آنجا که $a_R>0$ است، با انتخاب $v_d=0$ و فرض کراندار بودن $T_L$، دینامیک صفر سیستم \eqref{NN:eq:motor_normal} پایدار خواهد بود. بنابراین، امکان به‌کارگیری کنترل‌کننده پیشنهادی با $\rho=3$ برای ورودی $v_q$ فراهم است.
 
 \subsection{اهداف و تفکیک با کنترل میدان‌محور متداول}
@@ -282,18 +281,19 @@
 \label{NN:section:ExperimentalPosControl}
 \begin{figure*}[htbp]
 	\centering
-	\subfloat[نمای جانبی در $t_0 = 0 s$]{\includegraphics[width=0.18\textwidth]{../Figs/Chp5/RealRobotResults/Fig_RealRobotResults_t0_right.jpg}}\hfill
-	\subfloat[نمای جانبی در $t_1 = 12 s$]{\includegraphics[width=0.18\textwidth]{../Figs/Chp5/RealRobotResults/Fig_RealRobotResults_t1_right.jpg}}\hfill
-	\subfloat[نمای جانبی در $t_2 = 27 s$]{\includegraphics[width=0.18\textwidth]{../Figs/Chp5/RealRobotResults/Fig_RealRobotResults_t2_right.jpg}}\hfill
-	\subfloat[نمای جانبی در $t_3 = 44 s$]{\includegraphics[width=0.18\textwidth]{../Figs/Chp5/RealRobotResults/Fig_RealRobotResults_t3_right.jpg}}\hfill
-	\subfloat[نمای جانبی در $t_4 = 60 s$]{\includegraphics[width=0.18\textwidth]{../Figs/Chp5/RealRobotResults/Fig_RealRobotResults_t4_right.jpg}}
-	\caption{اعتبارسنجی تجربی طرح کنترلی پیشنهادی بر روی ربات \lr{WRR}. تصاویر لحظه‌ای از نمای جانبی، پیکربندی ربات در پنج لحظه متفاوت در طول مسیر کمینه‌جرک را نشان می‌دهند.}
+	\subfloat[$t_0 = 0 s$]{\includegraphics[width=0.18\textwidth]{../Figs/Chp5/RealRobotResults/Fig_RealRobotResults_t0_right.jpg}}\hfill
+	\subfloat[$t_1 = 12 s$]{\includegraphics[width=0.18\textwidth]{../Figs/Chp5/RealRobotResults/Fig_RealRobotResults_t1_right.jpg}}\hfill
+	\subfloat[$t_2 = 27 s$]{\includegraphics[width=0.18\textwidth]{../Figs/Chp5/RealRobotResults/Fig_RealRobotResults_t2_right.jpg}}\hfill
+	\subfloat[$t_3 = 44 s$]{\includegraphics[width=0.18\textwidth]{../Figs/Chp5/RealRobotResults/Fig_RealRobotResults_t3_right.jpg}}\hfill
+	\subfloat[$t_4 = 60 s$]{\includegraphics[width=0.18\textwidth]{../Figs/Chp5/RealRobotResults/Fig_RealRobotResults_t4_right.jpg}}
+	\caption{اعتبارسنجی تجربی طرح کنترلی پیشنهادی. تصاویر لحظه‌ای از نمای جانبی، پیکربندی ربات در پنج لحظه متفاوت در طول مسیر کمینه‌جرک را نشان می‌دهند.}
 	\label{NN:fig:RealRobotExp}
 \end{figure*}
+
 برای اعتبارسنجی کیفیت عملکرد راهبرد پیشنهادی در کنترل موقعیت ربات، دو سناریو آزمایش می‌شوند. در سناریوی نخست، یک مسیر کمینه‌جرک تولید می‌شود که از نقاط گذر در لحظات زمانی مشخص‌شده عبور می‌کند. در سناریوی دوم، یک مسیر برخط با استفاده از جوی‌استیک سه‌درجه‌آزادی \lr{Microsoft Sidewinder Force Feedback~2 (MSFF2)} تولید می‌شود. شکل \ref{NN:fig:RealRobotExp} پیکربندی‌های ربات را در پنج لحظه متناظر با نقاط گذر فهرست‌شده در جدول \ref{NN:tab:min_jerk_traj} نشان می‌دهد. به‌طور شهودی، در سناریوی دوم، جوی‌استیک می‌تواند نقش درمانگر را ایفا کند که این امر می‌تواند برای انجام عملیات توانبخشی از راه دور مفید باشد \cite{housley2018telerehabilitation}.
 
 \begin{table}[htbp]
-	\caption{مشخصات مسیر کمینه‌جرک طراحی‌شده.}
+	\caption{مشخصات مسیر کمینه‌جرک طراحی‌شده برای کنترل موقعیت ربات.}
 	\label{NN:tab:min_jerk_traj}
 	\centering
 	\begin{tabular}{|c|c|c|c|c|c|}
@@ -398,7 +398,7 @@
 	\subfloat[مسیرهای موقعیت مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_PositionsMinJerk.pdf}}\hfill
 	\subfloat[مسیرهای سرعت مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_VelocitiesMinJerk.pdf}}\hfill
 	\subfloat[پروفایل‌های گشتاور مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_TorquesMinJerk.pdf}}\hfill
-	\caption{نتایج تجربی کنترل موقعیا برای مسیر کمینه جرک. نواحی خاکستری روشن، بازه‌های وقوع عیب را نشان می‌دهند. نواحی خاکستری تیره، بازه اعمال گشتاور خارجی توسط دست بیمار را نشان می‌دهند.}
+	\caption{نتایج تجربی کنترل موقعیت برای مسیر کمینه جرک. نواحی خاکستری روشن، بازه‌های وقوع عیب را نشان می‌دهند. نواحی خاکستری تیره، بازه اعمال گشتاور خارجی توسط دست بیمار را نشان می‌دهند.}
 	\label{NN:fig:ExpResultsMinJerkStates}
 \end{figure*}
 
@@ -412,7 +412,7 @@
 	\subfloat[مسیرهای موقعیت مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_PositionsJoy.pdf}}\hfill
 	\subfloat[مسیرهای سرعت مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_VelocitiesJoy.pdf}}\hfill
 	\subfloat[پروفایل‌های گشتاور مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_TorquesJoy.pdf}}\hfill
-	\caption{نتایج تجربی کنترل موقعیت با تولید برخط پروفایل حرکت توسط جوی استیک.}
+	\caption{نتایج تجربی کنترل موقعیت با تولید برخط پروفایل حرکت توسط جوی‌استیک.}
 	\label{NN:fig:ExpResultsJoyStates}
 \end{figure*}
 
@@ -495,7 +495,7 @@
 	\hfill
 	\subfloat[ربات در تعامل فیزیکی با دست کاربر.\label{NN:fig:ForceControl_Envs_Rehab}]
 	{\includegraphics[width=0.31\textwidth]{../Figs/Chp5/ForceControl/Fig_ForceControl_Rehab_Detailed.jpg}}
-	\caption{سه سناریو در ارزیابی کنترل نیروی برهم‌کنش شامل تماس با محیط‌های صلب و الاستیک و تعامل فیزیکی انسان و ربات.}
+	\caption{سه سناریو در ارزیابی کنترل نیروی برهم‌کنش شامل تماس با محیط‌های صلب، الاستیک و تعامل فیزیکی انسان و ربات.}
 	\label{NN:fig:ForceControl_Envs}
 \end{figure}
 
