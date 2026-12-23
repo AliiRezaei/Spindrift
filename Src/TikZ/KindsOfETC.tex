@@ -169,7 +169,7 @@
 				% Functional blocks
 				\node[sensor block] (sensorA) at (1.15,8.50) {\scriptsize $y = h(\xi)$};
 				\node[observer block] (observerA) at (4.50,8.50) {{\scriptsize \lr{Co-located with sens.}}\\
-					\mbox{\scriptsize $\dot{\hat{x}} = A \hat{x} + B\hat{\psi} + H(y - \hat{y})$}\\
+					\mbox{\scriptsize $\dot{\hat{x}} = A \hat{x} + B\hat{\psi} + H\tilde{y}$}\\
 					{\scriptsize \lr{(continuous update)}}};
 				\node[controller block] (controllerA) at (9.78,8.50) {\scriptsize $u(\hat{r}_e) = - \mathrm{sat}_q\big(\hat{W}_c\sigma(\hat{V}_c \hat{r}_e)\big)$};
 				\node[plant block] (plantA) at (14.40,8.50) {{\scriptsize $\dot{\xi} = f\bigl(\xi, \mathrm{sat}(u_f)\bigr)$}};
@@ -261,7 +261,7 @@
 				\draw[continuous] (sensorA.east) -- (observerA.west);
 				
 				% Observer -> controller
-				\draw[discrete, thick] (observerA.east) -- (pushbuttonA.west);
+				\draw[continuous] (observerA.east) -- (pushbuttonA.west);
 				\draw[discrete] (pushbuttonA.east) -- (controllerA.west);
 
 				
@@ -314,7 +314,7 @@
 				\node[sensor block] (sensorB) at (1.15,4.00) {\scriptsize $y = h(\xi)$};
 				\node[observer block] (observerB) at (5.50,4.00)
 				{{\scriptsize \lr{Co-located with ctrl.}}\\
-					\mbox{\scriptsize $\dot{\hat{x}} = A \hat{x} + B\hat{\psi} + H(y - \hat{y})$}\\
+					\mbox{\scriptsize $\dot{\hat{x}}_e = A \hat{x}_e + B\hat{\psi}_e + H\tilde{y}_e$}\\
 					{\scriptsize \lr{(event-triggered update)}}};
 				\node[controller block] (controllerB) at (10.25,4.00) {\scriptsize $u(\hat{r}_e) = - \mathrm{sat}_q\big(\hat{W}_c\sigma(\hat{V}_c \hat{r}_e)\big)$};
 				\node[plant block] (plantB) at (14.40,4.00) {{\scriptsize $\dot{\xi} = f\bigl(\xi, \mathrm{sat}(u_f)\bigr)$}};
@@ -461,7 +461,7 @@
 				
 				
 				% Event-triggered measurement transmission to controller-side observer
-				\draw[discrete] (sensorB.east) -- (pushbuttonBO.west);
+				\draw[continuous] (sensorB.east) -- (pushbuttonBO.west);
 				\draw[discrete] (pushbuttonBO.east) -- (observerB.west);
 				
 				% Observer -> controller
@@ -487,6 +487,6 @@
 		\label{fig:etc-observer-at-controller}
 	\end{subfigure}
 	
-	\caption{دو معماری برای جانمایی رویتگر در کنترل رویداد-محور فیدبک خروجی: (آ) رویتگر هم‌مکان با سنسور، (ب) رویتگر هم‌مکان با کنترل‌کننده.}
+	\caption{دو معماری برای جانمایی رویتگر در کنترل رویدادمحور فیدبک خروجی: (آ) رویتگر هم‌مکان با سنسور، (ب) رویتگر هم‌مکان با کنترل‌کننده.}
 	\label{NN:fig:KindsOfETC}
 \end{figure}
