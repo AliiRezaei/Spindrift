@@ -1,9 +1,9 @@
 %کلمات کلیدی انگلیسی
-\latinkeywords{Resilient Control, Self-Driving Vehicle, Deep Neural Networks, Cyber Physical Syestems}
+\latinkeywords{Fault-tolerant control, event-triggered control, adaptive neural output-feedback control, actuator saturation and faults, wrist rehabilitation robot}
 %چکیده انگلیسی
 
 \en-abstract{
-This page is accurate translation from Persian abstract into English.
+This thesis presents an output-feedback fault-tolerant control method for a class of non-affine, non-canonical nonlinear systems with unknown dynamics, subject to input saturation and actuator faults. The existence of a solution to the control problem is established using the Implicit Function Theorem, and the ideal control law is approximated by neural networks. To address the limited state information inherent in output-feedback control, an adaptive-gain neural observer is employed. Actuator saturation is compensated for using a smooth approximation of the saturation function together with an auxiliary dynamic system, while preserving differentiability. First, the control architecture is developed in continuous time and then extended to an event-triggered framework through the introduction of a dynamic event-triggering mechanism. Stability analysis based on the direct Lyapunov method establishes that all closed-loop signals in both architectures are uniformly ultimately bounded. Furthermore, the inter-event times in the event-triggered architecture are bounded away from zero, thereby excluding Zeno behavior. The performance of the proposed method is evaluated through its implementation on a wrist rehabilitation robot. The independent joint control method achieves an average execution speed 5.695 times higher than that of the conventional field-oriented control algorithm. The maximum position tracking root mean square errors in the two experimental scenarios are 0.0875 and 0.2882 rad, respectively. In addition, admittance-based interaction force control is evaluated under three conditions including contact with a rigid environment, interaction with an elastic environment, and physical Human--Robot Interaction. The results show that, over the same time interval, the event-triggered architecture performs approximately one control update for every 13 updates of the continuous-time architecture.
 }
 %%%%%%%%%%%%%%%%%%%%% کدهای زیر را تغییر ندهید.
 
