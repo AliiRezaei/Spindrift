@@ -109,7 +109,136 @@
 
 در \cite{lai2020adaptive} مسئله کنترل تطبیقی تحمل‌پذیر در برابر عیب برای دسته‌ای از سیستم‌های غیرخطی شبکه عصبی با ساختار غیرکانونیکال بررسی شده است. ویژگی اصلی این دسته از سیستم‌ها، ضمنی بودن درجه نسبی\LTRfootnote{\lr{Implicit Relative Degree}} و ناشناخته بودن برخی پارامترهای دینامیکی است. نویسندگان دو مسئله ردیابی حالت و ردیابی خروجی را در حضور عیب عملگر بررسی کرده و با استفاده از یک ساختار تطبیقی مستقیم، سازوکارهای جبران عیب و عدم قطعیت پارامترها را توسعه داده‌اند. یکی از چالش‌های اساسی در این مطالعه، بررسی صفرهای دینامیکی\LTRfootnote{\lr{Zero Dynamics}} در حضور عیب عملگر است. برای ارزیابی کاربرد روش پیشنهادی، یک مثال کنترل سرعت موتور الکتریکی جریان مستقیم ارائه شده است.
 
-پژوهشگران در \cite{che2026fault} مسئله ردیابی تحمل‌پذیر در برابر عیب را برای یک وسیله نقلیه زیرآبی با دینامیک کاملاً کوپل‌شده و غیرافاین بررسی کرده‌اند. در این مطالعه، عیب‌های سکان\LTRfootnote{\lr{Rudder}} و پروانه\LTRfootnote{\lr{Propeller}} به‌عنوان اختلالات عملگر در نظر گرفته شده‌اند. به‌منظور مقابله با ساختار غیرافاین و کوپل‌شدگی دینامیکی، از قضیه مقدار میانگین شده است. سپس، یک روش یادگیری تقویتی مبتنی بر تکرار سیاست برخط\LTRfootnote{\lr{Online Policy Iteration}} برای طراحی کنترل‌کننده توسعه یافته است. در این ساختار، از یک شبکه منتقد\LTRfootnote{\lr{Critic Network}}  تک‌لایه برای تقریب تابع شاخص عملکرد استفاده شده است. 
+پژوهشگران در \cite{che2026fault} مسئله ردیابی تحمل‌پذیر در برابر عیب را برای یک وسیله نقلیه زیرآبی با دینامیک کاملاً کوپل‌شده و غیرافاین بررسی کرده‌اند. در این مطالعه، عیب‌های سکان\LTRfootnote{\lr{Rudder}} و پروانه\LTRfootnote{\lr{Propeller}} به‌عنوان اختلالات عملگر در نظر گرفته شده‌اند. به‌منظور مقابله با ساختار غیرافاین و کوپل‌شدگی دینامیکی، از قضیه مقدار میانگین شده است. سپس، یک روش یادگیری تقویتی مبتنی بر تکرار سیاست برخط\LTRfootnote{\lr{Online Policy Iteration}} برای طراحی کنترل‌کننده توسعه یافته است. در این ساختار، از یک شبکه منتقد\LTRfootnote{\lr{Critic Network}}  تک‌لایه برای تقریب تابع شاخص عملکرد استفاده شده است. به‌عنوان جمع‌بندی در جدول \ref{NN:tab:LiteratureComparison}، مقایسه پژوهش‌های پیشین با مطالعه حاضر آورده شده است.
+\begin{table}[!ht]
+	\centering
+	\caption{مقایسه پژوهش‌های پیشین با پژوهش حاضر از دیدگاه ساختار سیستم، نوع بازخورد، بررسی عیب و اشباع عملگر و رویدادمحور بودن.}
+	\label{NN:tab:LiteratureComparison}
+	\small
+	\renewcommand{\arraystretch}{1.4}
+	\setlength{\tabcolsep}{3pt}
+	
+	\begin{tabular}{
+			|>{\centering\arraybackslash}m{1.4cm}
+			|>{\centering\arraybackslash}m{4cm}
+			|>{\centering\arraybackslash}m{1.4cm}
+			|>{\centering\arraybackslash}m{1.4cm}
+			|>{\centering\arraybackslash}m{1.4cm}
+			|>{\centering\arraybackslash}m{1.4cm}
+			|>{\centering\arraybackslash}m{1.4cm}|
+		}
+		\hline
+		\textbf{پژوهش}
+		& \textbf{ساختار دینامیکی}
+		& \textbf{نوع بازخورد}
+		& \textbf{نیاز به دانش سیستم}
+		& \textbf{عیب عملگر}
+		& \textbf{اشباع ورودی}
+		& \textbf{رویداد محور}
+		\\
+		\hline
+		
+		\cite{bey2024finite}
+		& فیدبک خالص
+		& خروجی
+		& $\checkmark$
+		& $\checkmark$
+		& $\checkmark$
+		& $\checkmark$
+		\\
+		\hline
+		
+		\cite{yuan2025adaptive}
+		& غیرخطی عمومی
+		& خروجی
+		& $\times$
+		& $\checkmark$
+		& $\times$
+		& $\checkmark$
+		\\
+		\hline
+		
+		\cite{he2024decentralized}
+		& غیرخطی تأخیردار و بین‌اتصالی
+		& خروجی
+		& $\times$
+		& $\checkmark$
+		& $\times$
+		& $\checkmark$
+		\\
+		\hline
+		
+		\cite{wang2023event}
+		& غیرخطی عمومی
+		& مشخص نشده
+		& $\times$
+		& $\checkmark$
+		& $\checkmark$
+		& $\checkmark$
+		\\
+		\hline
+		
+		\cite{fang2022adaptive}
+		& غیرخطی چندورودی‌ـ‌چندخروجی
+		& خروجی
+		& $\checkmark$
+		& $\checkmark$
+		& $\checkmark$
+		& $\times$
+		\\
+		\hline
+		
+		\cite{yue2024adaptive}
+		& فیدبک غیرسخت‌گیرانه
+		& خروجی
+		& $\times$
+		& $\checkmark$
+		& $\times$
+		& $\times$
+		\\
+		\hline
+		
+		\cite{zhang2023adaptive}
+		& فیدبک خالص سوئیچ‌شونده
+		& خروجی
+		& $\checkmark$
+		& $\times$
+		& $\checkmark$
+		& $\times$
+		\\
+		\hline
+		
+		\cite{esfandiari2014adaptive}
+		& غیرافاین
+		& حالت و خروجی
+		& $\checkmark$
+		& $\times$
+		& $\checkmark$
+		& $\times$
+		\\
+		\hline
+		
+		\cite{lai2020adaptive}
+		& غیرکانونیکال
+		& حالت و خروجی
+		& $\checkmark$
+		& $\checkmark$
+		& $\times$
+		& $\times$
+		\\
+		\hline
+		
+		پژوهش حاضر
+		& غیرافاین و غیرکانونیکال
+		& خروجی
+		& $\times$
+		& $\checkmark$
+		& $\checkmark$
+		& $\checkmark$
+		\\
+		\hline
+	\end{tabular}
+\end{table}
 
 \section{اهداف، رویکرد و نوآوری}
 \label{NN:section:objectives_approach_contributions}
