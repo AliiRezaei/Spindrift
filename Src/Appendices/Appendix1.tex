@@ -22,13 +22,13 @@
 \input{../Src/TikZ/Micro}
 
 \subsection*{نرخ اجرا و ارتباط کنترل سطح بالا}
-تسک‌های اصلی میکروکنترلر و نرخ‌ اجرای آن‌ها در جدول \ref{tab:execution-rates} آورده شده‌اند. کنترل‌کننده سطح بالا در محیط \lr{MATLAB/Simulink} اجرا شده و فرمان گشتاور از طریق \lr{ROS2} و پروتکل سریال \lr{UART} به میکروکنترلر انتقال می‌یابد. در سمت میکروکنترلر، این فرمان به دستورات سطح پایین کنترل موتور تبدیل می‌شوند.
+تسک‌های اصلی میکروکنترلر و نرخ‌ اجرای آن‌ها در جدول \ref{NN:tab:execution_rates} آورده شده‌اند. کنترل‌کننده سطح بالا در محیط \lr{MATLAB/Simulink} اجرا شده و فرمان گشتاور از طریق \lr{ROS2} و پروتکل سریال \lr{UART} به میکروکنترلر انتقال می‌یابد. در سمت میکروکنترلر، این فرمان به دستورات سطح پایین کنترل موتور تبدیل می‌شوند.
 
 \begin{table}[!t]
 	\centering
 	\caption{نرخ‌های اسمی و محل اجرای تسک‌ها در آزمایش‌های کنترل پیوسته و رویداد محور.}
-	\label{tab:execution-rates}
-	\begin{tabular}{|c|c|c|c|}
+	\label{NN:tab:execution_rates}
+	\begin{tabularx}{\textwidth}{|*{1}{C|}c|*{1}{C|}c|}
 		\hline
 		\multirow{2}{*}{\textbf{تسک}} & \multirow{2}{*}{\textbf{محل اجرا}} &
 		\multicolumn{2}{c|}{\textbf{نرخ اجرا}} \\
@@ -40,7 +40,7 @@
 		دریافت فرمان گشتاور & میکروکنترلر & \(1\) کیلوهرتز & \(1\) کیلوهرتز \\ \hline
 		رویتگر و کنترل‌کننده سطح بالا & رایانه میزبان & نامعلوم (حداکثر \(1\) کیلوهرتز) & \(1\) کیلوهرتز \\
 		\hline
-	\end{tabular}
+	\end{tabularx}
 \end{table}
 
 \section*{عملگرها و انکودر مغناطیسی}
@@ -50,7 +50,7 @@
 	\centering
 	\caption{مشخصات  موتور \lr{XM9025GB-SR} ساخت شرکت \lr{DualSky}.}
 	\label{tab:motor-specification}
-	\begin{tabular}{|c|c|c|}
+	\begin{tabularx}{\textwidth}{|*{3}{C|}}
 		\hline
 		\textbf{مشخصه} & \textbf{مقدار} & \textbf{واحد} \\
 		\hline
@@ -66,7 +66,7 @@
 		\hline
 		مقاومت فاز & \(34.3\) & اهم \\
 		\hline
-	\end{tabular}
+	\end{tabularx}
 \end{table}
 
 \begin{figure}[!t]
