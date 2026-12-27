@@ -1,4 +1,4 @@
-\chapter{کنترل رویداد‌محور}
+\chapter{کنترل عصبی-تطبیقی مبتنی بر رویداد}
 \label{NN:chapter:EventTriggeredControl}
 
 \section{مقدمه}
@@ -57,7 +57,7 @@
 \(t_k<t\leq t_{k+1}\)
 که به‌عنوان بازه گذر\LTRfootnote{\lr{Flow interval}} شناخته می‌شود، تغییر نمی‌کند و همان مقدار 
 \(\hat{r}(t_k)\)
-را از طریق یک نگهدارنده مرتبه صفر\LTRfootnote{Zero-Order Holder (ZOH)} حفظ می‌کند. در بازه گذر، خطای فعال‌سازی رویداد با 
+را از طریق یک نگهدارنده مرتبه صفر حفظ می‌کند. در بازه گذر، خطای فعال‌سازی رویداد با 
 \(\mathcal{E}\)
 نشان داده شده و به‌فرم زیر تعریف می‌شود:
 \begin{equation}
@@ -292,12 +292,16 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 \(\omega^\ast\)
 بایستی سیگنال رگرسور 
 \(\Gamma_s\|\hat{r}\|\|\mathcal{E}\|\)
-در \eqref{NN:eq:TrigCond} تحریک پایا\LTRfootnote{\lr{Persistency excitation}} باشد.
+در \eqref{NN:eq:TrigCond} تحریک پایا\LTRfootnote{\lr{Persistency excitation}} باشد. یک نکته قابل توجه این است که، مکانیزم تحریک رویداد پیشنهادشده در مشابه \eqref{NN:eq:TrigCond_ast} بوده و فرض دردسترس بودن ثوابت استفاده‌شده در آستانه تحریک ایده‌آل را لحاظ می‌کند. علاوه‌براین، رویکرد پیشنهادی در \eqref{NN:eq:TrigCond}، به‌کمک پارامتر طراحی
+\(\alpha_0\)
+از تکین شدن 
+\(\sigma_{tr}\)
+جلوگیری می‌کند. این درحالی است که در ، تضمینی برای تکینگی آستانه تحریک ارائه نشده است. با این وجود، روش‌ پیشنهادی در ، از یک آستانه تحریک استاتیک استفاده می‌کند که در مواردی می‌تواند به یک انتخاب محافظه‌کارانه منجر شود. منظور از استاتیک بودن، این است که آستانه تحریک به‌صورت حاصلضرب یک ضریب ثابت در خطای ردیابی یا سطح لغزش انتخاب می‌شود.
 
 
 \section{تحلیل همگرایی و پایداری} \label{NN:section:ETCStabilityAnalysis}
 
-یک سیستم دینامیکی ضربه‌ای\LTRfootnote{\lr{Impulsive dynamical system}} غیرخطی با شرایط اولیه
+یک سیستم دینامیکی ضربه‌ای غیرخطی با شرایط اولیه
 \(\chi(0)=\chi_0\)
 را در نظر بگیرید که به‌صورت زیر
 بیان می‌شود:
@@ -787,7 +791,8 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 \end{remark}
 
 \section{پدیده زنو} 
-\label{NN:section:ETCZenoBehavior}	در این بخش، وجود یک کران پایین مثبت و غیرصفر برای فواصل زمانی بین رویدادها\LTRfootnote{\lr{Inter-event times}}، بررسی می‌شود. این موضوع برای نشان دادن برحذر بودن ساختار کنترل رویداد محور پیشنهادی از پدیده زنو\LTRfootnote{\lr{Zeno behavior}} ضروری است. درواقع بایستی این اطمینان حاصل گردد که در مدت زمان محدود، تعداد رویدادها نیز محدود هستند.
+\label{NN:section:ETCZenoBehavior}	
+در این بخش، وجود یک کران پایین مثبت و غیرصفر برای فواصل زمانی بین رویدادها\LTRfootnote{\lr{Inter-event times}}، بررسی می‌شود. این موضوع برای نشان دادن برحذر بودن ساختار کنترل رویداد محور پیشنهادی از پدیده زنو ضروری است. درواقع بایستی این اطمینان حاصل گردد که در مدت زمان محدود، تعداد رویدادها نیز محدود هستند.
 
 
 \begin{theorem}
@@ -854,7 +859,8 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 			\|\Pi_{\Lambda}\|\|B\|\big( \tilde{W}_{o, \max} \bar{\sigma} + \bar{\nu}_o \big)
 		\end{bmatrix}.
 		\label{NN:eq:Zeno_A_B}
-	\end{equation}		با استفاده از لم مقایسه\LTRfootnote{\lr{Comparison lemma}}\cite{khalil2002nonlinear} کران بالای پاسخ ناتساوی دیفرانسیلی \eqref{NN:eq:Zeno_e_ineq1} با شرط اولیه $\mathcal{E}^{+}=0$ در لحظه $t=t_k$، به‌صورت زیر محاسبه می‌شود:
+	\end{equation}		
+با استفاده از لم مقایسه\cite{khalil2002nonlinear} کران بالای پاسخ ناتساوی دیفرانسیلی \eqref{NN:eq:Zeno_e_ineq1} با شرط اولیه $\mathcal{E}^{+}=0$ در لحظه $t=t_k$، به‌صورت زیر محاسبه می‌شود:
 	\begin{equation}
 		\begin{aligned}
 			\|\mathcal{E}\|
@@ -907,7 +913,7 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 \(\hat{\omega}_0 = 1\)
 درنظر گرفته می‌شوند.
 
-شکل \ref{NN:fig:SimResultsETC} نتایج شبیه‌سازی کنترل رویدادمحور را در بازه زمانی $40$ ثانیه نشان می‌دهد. مطابق شکل \ref{NN:fig:SystemOutput_ETC}، خروجی واقعی سیستم پس از سپری شدن پاسخ گذرای تقریبا \(0.5\) ثانیه‌ای، مسیر مرجع را با دقت مناسبی دنبال می‌کند. همچنین، خروجی تخمین‌زده‌شده توسط رویتگر تقریباً با خروجی واقعی منطبق است. این موضوع در شکل \ref{NN:fig:OutputTrackingError_ETC} نیز مشهود است. به‌طوری‌که خطای ردیابی پس از پاسخ گذرای اولیه به مقادیر کوچکی در اطراف صفر محدود می‌شود. از سوی دیگر، شکل \ref{NN:fig:ObserverSecondState_ETC} انطباق مناسب حالت دوم رویتگر با مشتق سیگنال مرجع را نشان می‌دهد. همچنین، خطای رویتگر در شکل \ref{NN:fig:ObservationError_ETC} پس از پاسخ گذرای اولیه در مقیاس $10^{-3}$ باقی می‌ماند. از منظر عملکرد کنترلی، شکل \ref{NN:fig:ControlSignal_ETC} نشان می‌دهد که سیگنال ورودی در تمام مدت شبیه‌سازی از حدود مجاز تعیین‌شده تجاوز نمی‌کند، هرچند در برخی زمان‌ها به مرز اشباع ورودی نزدیک می‌شود. افزون بر این، مطابق شکل \ref{NN:fig:EventSampledSlidingSurface_ETC}، سطح لغزش نمونه‌برداری‌شده پس از پاسخ گذرای ابتدایی در محدوده کوچکی پیرامون صفر باقی می‌ماند. در شکل \ref{NN:fig:SystemExternalInternalDynamics_ETC}، متغیرهای حالت سیستم اصلی $\xi_1$ و $\xi_2$ در تمام بازه شبیه‌سازی کراندار باقی می‌مانند و متغیر دینامیک داخلی $\eta$ نیز پس از یک پاسخ گذرای کوتاه به صفر همگرا می‌شود.
+شکل‌های \ref{NN:fig:SimResultsETC_1} و \ref{NN:fig:SimResultsETC_2} نتایج شبیه‌سازی کنترل رویدادمحور را در بازه زمانی $40$ ثانیه نشان می‌دهد. مطابق شکل \ref{NN:fig:SystemOutput_ETC}، خروجی واقعی سیستم پس از سپری شدن پاسخ گذرای تقریبا \(0.5\) ثانیه‌ای، مسیر مرجع را با دقت مناسبی دنبال می‌کند. همچنین، خروجی تخمین‌زده‌شده توسط رویتگر تقریباً با خروجی واقعی منطبق است. این موضوع در شکل \ref{NN:fig:OutputTrackingError_ETC} نیز مشهود است. به‌طوری‌که خطای ردیابی پس از پاسخ گذرای اولیه به مقادیر کوچکی در اطراف صفر محدود می‌شود. از سوی دیگر، شکل \ref{NN:fig:ObserverSecondState_ETC} انطباق مناسب حالت دوم رویتگر با مشتق سیگنال مرجع را نشان می‌دهد. همچنین، خطای رویتگر در شکل \ref{NN:fig:ObservationError_ETC} پس از پاسخ گذرای اولیه در مقیاس $10^{-3}$ باقی می‌ماند. از منظر عملکرد کنترلی، شکل \ref{NN:fig:ControlSignal_ETC} نشان می‌دهد که سیگنال ورودی در تمام مدت شبیه‌سازی از حدود مجاز تعیین‌شده تجاوز نمی‌کند، هرچند در برخی زمان‌ها به مرز اشباع ورودی نزدیک می‌شود. افزون بر این، مطابق شکل \ref{NN:fig:SlidingSurface_ETC}، سطح لغزش نمونه‌برداری‌شده پس از پاسخ گذرای ابتدایی در محدوده کوچکی پیرامون صفر باقی می‌ماند. در شکل \ref{NN:fig:SystemExternalInternalDynamics_ETC}، متغیرهای حالت سیستم اصلی $\xi_1$ و $\xi_2$ در تمام بازه شبیه‌سازی کراندار باقی می‌مانند و متغیر دینامیک داخلی $\eta$ نیز پس از یک پاسخ گذرای کوتاه به صفر همگرا می‌شود.
 
 در شکل \ref{NN:fig:EventError_ETC}، اندازه خطای رویداد در مقایسه با آستانه تحریک متناظر نمایش داده شده است. همان‌طور که مشاهده می‌شود، این خطا در طول شبیه‌سازی از آستانه تعیین‌شده تجاوز نمی‌کند و با وقوع هر رویداد، مقدار آن مجدداً کاهش می‌یابد. این ویژگی در شکل \ref{NN:fig:InterEventTimes_ETC} نیز قابل مشاهده است. فاصله زمانی میان رویدادهای متوالی ثابت نیست و متناسب با شرایط دینامیکی سیستم تغییر می‌کند. در بازه‌هایی که تغییرات سیگنال‌ها محسوس‌تر است، رویدادها با فاصله زمانی کوتاه‌تری رخ می‌دهند، درحالی‌که در بازه‌های دارای تغییرات محدودتر، فاصله میان رویدادها افزایش می‌یابد به‌طوری که بیشترین فاصله زمانی بین دو رویداد متوالی 
 \(0.354\)
@@ -919,24 +925,34 @@ W_c \sigma(V_c \hat{r}) - \gamma\mathrm{sat}_q(\hat{W}_c \sigma(\hat{V}_c \hat{r
 
 \begin{figure*}[!t]
 	\centering
-	\subfloat[\label{NN:fig:SystemOutput_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_SystemOutput_ETC.pdf}}\hfill
-	\subfloat[\label{NN:fig:ControlSignal_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_ControlSignal_ETC.pdf}}\hfill
-	\subfloat[\label{NN:fig:EventSampledSlidingSurface_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_EventSampledSlidingSurface_ETC.pdf}}
+	\subfloat[خروجی اندازه‌گیری‌شده، مرجع و تخمین متناظر\label{NN:fig:SystemOutput_ETC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp4/Fig_Sim_SystemOutput_ETC.pdf}}\hfill
+	\subfloat[سطح لغزش نمونه‌برداری‌شده\label{NN:fig:SlidingSurface_ETC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp4/Fig_Sim_EventSampledSlidingSurface_ETC.pdf}}
 	
 	\vfill
 	
-	\subfloat[\label{NN:fig:ObserverSecondState_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_ObserverSecondState_ETC.pdf}}\hfill
-	\subfloat[\label{NN:fig:EventError_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_EventError_ETC.pdf}}\hfill
-	\subfloat[\label{NN:fig:OutputTrackingError_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_OutputTrackingError_ETC.pdf}}
+	\subfloat[حالت دوم رویتگر و مشتق خروجی\label{NN:fig:ObserverSecondState_ETC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp4/Fig_Sim_ObserverSecondState_ETC.pdf}}\hfill
+	\subfloat[خطای ردیابی\label{NN:fig:OutputTrackingError_ETC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp4/Fig_Sim_OutputTrackingError_ETC.pdf}}
 	
 	\vfill
 	
-	\subfloat[\label{NN:fig:SystemExternalInternalDynamics_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_SystemExternalInternalDynamics_ETC.pdf}}\hfill
-	\subfloat[\label{NN:fig:InterEventTimes_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_InterEventTimes_ETC.pdf}}\hfill
-	\subfloat[\label{NN:fig:ObservationError_ETC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp4/Fig_Sim_ObservationError_ETC.pdf}}
+	\subfloat[حالت‌های سیستم اصلی\label{NN:fig:SystemExternalInternalDynamics_ETC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp4/Fig_Sim_SystemExternalInternalDynamics_ETC.pdf}}\hfill
+	\subfloat[خطای رویتگر\label{NN:fig:ObservationError_ETC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp4/Fig_Sim_ObservationError_ETC.pdf}}
 	
-	\caption{نتایج شبیه‌سازی کنترل رویداد محور: (آ) خروجی اندازه‌گیری‌شده، مرجع و تخمین متناظر، (ب) ورودی کنترلی، (ج) سطح لغزش نمونه‌برداری‌شده، (د) حالت دوم رویتگر و مشتق خروجی، (ه) خطای رویداد، (و) خطای ردیابی، (ز) حالت‌های سیستم اصلی، (ح) زمان بین دو رویداد متوالی، (ط) خطای رویتگر.}
-	\label{NN:fig:SimResultsETC}
+	\caption{نتایج شبیه‌سازی کنترل‌کننده رویدادمحور: خروجی و حالت‌های سیستم و رویتگر، به‌همراه عملکرد ردیابی و تخمین.}
+	\label{NN:fig:SimResultsETC_1}
+\end{figure*}
+
+\begin{figure*}[!t]
+	\centering
+	\subfloat[خطای رویداد\label{NN:fig:EventError_ETC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp4/Fig_Sim_EventError_ETC.pdf}}\hfill
+	\subfloat[زمان بین دو رویداد متوالی\label{NN:fig:InterEventTimes_ETC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp4/Fig_Sim_InterEventTimes_ETC.pdf}}
+	
+	\vfill
+	
+	\subfloat[ورودی کنترلی\label{NN:fig:ControlSignal_ETC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp4/Fig_Sim_ControlSignal_ETC.pdf}}
+	
+	\caption{نتایج شبیه‌سازی کنترل‌کننده رویدادمحور: خطای رویداد، زمان بین دو رویداد متوالی و سیگنال کنترلی.}
+	\label{NN:fig:SimResultsETC_2}
 \end{figure*}
 
 \begin{table*}[!t]

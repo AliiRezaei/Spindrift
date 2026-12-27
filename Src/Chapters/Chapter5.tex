@@ -1,4 +1,4 @@
-\chapter{پیاده‌سازی}
+\chapter{مطالعه موردی: پیاده‌سازی بر روی ربات توانبخشی مچ دست}
 \label{NN:chapter:Implementation}
 
 \section{مقدمه}
@@ -206,16 +206,25 @@
 
 دامنه خطای تخمین خروجی در هر دو ساختار تقریباً یکسان است. همچنین، با صرف‌نظر از رفتار گذرا، خطای ردیابی در حالت ماندگار در هر دو روش دامنه مشابهی دارد. در کل بازه زمانی $t\in[0,10]$، مقدار مجذور میانگین مربعات خطای ردیابی برای دو سیگنال $e_{\rho_2}$ و $e_{\rho_3}$ به‌ترتیب برابر با $0.1298$ و $0.2268$ رادیان است. این مقادیر، اختلاف اندک عملکرد دو ساختار را از نظر خطای ردیابی نشان می‌دهند. در مقابل، دامنه سیگنال‌های $\hat{r}_{\rho_2}$ و $\hat{r}_{\rho_3}$ در شکل \ref{NN:fig:MotorControlResults_r_hat} تفاوت قابل‌توجهی دارد؛ به‌طوری‌که مقدار آن در ساختار \(\rho_3\backslash\mathrm{FOC}\) بیشتر است. علت این تفاوت آن است که در ساختار اخیر، علاوه بر موقعیت و سرعت، شتاب تخمین‌زده‌شده، مطابق شکل \ref{NN:fig:MotorControlResults_Acc}، نیز در طراحی کنترل‌کننده دخیل است.
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
 	\centering
-	\subfloat[موقعیت موتور]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_MotorPos.pdf}}\hfill
-	\subfloat[سرعت تخمینی و مرجع]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_MotorVel.pdf}}\hfill
-	\subfloat[شتاب تخمینی و مرجع\label{NN:fig:MotorControlResults_Acc}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_MotorAcc.pdf}}\vfill
-	\subfloat[سطح لغزش\label{NN:fig:MotorControlResults_r_hat}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_r_hat.pdf}}\hfill
-	\subfloat[خطای ردیابی]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_e.pdf}}\hfill
-	\subfloat[خطای تخمین حالت]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_y_tilde.pdf}}\vfill
-	\subfloat[فرمان گشتاور\label{NN:fig:MotorControlResults_u}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_u.pdf}}\hspace{0.02\textwidth}%
-	\subfloat[فرمان ولتاژ\label{NN:fig:MotorControlResults_vq}]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_vq.pdf}}\vfill
+	\subfloat[موقعیت موتور]{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_MotorPos.pdf}}\hfill
+	\subfloat[سرعت تخمینی و مرجع]{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_MotorVel.pdf}}
+	
+	\vfill
+	
+	\subfloat[شتاب تخمینی و مرجع\label{NN:fig:MotorControlResults_Acc}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_MotorAcc.pdf}}\hfill
+	\subfloat[سطح لغزش\label{NN:fig:MotorControlResults_r_hat}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_r_hat.pdf}}
+	
+	\vfill
+	
+	\subfloat[خطای ردیابی]{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_e.pdf}}\hfill
+	\subfloat[خطای تخمین حالت]{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_y_tilde.pdf}}
+	
+	\vfill
+	
+	\subfloat[فرمان گشتاور\label{NN:fig:MotorControlResults_u}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_u.pdf}}\hfill
+	\subfloat[فرمان ولتاژ\label{NN:fig:MotorControlResults_vq}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/MotorControl/Fig_Exp_vq.pdf}}
 	\caption{نتایج تجربی کنترل مستقل موتور \lr{XM9025GB-SR} با دو ساختار کنترلی متفاوت. ناحیه خاکستری، بازه وقوع عیب عملگر را نشان می‌دهد.}
 	\label{NN:fig:MotorControlResults}
 \end{figure*}
@@ -411,29 +420,35 @@
 \subsection{مسیر کمینه جرک از پیش تعیین‌شده} 
 \label{NN:subsection:ExperimentalPosControlMinJerk}
 
-در سناریوی نخست، حالت‌های اولیه ربات به‌صورت \(q(0)=[0, 0, 0.1495]^T\)، \(\dot{q}(0)=[0, 0, 0]^T\) انتخاب شده‌اند. شکل \ref{NN:fig:ExpResultsMinJerkStates} موقعیت‌ها و سرعت‌های واقعی و تخمین‌زده‌شده مفاصل را در کنار مسیرهای مطلوب نشان می‌دهد. نواحی خاکستری روشن، بازه‌های وقوع عیب را نشان می‌دهند. پس از وقوع هر عیب، عملکرد ردیابی رضایت‌بخش باقی می‌ماند و پاسخ حلقه‌بسته پایدار است. عدم مشاهده رفتار گذرایی در لحظه وقوع خطا نشان می‌دهد که کنترل‌کننده به‌سرعت خود را با کاهش اثربخشی عملگر تطبیق می‌دهد، بدون آنکه موجب نوسانات ماندگار، دریفت یا بایاس شود. از آنجا که تنها موقعیت مفاصل اندازه‌گیری می‌شود، سرعت‌ها توسط رویتگر تخمین زده می‌شوند. در طول بازه $t\in[64,80] s$، ناحیه خاکستری تیره، یک گشتاور برهم‌کنش خارجی اعمال می‌شود. کنترل‌کننده اغتشاش افزوده را جبران می‌کند و مسیرها پس از پایان برهم‌کنش به‌سرعت بازیابی می‌شوند. تمامی گشتاورهای اعمال‌شده در محدوده‌های تعیین‌شده باقی می‌مانند.
+در سناریوی نخست، حالت‌های اولیه ربات به‌صورت \(q(0)=[0, 0, 0.1495]^T\)، \(\dot{q}(0)=[0, 0, 0]^T\) انتخاب شده‌اند. شکل \ref{NN:fig:ExpResultsMinJerkStates} موقعیت‌ها و سرعت‌های واقعی و تخمین‌زده‌شده مفاصل را در کنار مسیرهای مطلوب نشان می‌دهد. نواحی خاکستری روشن، بازه‌های وقوع عیب را نشان می‌دهند. پس از وقوع هر عیب، عملکرد ردیابی رضایت‌بخش باقی می‌ماند و پاسخ حلقه‌بسته پایدار است. عدم مشاهده رفتار گذرایی در لحظه وقوع خطا نشان می‌دهد که کنترل‌کننده به‌سرعت خود را با کاهش اثربخشی عملگر تطبیق می‌دهد، بدون آنکه موجب نوسانات ماندگار، دریفت یا بایاس شود. از آنجا که تنها موقعیت مفاصل اندازه‌گیری می‌شود، سرعت‌ها توسط رویتگر تخمین زده می‌شوند. در طول بازه $t\in[64,80] s$، ناحیه خاکستری تیره، یک گشتاور برهم‌کنش خارجی اعمال می‌شود. کنترل‌کننده اغتشاش افزوده را جبران می‌کند و مسیرها پس از پایان برهم‌کنش به‌سرعت بازیابی می‌شوند. تمامی گشتاورهای اعمال‌شده در شکل \ref{NN:fig:ExpResultsControlSignals_1} آورده شده‌اند که در محدوده‌های تعیین‌شده باقی می‌مانند.
 
 \begin{figure*}[htbp]
 	\centering
-	\subfloat[مسیرهای موقعیت مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_PositionsMinJerk.pdf}}\hfill
-	\subfloat[مسیرهای سرعت مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_VelocitiesMinJerk.pdf}}\hfill
-	\subfloat[پروفایل‌های گشتاور مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_TorquesMinJerk.pdf}}\hfill
-	\caption{نتایج تجربی کنترل موقعیت برای مسیر کمینه جرک. نواحی خاکستری روشن، بازه‌های وقوع عیب را نشان می‌دهند. نواحی خاکستری تیره، بازه اعمال گشتاور خارجی توسط دست بیمار را نشان می‌دهند.}
+	\subfloat[مسیرهای موقعیت مفاصل]{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/Exp/Fig_Exp_PositionsMinJerk.pdf}}\hfill
+	\subfloat[مسیرهای سرعت مفاصل]{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/Exp/Fig_Exp_VelocitiesMinJerk.pdf}}\hfill
+	\caption{نتایج تجربی کنترل موقعیت: مسیرهای موقعیت و سرعت مفاصل برای مسیر کمینه جرک.}
 	\label{NN:fig:ExpResultsMinJerkStates}
 \end{figure*}
 
 \subsection{تولید برخط مسیر به‌وسیله جوی‌استیک} 
 \label{NN:subsection:ExperimentalPosControlJoy}
 
-در سناریوی دوم، ربات با حالت‌های اولیه \(q(0)=[0.4130, 0.1958, 0.0869]^T\)، \(\dot{q}(0)=[0, 0, 0]^T\) شروع به کار می‌کند. شکل \ref{NN:fig:ExpResultsJoyStates} موقعیت‌های واقعی ربات، حالت‌های تخمین‌زده‌شده و مراجع تولیدشده توسط جوی‌استیک را با یکدیگر مقایسه می‌کند. با وجود مرجع غیرهموار و با تغییرات سریع، ردیابی قابل‌قبول خروجی و پاسخ‌های گذرای محدود مشاهده می‌شوند. به دلیل تغییرات سریع در سرعت‌های مرجع، ردیابی کامل سرعت حاصل نمی‌شود. این امر در کنترل بازخورد خروجی مورد انتظار و قابل‌قبول است. هدف اصلی، حفظ ردیابی مناسب خروجی در عین تضمین کران‌داری سایر حالت‌ها است \cite{wang2024adaptive}.
+در سناریوی دوم، ربات با حالت‌های اولیه \(q(0)=[0.4130, 0.1958, 0.0869]^T\)، \(\dot{q}(0)=[0, 0, 0]^T\) شروع به کار می‌کند. شکل \ref{NN:fig:ExpResultsJoyStates} موقعیت‌های واقعی ربات، حالت‌های تخمین‌زده‌شده و مراجع تولیدشده توسط جوی‌استیک را با یکدیگر مقایسه می‌کند. با وجود مرجع غیرهموار و با تغییرات سریع، ردیابی قابل‌قبول خروجی و پاسخ‌های گذرای محدود مشاهده می‌شوند. به دلیل تغییرات سریع در سرعت‌های مرجع، ردیابی کامل سرعت حاصل نمی‌شود. این امر در کنترل بازخورد خروجی مورد انتظار و قابل‌قبول است. هدف اصلی، حفظ ردیابی مناسب خروجی در عین تضمین کران‌داری سایر حالت‌ها است \cite{wang2024adaptive}. همچنین، تمامی گشتاورهای اعمال‌شده در شکل \ref{NN:fig:ExpResultsControlSignals_2} آورده شده‌اند که مشابه سناریوی قبلی، در محدوده‌های تعیین‌شده باقی می‌مانند.
 
-\begin{figure*}[htbp]
+\begin{figure*}[!t]
 	\centering
-	\subfloat[مسیرهای موقعیت مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_PositionsJoy.pdf}}\hfill
-	\subfloat[مسیرهای سرعت مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_VelocitiesJoy.pdf}}\hfill
-	\subfloat[پروفایل‌های گشتاور مفاصل]{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/Exp/Fig_Exp_TorquesJoy.pdf}}\hfill
-	\caption{نتایج تجربی کنترل موقعیت با تولید برخط پروفایل حرکت توسط جوی‌استیک.}
+	\subfloat[مسیرهای موقعیت مفاصل]{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/Exp/Fig_Exp_PositionsJoy.pdf}}\hfill
+	\subfloat[مسیرهای سرعت مفاصل]{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/Exp/Fig_Exp_VelocitiesJoy.pdf}}
+	\caption{نتایج تجربی کنترل موقعیت: مسیرهای موقعیت و سرعت مفاصل برای تولید برخط پروفایل حرکت توسط جوی‌استیک.}
 	\label{NN:fig:ExpResultsJoyStates}
+\end{figure*}
+
+\begin{figure*}[!t]
+	\centering
+	\subfloat[مسیر کمینه جرک\label{NN:fig:ExpResultsControlSignals_1}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/Exp/Fig_Exp_TorquesMinJerk.pdf}}\hfill
+	\subfloat[\label{NN:fig:ExpResultsControlSignals_2}تولید برخط پروفایل حرکت توسط جوی‌استیک]{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/Exp/Fig_Exp_TorquesJoy.pdf}}\hfill
+	\caption{نتایج تجربی کنترل موقعیت: پروفایل‌های گشتاور مفاصل برای هر دو سناریو.}
+	\label{NN:fig:ExpResultsControlSignals}
 \end{figure*}
 
 \input{../Src/TikZ/ForceControlBD}
@@ -441,7 +456,7 @@
 \section{کنترل در حین تعامل}
 \label{NN:section:InteractiveControl}
 
-کنترل موقعیت به‌تنهایی برای توصیف کامل عملکرد یک ربات توانبخشی کافی نیست، زیرا در حین تعامل فیزیکی ربات با انسان \LTRfootnote{\lr{physical Human Robot Interaction (pHRI)}} یا محیط، نیروی اعمال‌شده در نقطه تماس نیز اهمیت قابل توجهی دارد. برای مثال، هنگامی که ربات در تماس با یک محیط صلب قرار می‌گیرد، امکان ادامه حرکت در جهت تماس محدود می‌شود. در مقابل، در برخورد با یک محیط الاستیک، تغییر شکل محیط می‌تواند موجب ایجاد نیروی وابسته به جابه‌جایی شود. همچنین، در تعامل مستقیم با اندام انسان، ویژگی‌های مکانیکی و میزان مشارکت کاربر بر پاسخ دینامیکی سیستم تأثیر می‌گذارند. بنابراین، ارزیابی عملکرد کنترل‌کننده در شرایط تعامل فیزیکی، مکمل مهمی برای آزمایش‌های ردیابی موقعیت محسوب می‌شود. به‌منظور بررسی قابلیت کنترل نیروی برهم‌کنش، از یک معماری کنترلی شامل دو حلقه داخلی و بیرونی استفاده شده است. در این ساختار، حلقه بیرونی وظیفه تنظیم نیروی برهم‌کنش و تولید مرجع حرکتی را بر عهده دارد، درحالی‌که حلقه داخلی موقعیت تولیدشده را دنبال می‌کند. کنترل‌کننده موقعیت در حلقه داخلی می‌تواند در دو ساختار پیوسته و رویدادمحور که در فصول قبل پیشنهاد شدند، اجرا شود.
+کنترل موقعیت به‌تنهایی برای توصیف کامل عملکرد یک ربات توانبخشی کافی نیست، زیرا در حین تعامل فیزیکی ربات با انسان یا محیط، نیروی اعمال‌شده در نقطه تماس نیز اهمیت قابل توجهی دارد. برای مثال، هنگامی که ربات در تماس با یک محیط صلب قرار می‌گیرد، امکان ادامه حرکت در جهت تماس محدود می‌شود. در مقابل، در برخورد با یک محیط الاستیک، تغییر شکل محیط می‌تواند موجب ایجاد نیروی وابسته به جابه‌جایی شود. همچنین، در تعامل مستقیم با اندام انسان، ویژگی‌های مکانیکی و میزان مشارکت کاربر بر پاسخ دینامیکی سیستم تأثیر می‌گذارند. بنابراین، ارزیابی عملکرد کنترل‌کننده در شرایط تعامل فیزیکی، مکمل مهمی برای آزمایش‌های ردیابی موقعیت محسوب می‌شود. به‌منظور بررسی قابلیت کنترل نیروی برهم‌کنش، از یک معماری کنترلی شامل دو حلقه داخلی و بیرونی استفاده شده است. در این ساختار، حلقه بیرونی وظیفه تنظیم نیروی برهم‌کنش و تولید مرجع حرکتی را بر عهده دارد، درحالی‌که حلقه داخلی موقعیت تولیدشده را دنبال می‌کند. کنترل‌کننده موقعیت در حلقه داخلی می‌تواند در دو ساختار پیوسته و رویدادمحور که در فصول قبل پیشنهاد شدند، اجرا شود.
 
 همان‌طور که در شکل \ref{NN:fig:ForceControl_BlockDiagram} نشان داده‌شده است، در حلقه بیرونی، از یک مدل مجازی جرم-فنر-میرایی برای تولید مرجع حرکت استفاده می‌شود. ایده اصلی آن است که اختلاف بین نیروی مطلوب و نیروی اندازه‌گیری‌شده به یک پاسخ حرکتی مناسب تبدیل شود. اگر نیروی مطلوب و نیروی اندازه‌گیری‌شده در نقطه تماس به‌ترتیب با $f_d$ و $f_e$ نمایش داده شوند، با در نظر گرفتن مدل مجازی، رفتار حلقه بیرونی به‌صورت زیر تعریف می‌شود:
 
@@ -489,7 +504,7 @@
 \(f_d\)
 اسکالر بوده و به‌ترتیب نیروی برهم‌کنش و نیروی مطلوب را در راستای حرکتی مفصل سوم نشان می‌دهند.
 
-از دیدگاه ساختار ورودی و خروجی، معماری فوق از نوع کنترل ادمیتانس\LTRfootnote{\lr{Admittance Control}} است، زیرا نیروی برهم‌کنش به‌عنوان ورودی حلقه بیرونی دریافت شده و مرجع حرکت به‌عنوان خروجی تولید می‌شود. استفاده از این ساختار در سیستم‌های تعامل فیزیکی انسان-ربات، امکان تعیین رفتار مکانیکی مطلوب از طریق تنظیم پارامترهای مجازی را فراهم می‌کند. به‌منظور بررسی عملکرد این معماری، سه آزمایش متفاوت از تعامل ربات با محیط درحضور و در غیاب عیب عملگر و کنترل پیوسته و رویدادمحور در نظر گرفته شده است. در آزمایش نخست، یک مانع صلب در نزدیکی مجری نهایی ربات قرار گرفته و نیروی مطلوب به‌صورت پله اعمال می‌شود. در آزمایش دوم، حرکت مجری نهایی ربات با استفاده از یک عنصر الاستیک محدود شده و مرجع نیرو به‌صورت پالسی انتخاب می‌شود. در آزمایش سوم، تعامل مستقیم فیزیکی با دست کاربر برقرار شده و یک مرجع نیروی سینوسی به سیستم اعمال می‌شود. نمای کلی این سه وضعیت آزمایشگاهی در شکل \ref{NN:fig:ForceControl_Envs} ارائه شده است. پارامترهای طراحی برای هر سه سناریو به‌صورت
+از دیدگاه ساختار ورودی و خروجی، معماری فوق از نوع کنترل ادمیتانس است، زیرا نیروی برهم‌کنش به‌عنوان ورودی حلقه بیرونی دریافت شده و مرجع حرکت به‌عنوان خروجی تولید می‌شود. استفاده از این ساختار در سیستم‌های تعامل فیزیکی انسان-ربات، امکان تعیین رفتار مکانیکی مطلوب از طریق تنظیم پارامترهای مجازی را فراهم می‌کند. به‌منظور بررسی عملکرد این معماری، سه آزمایش متفاوت از تعامل ربات با محیط درحضور و در غیاب عیب عملگر و کنترل پیوسته و رویدادمحور در نظر گرفته شده است. در آزمایش نخست، یک مانع صلب در نزدیکی مجری نهایی ربات قرار گرفته و نیروی مطلوب به‌صورت پله اعمال می‌شود. در آزمایش دوم، حرکت مجری نهایی ربات با استفاده از یک عنصر الاستیک محدود شده و مرجع نیرو به‌صورت پالسی انتخاب می‌شود. در آزمایش سوم، تعامل مستقیم فیزیکی با دست کاربر برقرار شده و یک مرجع نیروی سینوسی به سیستم اعمال می‌شود. نمای کلی این سه وضعیت آزمایشگاهی در شکل \ref{NN:fig:ForceControl_Envs} ارائه شده است. پارامترهای طراحی برای هر سه سناریو به‌صورت
 \(\Lambda=2\)،
 \(l=2\)
 و پنج نورون در لایه پنهان برای هردو شبکه کنترل‌کننده و رویتگر انتخاب شده است. سایر پارامترها مطابق جدول \ref{NN:tab:ExpParams} به ازای 
@@ -507,10 +522,10 @@
 
 \begin{figure}[!t]
 	\centering
-	\subfloat[ربات در تعامل با یک محیط صلب.]
+	\subfloat[ربات در تعامل با یک محیط صلب]
 	{\includegraphics[width=0.31\textwidth]{../Figs/Chp5/ForceControl/Fig_ForceControl_HardEnv_Detailed.jpg}}
 	\hfill
-	\subfloat[ربات در تعامل با یک محیط الاستیک.]
+	\subfloat[ربات در تعامل با یک محیط الاستیک]
 	{\includegraphics[width=0.31\textwidth]{../Figs/Chp5/ForceControl/Fig_ForceControl_SoftEnv_Detailed.jpg}}
 	\hfill
 	\subfloat[ربات در تعامل فیزیکی با دست کاربر.\label{NN:fig:ForceControl_Envs_Rehab}]
@@ -553,32 +568,36 @@
 \begin{figure*}[!t]
 	\centering
 	
-	\subfloat[پاسخ موقعیت ربات.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_Pos.pdf}}
-	\hfill
-	\subfloat[پاسخ سرعت ربات.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_Vel.pdf}}
-	\hfill
-	\subfloat[نیروی مطلوب و نیروی اندازه‌گیری‌شده.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_f.pdf}}
-	\\
-	\subfloat[سیگنال $\hat{r}_e$.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_r_hat_e.pdf}}
-	\hfill
-	\subfloat[خطای ردیابی.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_e.pdf}}
-	\hfill
-	\subfloat[خطای خروجی رویتگر.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_y_tilde.pdf}}
-	\\
-	\subfloat[سیگنال ورودی کنترل.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_u.pdf}}
-	\hfill
-	\subfloat[فواصل زمانی بین رویدادهای متوالی.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_InterEventTimes.pdf}}
-	\hfill
-	\subfloat[خطای تحریک رویداد.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_EventError.pdf}}
+	\subfloat[پاسخ موقعیت ربات]
+	{\includegraphics[width=0.49\textwidth,height=0.25\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_Pos.pdf}}\hfill
+	\subfloat[پاسخ سرعت ربات]
+	{\includegraphics[width=0.49\textwidth,height=0.25\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_Vel.pdf}}
+	
+	\vspace{1mm}
+	
+	\subfloat[نیروی مطلوب و نیروی اندازه‌گیری‌شده]
+	{\includegraphics[width=0.49\textwidth,height=0.25\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_f.pdf}}\hfill
+	\subfloat[سیگنال $\hat{r}_e$]
+	{\includegraphics[width=0.49\textwidth,height=0.25\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_r_hat_e.pdf}}
+	
+	\vspace{1mm}
+	
+	\subfloat[خطای ردیابی]
+	{\includegraphics[width=0.49\textwidth,height=0.25\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_e.pdf}}\hfill
+	\subfloat[خطای خروجی رویتگر]
+	{\includegraphics[width=0.49\textwidth,height=0.25\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_y_tilde.pdf}}
+	
+	\vspace{1mm}
+	
+	\subfloat[سیگنال ورودی کنترل]
+	{\includegraphics[width=0.49\textwidth,height=0.25\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_HardEnv_u.pdf}}\hfill
+	\subfloat[فواصل زمانی بین رویدادهای متوالی]
+	{\includegraphics[width=0.49\textwidth,height=0.25\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_InterEventTimes.pdf}}
+	
+	\vspace{1mm}
+	
+	\subfloat[خطای تحریک رویداد]
+	{\includegraphics[width=0.49\textwidth,height=0.25\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_1_EventError.pdf}}
 	
 	\caption{نتایج تجربی کنترل رویدادمحور نیروی برهم‌کنش در تماس با محیط صلب درحضور افت ناگهانی عملکرد عملگر.}
 	\label{NN:fig:ForceControl_HardEnvResults}
@@ -601,25 +620,28 @@
 	\centering
 	
 	\subfloat[پاسخ موقعیت ربات.\label{NN:fig:ForceControl_SoftEnvResultsPos}]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_Pos.pdf}}
-	\hfill
-	\subfloat[پاسخ سرعت ربات.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_Vel.pdf}}
-	\hfill
+	{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_Pos.pdf}}\hfill
+	\subfloat[پاسخ سرعت ربات]
+	{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_Vel.pdf}}
+	
+	\vfill
+	
 	\subfloat[نیروی مطلوب و نیروی اندازه‌گیری‌شده.\label{NN:fig:ForceControl_SoftEnvResultsForce}]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_f.pdf}}
-	\\
-	\subfloat[سیگنال $\hat{r}$.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_r_hat.pdf}}
-	\hfill
-	\subfloat[خطای ردیابی.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_e.pdf}}
-	\hfill
-	\subfloat[خطای خروجی رویتگر.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_y_tilde.pdf}}
-	\\
-	\subfloat[سیگنال ورودی کنترل.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_u.pdf}}
+	{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_f.pdf}}\hfill
+	\subfloat[سیگنال $\hat{r}$]
+	{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_r_hat.pdf}}
+	
+	\vfill
+	
+	\subfloat[خطای ردیابی]
+	{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_e.pdf}}\hfill
+	\subfloat[خطای خروجی رویتگر]
+	{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_y_tilde.pdf}}
+	
+	\vfill
+	
+	\subfloat[سیگنال ورودی کنترل]
+	{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_2_SoftEnv_u.pdf}}
 	
 	\caption{نتایج تجربی کنترل نیروی برهم‌کنش در یک محیط مقید الاستیک در شرایط عدم وجود عیب عملگر.}
 	\label{NN:fig:ForceControl_SoftEnvResults}
@@ -661,25 +683,28 @@
 	\centering
 	
 	\subfloat[پاسخ موقعیت ربات.\label{NN:fig:ForceControl_RehabResultsPos}]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_Pos.pdf}}
-	\hfill
-	\subfloat[پاسخ سرعت ربات.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_Vel.pdf}}
-	\hfill
+	{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_Pos.pdf}}\hfill
+	\subfloat[پاسخ سرعت ربات]
+	{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_Vel.pdf}}
+	
+	\vfill
+	
 	\subfloat[نیروی مطلوب و نیروی اندازه‌گیری‌شده.\label{NN:fig:ForceControl_RehabResultsForce}]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_f.pdf}}
-	\\
-	\subfloat[سیگنال $\hat{r}$.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_r_hat.pdf}}
-	\hfill
-	\subfloat[خطای ردیابی.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_e.pdf}}
-	\hfill
-	\subfloat[خطای خروجی رویتگر.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_y_tilde.pdf}}
-	\\
-	\subfloat[سیگنال ورودی کنترل.]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_u.pdf}}
+	{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_f.pdf}}\hfill
+	\subfloat[سیگنال $\hat{r}$]
+	{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_r_hat.pdf}}
+	
+	\vfill
+	
+	\subfloat[خطای ردیابی]
+	{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_e.pdf}}\hfill
+	\subfloat[خطای خروجی رویتگر]
+	{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_y_tilde.pdf}}
+	
+	\vfill
+	
+	\subfloat[سیگنال ورودی کنترل]
+	{\includegraphics[width=0.49\textwidth]{../Figs/Chp5/ForceControl/Fig_Exp_ForceControl_3_Rehab_u.pdf}}
 	
 	\caption{نتایج تجربی کنترل نیروی برهم‌کنش در حین تعامل فیزیکی انسان و ربات در شرایط عدم وجود عیب عملگر.}
 	\label{NN:fig:ForceControl_RehabResults}

@@ -1,4 +1,4 @@
-\chapter{کنترل پیوسته}
+\chapter{کنترل عصبی-تطبیقی زمان پیوسته}
 \label{NN:chapter:ContinuousControl}
 
 \section{مقدمه}
@@ -63,7 +63,7 @@
 \(\xi\)
 مشابه هستند و این یک خاصیت دیفئومورفیسم تلقی می‌شود. طبق تعریف بنیادین فضای حالت، هر دو دسته حالت اطلاعات کافی برای بیان سیستم اصلی را دارا هستند. بنابراین، از متغیرهای حالت سیستم نگاشت‌شده تحت دیفئومورفیسم
 \(T(\xi)\)
-می‌توان بدون هیچ اختلالی در کنترل فیدبک حالت استفاده نمود.
+می‌توان بدون هیچ اختلالی در کنترل بازخورد حالت استفاده نمود.
 
 \begin{asum}
 	برای هر زیرسیستم در \eqref{NN:eq:SysDyn}، مسیر مطلوب \(y_{id}\) و مشتقات تا مرتبه \(\rho_i\)-ام آن کراندار فرض می‌شوند.
@@ -138,11 +138,11 @@
 \begin{figure*}[!t]
 	\centering
 	\subfloat[تقریب اشباع $\mathrm{sat}_q(x)$]
-	{\includegraphics[width=0.33\textwidth,height=0.16\textwidth]{../Figs/Chp3/Fig_Sim_Sat_q.pdf}}\hfill
+	{\includegraphics[width=0.49\textwidth,height=0.24\textwidth]{../Figs/Chp3/Fig_Sim_Sat_q.pdf}}\hfill
 	\subfloat[مشتق اول $\mathrm{sat}_q(x)$]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp3/Fig_Sim_dSat_q.pdf}}\hfill
+	{\includegraphics[width=0.49\textwidth]{../Figs/Chp3/Fig_Sim_dSat_q.pdf}}\vspace{1mm}
 	\subfloat[مشتق دوم $\mathrm{sat}_q(x)$]
-	{\includegraphics[width=0.33\textwidth]{../Figs/Chp3/Fig_Sim_ddSat_q.pdf}}\hfill
+	{\includegraphics[width=0.49\textwidth]{../Figs/Chp3/Fig_Sim_ddSat_q.pdf}}\hfill
 	\caption{پروفایل‌های تقریب هموار برای یک اشباع نامتقارن با $x_{\min}=-2$ و $x_{\max}=4$ تحت مقادیر مختلف \(q\).}
 	\label{NN:fig:Sat_q}
 \end{figure*}
@@ -283,7 +283,7 @@
 	در نتیجه، خطای ردیابی اصلاح‌شده $\tilde{e}$ و خطای ردیابی اصلی \(e\) نیز به صفر میل می‌کنند.
 \end{proof}
 
-اکنون که وجود \(u^*\) تضمین شده است، کنترل‌کننده را پارامترگذاری کرده و دینامیک سیستم حلقه‌بسته را استخراج می‌کنیم. شایان ذکر است که کنترل مد لغزشی متداول \cite{liu2022neural} و فیدبک خطی‌ساز تطبیقی \cite{chen2011adaptive} مستقیما در اینجا قابل اعمال نیستند، زیرا سیگنال کنترل \(u\) به‌صورت غیرافاین در \(\psi\) ظاهر می‌شود. برای غلبه بر این مسئله، با اعمال قضیه مقدار میانگین \ref{NN:lemma:MeanValueTheorem} بر \(\psi\) داریم:
+اکنون که وجود \(u^*\) تضمین شده است، کنترل‌کننده را پارامترگذاری کرده و دینامیک سیستم حلقه‌بسته را استخراج می‌کنیم. شایان ذکر است که کنترل مد لغزشی متداول \cite{liu2022neural} و بازخورد خطی‌ساز تطبیقی \cite{chen2011adaptive} مستقیما در اینجا قابل اعمال نیستند، زیرا سیگنال کنترل \(u\) به‌صورت غیرافاین در \(\psi\) ظاهر می‌شود. برای غلبه بر این مسئله، با اعمال قضیه مقدار میانگین \ref{NN:lemma:MeanValueTheorem} بر \(\psi\) داریم:
 \begin{equation}
 	\begin{split}
 		\psi(x,\eta,\mathrm{sat}_q(u_f))
@@ -647,7 +647,7 @@ W_o \big(
 	\end{subequations}
 	با توجه به اینکه تمامی سیگنال‌های مورد استفاده در \eqref{NN:eq:FV_co} کراندار هستند، نتیجه می‌شود که جملات ورودی برون‌زاد \( \mathcal{F}_{c} \) و \( \mathcal{F}_{o} \) به \(\mathcal{L}_{\infty}\) تعلق دارند. همچنین، از آنجا که \( \varrho_{2} > 0 \) و \( \varrho_{4} > 0 \)، جملات \(\mathcal{A}_{c}\) و \(\mathcal{A}_{o}\) در \eqref{NN:eq:AV_co} هرویتز هستند. بنابراین، زیرسیستم‌های موجود در \eqref{NN:eq:V_c_tilde_dot} سیستم‌های خطی به‌طور نمایی پایدار با ورودی‌های کراندار هستند. از این رو، \(\tilde{V}_{c},\, \tilde{V}_{o} \in \mathcal{L}_{\infty}\).
 	
-	کرانداری بهره‌های رویتگر \( \kappa_i \) را می‌توان با برهان خلف نشان داد. از \eqref{NN:eq:ObsvAdaptiveKappa}، بهره‌های رویتگر از طریق یک سازوکار ناحیه مرده\LTRfootnote{\lr{Dead-zone}} به‌روزرسانی می‌شوند، به‌گونه‌ای که تطبیق تنها زمانی فعال می‌شود که \( \|\tilde{y}_i\| > \lambda_{\kappa_i} \) باشد. فرض کنید تطبیق برای همیشه فعال باقی بماند. در این صورت، \( \kappa_i \) به‌صورت نامتناهی رشد خواهد کرد و باعث می‌شود رویتگر به یک رویتگر با بهره بالا\LTRfootnote{\lr{High-gain Observer}} تبدیل شود \cite{prasov2012nonlinear}، که \( \|\tilde{y}_i\| \) را به سمت صفر سوق می‌دهد و در نتیجه \( \|\tilde{y}_i\| < \lambda_{\kappa_i}\) حاصل می‌شود که به نوبه خود موجب \( \dot{\kappa}_i = 0 \) خواهد شد؛ بنابراین، پس از آن \( \kappa_i \) ثابت باقی می‌ماند. این امر با فرض فعال‌بودن همیشگی تطبیق در تناقض است. ازاین‌رو، \( \kappa_i \in \mathcal{L}_{\infty} \).
+	کرانداری بهره‌های رویتگر \( \kappa_i \) را می‌توان با برهان خلف نشان داد. از \eqref{NN:eq:ObsvAdaptiveKappa}، بهره‌های رویتگر از طریق یک سازوکار ناحیه مرده به‌روزرسانی می‌شوند، به‌گونه‌ای که تطبیق تنها زمانی فعال می‌شود که \( \|\tilde{y}_i\| > \lambda_{\kappa_i} \) باشد. فرض کنید تطبیق برای همیشه فعال باقی بماند. در این صورت، \( \kappa_i \) به‌صورت نامتناهی رشد خواهد کرد و باعث می‌شود رویتگر به یک رویتگر با بهره بالا\LTRfootnote{\lr{High-gain Observer}} تبدیل شود \cite{prasov2012nonlinear}، که \( \|\tilde{y}_i\| \) را به سمت صفر سوق می‌دهد و در نتیجه \( \|\tilde{y}_i\| < \lambda_{\kappa_i}\) حاصل می‌شود که به نوبه خود موجب \( \dot{\kappa}_i = 0 \) خواهد شد؛ بنابراین، پس از آن \( \kappa_i \) ثابت باقی می‌ماند. این امر با فرض فعال‌بودن همیشگی تطبیق در تناقض است. ازاین‌رو، \( \kappa_i \in \mathcal{L}_{\infty} \).
 	
 	در نهایت، کرانداری حالت‌های کمکی در \eqref{NN:eq:ax} بررسی می‌شود. دینامیک کمکی یک سیستم خطی پایدار را تشکیل می‌دهد که توسط ورودی \( \Delta u \) تحریک می‌شود، زیرا ماتریس بهره \( K \) به‌گونه‌ای طراحی شده است که هرویتز باشد. کرانداری \( \Delta u \) مستقیما از کرانداری \( \hat{W}_{c} \) نتیجه می‌شود. در نتیجه، تمامی حالت‌های کمکی نیز کراندار هستند. این امر اثبات را کامل می‌کند.
 \end{proof}
@@ -658,7 +658,7 @@ W_o \big(
 	\eqref{NN:eq:ObsvWeightsAdapt} به‌ترتیب از توابع هزینه
 	\(J_c=\tfrac{1}{2}r^Tr\) و
 	\(J_o=\tfrac{1}{2}\tilde{y}^T\tilde{y}\)
-	با اعمال الگوریتم پس‌انتشار\LTRfootnote{\lr{Back-propagation}} خطا به همراه قاعده زنجیره‌ای استخراج شده‌اند. قوانین به‌روزرسانی حاصل، به‌منظور بهبود قوام، با جملات اصلاحی\LTRfootnote{e-modification} \(e\) نیز تکمیل شده‌اند. در نتیجه، سازوکار یادگیری پیشنهادی علاوه بر تضمین کرانداری یکنواخت تمامی سیگنال‌های حلقه‌بسته از طریق تحلیل لیاپانف، پارامترهای شبکه عصبی را به‌صورت پیوسته در جهتی تنظیم می‌کند که خطاهای ردیابی و تخمین حالت کاهش یابند. مراحل دقیق استخراج قوانین یادگیری را می‌توان در \cite{esfandiari2022neural,talebi2009neural,esfandiari2014adaptive,esfandiari2017adaptive} یافت.
+	با اعمال الگوریتم پس‌انتشار خطا به همراه قاعده زنجیره‌ای استخراج شده‌اند. قوانین به‌روزرسانی حاصل، به‌منظور بهبود قوام، با جملات اصلاحی\LTRfootnote{e-modification} \(e\) نیز تکمیل شده‌اند. در نتیجه، سازوکار یادگیری پیشنهادی علاوه بر تضمین کرانداری یکنواخت تمامی سیگنال‌های حلقه‌بسته از طریق تحلیل لیاپانف، پارامترهای شبکه عصبی را به‌صورت پیوسته در جهتی تنظیم می‌کند که خطاهای ردیابی و تخمین حالت کاهش یابند. مراحل دقیق استخراج قوانین یادگیری را می‌توان در \cite{esfandiari2022neural,talebi2009neural,esfandiari2014adaptive,esfandiari2017adaptive} یافت.
 \end{remark}
 
 \begin{remark}
@@ -678,24 +678,34 @@ W_o \big(
 
 \begin{figure*}[!t]
 	\centering
-	\subfloat[\label{NN:fig:SystemOutput_CC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp3/Fig_Sim_SystemOutput_CC.pdf}}\hfill
-	\subfloat[\label{NN:fig:ControlSignal_CC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp3/Fig_Sim_ControlSignal_CC.pdf}}\hfill
-	\subfloat[\label{NN:fig:SlidingSurface_CC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp3/Fig_Sim_SlidingSurface_CC.pdf}}
+	\subfloat[خروجی اندازه‌گیری‌شده، مرجع و تخمین متناظر\label{NN:fig:SystemOutput_CC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp3/Fig_Sim_SystemOutput_CC.pdf}}\hfill
+	\subfloat[سطح لغزش\label{NN:fig:SlidingSurface_CC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp3/Fig_Sim_SlidingSurface_CC.pdf}}
 	
 	\vfill
 	
-	\subfloat[\label{NN:fig:ObserverSecondState_CC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp3/Fig_Sim_ObserverSecondState_CC.pdf}}\hfill
-	\subfloat[\label{NN:fig:gamma_CC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp3/Fig_Sim_gamma_CC.pdf}}\hfill
-	\subfloat[\label{NN:fig:OutputTrackingError_CC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp3/Fig_Sim_OutputTrackingError_CC.pdf}}
+	\subfloat[حالت دوم رویتگر و مشتق خروجی\label{NN:fig:ObserverSecondState_CC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp3/Fig_Sim_ObserverSecondState_CC.pdf}}\hfill
+	\subfloat[خطای ردیابی\label{NN:fig:OutputTrackingError_CC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp3/Fig_Sim_OutputTrackingError_CC.pdf}}
 	
 	\vfill
 	
-	\subfloat[\label{NN:fig:SystemExternalInternalDynamics_CC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp3/Fig_Sim_SystemExternalInternalDynamics_CC.pdf}}\hfill
-	\subfloat[\label{NN:fig:delta_CC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp3/Fig_Sim_delta_CC.pdf}}\hfill
-	\subfloat[\label{NN:fig:ObservationError_CC}]{\includegraphics[width=0.32\textwidth]{../Figs/Chp3/Fig_Sim_ObservationError_CC.pdf}}
+	\subfloat[حالت‌های سیستم اصلی\label{NN:fig:SystemExternalInternalDynamics_CC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp3/Fig_Sim_SystemExternalInternalDynamics_CC.pdf}}\hfill
+	\subfloat[خطای رویتگر\label{NN:fig:ObservationError_CC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp3/Fig_Sim_ObservationError_CC.pdf}}
 	
-	\caption{نتایج شبیه‌سازی کنترل پیوسته: (آ) خروجی اندازه‌گیری‌شده، مرجع و تخمین متناظر، (ب) ورودی کنترلی، (ج) سطح لغزش، (د) حالت دوم رویتگر و مشتق خروجی، (ه) ضریب کاهش اثربخشی، (و) خطای ردیابی، (ز) حالت‌های سیستم اصلی، (ح) عیب جمع‌شونده، (ط) خطای رویتگر.}
-	\label{NN:fig:SimResultsCC}
+	\caption{نتایج شبیه‌سازی کنترل‌کننده زمان پیوسته: خروجی و حالت‌های سیستم و رویتگر، به‌همراه عملکرد ردیابی و تخمین.}
+	\label{NN:fig:SimResultsCC_1}
+\end{figure*}
+
+\begin{figure*}[!t]
+	\centering
+	\subfloat[ضریب کاهش اثربخشی\label{NN:fig:gamma_CC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp3/Fig_Sim_gamma_CC.pdf}}\hfill
+	\subfloat[عیب جمع‌شونده\label{NN:fig:delta_CC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp3/Fig_Sim_delta_CC.pdf}}
+	
+	\vfill
+	
+	\subfloat[ورودی کنترلی\label{NN:fig:ControlSignal_CC}]{\includegraphics[width=0.49\textwidth]{../Figs/Chp3/Fig_Sim_ControlSignal_CC.pdf}}
+	
+	\caption{نتایج شبیه‌سازی کنترل‌کننده زمان پیوسته: مشخصات عیب و سیگنال کنترلی.}
+	\label{NN:fig:SimResultsCC_2}
 \end{figure*}
 
 \section{شبیه‌سازی} 
@@ -757,7 +767,7 @@ W_o \big(
 	\end{split}
 	\label{NN:eq:FaultCharSim}
 \end{equation}
-پروفایل عیب شامل جملات نوسانی غیرخطی متغیر با زمان، همراه با حدود \(20\%\) کاهش در اثربخشی عملگر است. افزون بر این، مؤلفه جمع‌شونده عیب هم به زمان و هم به حالت سیستم وابسته است. در شبیه‌سازی‌، مقادیر اولیه وزن‌های هر دو شبکه عصبی با نمونه‌های شبه‌تصادفی حاصل از یک توزیع نرمال با میانگین صفر و واریانس \(0.1\) مقداردهی می‌شوند. سایر پارامترهای طراحی در جدول \ref{NN:tab:SimParams} آورده شده‌اند. شکل \ref{NN:fig:SimResultsCC} نتایج شبیه‌سازی را نشان می‌دهد. با وجود ترم‌های غیرخطی پیچیده و عیب عملگر، ردیابی دقیق خروجی حاصل می‌شود، در حالی که ورودی کنترلی در محدوده تعیین‌شده کراندار باقی می‌ماند. کنترل‌کننده، سیگنال \(u\) را برای جبران عیوب ضربی و جمعی عملگر تطبیق می‌دهد و بدین ترتیب، عملکرد ردیابی را حفظ می‌کند، این درحالی است که ورودی معیوب \(u_f\) به فرایند اعمال می‌شود. از آنجا که سیستم \eqref{NN:eq:SimDyn} غیرکانونیکال است، تخمین‌های رویتگر به حالت‌های نگاشت‌شده \(x\)، و نه حالت‌های اصلی \(\xi\)، همگرا می‌شوند. به‌طور خاص با گذر زمان، حالت اول 
+پروفایل عیب شامل جملات نوسانی غیرخطی متغیر با زمان، همراه با حدود \(20\%\) کاهش در اثربخشی عملگر است. افزون بر این، مؤلفه جمع‌شونده عیب هم به زمان و هم به حالت سیستم وابسته است. در شبیه‌سازی‌، مقادیر اولیه وزن‌های هر دو شبکه عصبی با نمونه‌های شبه‌تصادفی حاصل از یک توزیع نرمال با میانگین صفر و واریانس \(0.1\) مقداردهی می‌شوند. سایر پارامترهای طراحی در جدول \ref{NN:tab:SimParams} آورده شده‌اند. شکل‌های \ref{NN:fig:SimResultsCC_1} و \ref{NN:fig:SimResultsCC_2} نتایج شبیه‌سازی را نشان می‌دهند. با وجود ترم‌های غیرخطی پیچیده و عیب عملگر، ردیابی دقیق خروجی حاصل می‌شود، در حالی که ورودی کنترلی در محدوده تعیین‌شده کراندار باقی می‌ماند. کنترل‌کننده، سیگنال \(u\) را برای جبران عیوب ضربی و جمعی عملگر تطبیق می‌دهد و بدین ترتیب، عملکرد ردیابی را حفظ می‌کند، این درحالی است که ورودی معیوب \(u_f\) به فرایند اعمال می‌شود. از آنجا که سیستم \eqref{NN:eq:SimDyn} غیرکانونیکال است، تخمین‌های رویتگر به حالت‌های نگاشت‌شده \(x\)، و نه حالت‌های اصلی \(\xi\)، همگرا می‌شوند. به‌طور خاص با گذر زمان، حالت اول 
 \(\hat{x}_1\)
 به خروجی
 \(y\)
@@ -766,7 +776,7 @@ W_o \big(
 به 
 مشتق خروجی یعنی
 \(\dot{y}\)
-همگرا می‌شوند و از این طریق کنترل فیدبک خروجی را ممکن می‌سازند.
+همگرا می‌شوند و از این طریق کنترل بازخورد خروجی را ممکن می‌سازند.
 
 \begin{table}[!t]
 	\caption{پارامترهای شبیه‌سازی و تنظیمات کنترل‌کننده.}
